@@ -29,6 +29,14 @@ const projects = [
     href: "/articles/imagining-ai-powered-fundraising-nonprofits"
   },
   { 
+    id: 10, 
+    title: "Product-led growth for Web3 teams", 
+    description: "Why sustainable Web3 growth starts with product utility, and how founders can turn market attention into lasting adoption.", 
+    image: "/grid/grid-plg-web3.png", 
+    span: "row-span-1",
+    href: "/articles/product-led-growth-for-web3-teams"
+  },
+  { 
     id: 4, 
     title: "How we achieved 166% MoM NGO growth in an ESG marketplace", 
     description: "Connecting corporations with impact organizations in 6 months", 
@@ -132,11 +140,11 @@ export default function Home() {
           </div>
 
           {/* About me */}
-          <section className="mt-8" aria-labelledby="about-heading">
+          <section className="relative z-30 mt-8" aria-labelledby="about-heading">
             <h2 id="about-heading" className="sr-only">
               About Francisco Lourenço
             </h2>
-            <div className="text-[15px] font-medium leading-relaxed text-zinc-600 dark:text-zinc-400">
+            <div className="group relative text-[15px] font-medium leading-relaxed text-zinc-600 dark:text-zinc-400">
               A crossover of{" "}
               <span className="underline decoration-green-400 decoration-2">
                 product
@@ -150,7 +158,7 @@ export default function Home() {
                 tech
               </span>
               . Building and shipping ideas{" "}
-              <span className="group relative inline-block">
+              <span className="inline-block">
                 <button
                   type="button"
                   onClick={() => setIsInfoOpen(!isInfoOpen)}
@@ -165,7 +173,7 @@ export default function Home() {
                 
                 {/* Desktop tooltip - hover only */}
                 <div
-                  className="pointer-events-none absolute left-full top-0 z-50 ml-2 hidden w-72 rounded-lg border border-zinc-200 bg-white p-3 text-[12px] leading-relaxed text-zinc-600 opacity-0 shadow-lg transition-opacity group-hover:pointer-events-auto group-hover:opacity-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400 lg:block"
+                  className="pointer-events-none absolute left-0 right-0 top-full z-50 mt-2 hidden rounded-lg border border-zinc-200 bg-white p-3 text-[12px] leading-relaxed text-zinc-600 opacity-0 shadow-lg transition-opacity group-hover:pointer-events-auto group-hover:opacity-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400 lg:block"
                   role="tooltip"
                 >
                   Data-driven marketing leader with 10+ years of experience in
@@ -399,7 +407,7 @@ export default function Home() {
                           </div>
                         )}
                         <div className="absolute top-3 right-3 z-10">
-                          {project.id === 2 ? (
+                          {project.id === 2 || project.id === 10 ? (
                             <span className="inline-flex items-center rounded-md border border-violet-400 bg-violet-400 px-2 py-1 text-[10px] font-semibold text-white dark:border-violet-400 dark:bg-violet-400 dark:text-white">
                               Featured Article
                             </span>

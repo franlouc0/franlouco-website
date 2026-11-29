@@ -13,6 +13,7 @@ const WORK_GRID_IMAGES: Record<string, string> = {
 /** Grid images used on homepage for featured articles. Used as OG image for article pages. */
 const ARTICLE_GRID_IMAGES: Record<string, string> = {
   "imagining-ai-powered-fundraising-nonprofits": "/grid/grid-redcross.png",
+  "product-led-growth-for-web3-teams": "/grid/grid-plg-web3.png",
 };
 
 /** Base URL for dynamic OG image (grid + logo overlay). */

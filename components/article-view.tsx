@@ -2,12 +2,13 @@
 
 import * as React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Article } from "@/lib/articles";
 import { Breadcrumb } from "./breadcrumb";
 import { Share2 } from "lucide-react";
-import { SITE_URL, AUTHOR_NAME, AUTHOR_EMAIL } from "@/lib/constants";
 import { createSlug } from "@/lib/utils";
-import { calculateReadingTime, generateArticleDescription } from "@/lib/article-utils";
+import { calculateReadingTime } from "@/lib/article-utils";
+import { ArticleDirective } from "./article-editorial";
 
 interface ArticleViewProps {
   article: Article;
@@ -19,64 +20,6 @@ export function ArticleView({ article, showHeader = true }: ArticleViewProps) {
   const [copied, setCopied] = React.useState(false);
   const [scrollProgress, setScrollProgress] = React.useState(0);
   const contentRef = React.useRef<HTMLDivElement>(null);
-
-  // Inject Article JSON-LD schema for LLM SEO
-  React.useEffect(() => {
-    const wordCount = article.content.trim().split(/\s+/).length;
-    const readingTime = calculateReadingTime(article.content);
-    const description = generateArticleDescription(article.content, article.title);
-
-    const articleJsonLd = {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      headline: article.title,
-      author: {
-        "@type": "Person",
-        name: AUTHOR_NAME,
-        email: AUTHOR_EMAIL,
-        url: SITE_URL,
-      },
-      datePublished: article.date,
-      dateModified: article.date,
-      description: description,
-      keywords: article.tags.join(', '),
-      url: `${SITE_URL}/articles/${article.id}`,
-      mainEntityOfPage: {
-        "@type": "WebPage",
-        "@id": `${SITE_URL}/articles/${article.id}`,
-      },
-      publisher: {
-        "@type": "Person",
-        name: AUTHOR_NAME,
-        url: SITE_URL,
-      },
-      articleSection: article.tags.join(', '),
-      wordCount: wordCount,
-      timeRequired: `PT${readingTime}M`,
-      inLanguage: "en-US",
-    };
-
-    // Remove existing article schema if present
-    const existingScript = document.querySelector('script[type="application/ld+json"][data-article-schema]');
-    if (existingScript) {
-      existingScript.remove();
-    }
-
-    // Create and inject new script
-    const script = document.createElement('script');
-    script.type = 'application/ld+json';
-    script.setAttribute('data-article-schema', 'true');
-    script.text = JSON.stringify(articleJsonLd);
-    document.head.appendChild(script);
-
-    return () => {
-      // Cleanup on unmount
-      const scriptToRemove = document.querySelector('script[type="application/ld+json"][data-article-schema]');
-      if (scriptToRemove) {
-        scriptToRemove.remove();
-      }
-    };
-  }, [article]);
 
   // Scroll to breadcrumb on mount if hash is present (for mobile anchor links)
   React.useEffect(() => {
@@ -282,6 +225,59 @@ export function ArticleView({ article, showHeader = true }: ArticleViewProps) {
     </figure>
   );
 
+  const renderRichText = (text: string): React.ReactNode[] => {
+    const nodes: React.ReactNode[] = [];
+    const re = /\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*/g;
+    let last = 0;
+    let i = 0;
+    let match: RegExpExecArray | null;
+    while ((match = re.exec(text)) !== null) {
+      if (match.index > last) {
+        nodes.push(...highlightMetrics(text.slice(last, match.index)));
+      }
+      if (match[1] && match[2]) {
+        const href = match[2];
+        const className =
+          "font-medium text-green-600 underline decoration-green-400/40 underline-offset-2 hover:text-green-500 dark:text-green-400";
+        nodes.push(
+          href.startsWith("/") ? (
+            <Link key={`link-${i}`} href={href} className={className}>
+              {match[1]}
+            </Link>
+          ) : (
+            <a
+              key={`link-${i}`}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={className}
+            >
+              {match[1]}
+            </a>
+          )
+        );
+      } else if (match[3]) {
+        nodes.push(
+          <span
+            key={`bold-${i}`}
+            className="inline-block font-semibold bg-green-400/10 dark:bg-green-400/15 px-1.5 py-0.5 rounded border-l-2 border-green-400/50 my-1 mx-0.5"
+          >
+            {highlightMetrics(match[3])}
+          </span>
+        );
+      }
+      last = match.index + match[0].length;
+      i += 1;
+    }
+    if (last < text.length) {
+      nodes.push(...highlightMetrics(text.slice(last)));
+    }
+    if (nodes.length === 0) {
+      nodes.push(...highlightMetrics(text));
+    }
+    return nodes;
+  };
+
   // Simple markdown-like content parser (basic implementation)
   // You might want to use a proper markdown library like 'react-markdown' in the future
   const formatContent = (content: string) => {
@@ -292,6 +288,19 @@ export function ArticleView({ article, showHeader = true }: ArticleViewProps) {
 
     lines.forEach((line, index) => {
       const trimmedLine = line.trim();
+
+      if (trimmedLine.startsWith(":::")) {
+        if (listItems.length > 0) {
+          elements.push(
+            <ul key={`list-${listKey++}`} className="list-none mb-6 space-y-2.5 text-zinc-600 dark:text-zinc-400 my-4">
+              {listItems}
+            </ul>
+          );
+          listItems = [];
+        }
+        elements.push(<ArticleDirective key={`dir-${index}`} kind={trimmedLine.slice(3).trim()} />);
+        return;
+      }
       
       // Headers
       if (trimmedLine.startsWith('# ')) {
@@ -406,7 +415,7 @@ export function ArticleView({ article, showHeader = true }: ArticleViewProps) {
       // List items with green accent marker
       if (trimmedLine.startsWith('- ') || trimmedLine.startsWith('* ')) {
         const itemText = trimmedLine.substring(2);
-        const processedItemText = highlightMetrics(itemText);
+        const processedItemText = renderRichText(itemText);
         listItems.push(
           <li 
             key={`item-${index}`} 
@@ -423,7 +432,7 @@ export function ArticleView({ article, showHeader = true }: ArticleViewProps) {
       const numberedMatch = trimmedLine.match(/^(\d+)\.\s(.+)$/);
       if (numberedMatch) {
         const itemText = numberedMatch[2];
-        const processedItemText = highlightMetrics(itemText);
+        const processedItemText = renderRichText(itemText);
         listItems.push(
           <li 
             key={`item-${index}`}
@@ -459,81 +468,9 @@ export function ArticleView({ article, showHeader = true }: ArticleViewProps) {
         listItems = [];
       }
 
-      // Simple inline formatting - handle bold, italic, and metrics
-      // Split by bold first, then process italic and metrics in each part
-      const boldParts = trimmedLine.split(/(\*\*[^*]+\*\*)/);
-      const formattedParts: React.ReactNode[] = [];
-      
-      boldParts.forEach((part, partIndex) => {
-        if (part.startsWith('**') && part.endsWith('**')) {
-          // Enhanced bold statement with background card
-          const boldText = part.slice(2, -2);
-          const processedBoldText = highlightMetrics(boldText);
-          formattedParts.push(
-            <span 
-              key={`bold-${partIndex}`} 
-              className="inline-block font-semibold bg-green-400/10 dark:bg-green-400/15 px-1.5 py-0.5 rounded border-l-2 border-green-400/50 my-1 mx-0.5"
-            >
-              {processedBoldText}
-            </span>
-          );
-        } else if (part) {
-          // Process italic in non-bold parts
-          const italicRegex = /(?<!\*)\*([^*]+)\*(?!\*)/g;
-          const textParts: React.ReactNode[] = [];
-          let lastIndex = 0;
-          let italicMatch;
-          let italicKey = 0;
-          
-          while ((italicMatch = italicRegex.exec(part)) !== null) {
-            // Add text before italic
-            if (italicMatch.index > lastIndex) {
-              const beforeText = part.substring(lastIndex, italicMatch.index);
-              const beforeParts = highlightMetrics(beforeText);
-              textParts.push(...beforeParts);
-            }
-            // Add italic text (with metrics highlighting)
-            const matchedItalicText = italicMatch[1];
-            const italicParts = highlightMetrics(matchedItalicText);
-            textParts.push(
-              <em key={`italic-${partIndex}-${italicKey++}`} className="italic">
-                {italicParts.length > 0 ? italicParts : matchedItalicText}
-              </em>
-            );
-            lastIndex = italicMatch.index + italicMatch[0].length;
-          }
-          
-          // Add remaining text after italic
-          if (lastIndex < part.length) {
-            const afterText = part.substring(lastIndex);
-            const afterParts = highlightMetrics(afterText);
-            textParts.push(...afterParts);
-          }
-          
-          // If no italic found, just process metrics
-          if (textParts.length === 0) {
-            const metricParts = highlightMetrics(part);
-            textParts.push(...metricParts);
-          }
-          
-          // Add all text parts with a key
-          formattedParts.push(
-            <React.Fragment key={`text-${partIndex}`}>
-              {textParts}
-            </React.Fragment>
-          );
-        }
-      });
-      
-      // If no formatting found, just highlight metrics
-      if (formattedParts.length === 0) {
-        const metricParts = highlightMetrics(trimmedLine);
-        formattedParts.push(...metricParts);
-      }
-      
       elements.push(
         <p key={index} className="text-zinc-600 dark:text-zinc-400 mt-4 leading-relaxed">
-          {formattedParts}
+          {renderRichText(trimmedLine)}
         </p>
       );
     });

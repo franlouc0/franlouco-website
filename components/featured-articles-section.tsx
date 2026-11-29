@@ -6,7 +6,6 @@ import { ChevronUp, ChevronDown } from "lucide-react";
 import { getArticleById } from "@/lib/articles";
 
 const PLACEHOLDER_TITLES = [
-  "Product-led growth for Web3 teams",
   "Building community before the token",
   "IDO and token launch: what actually moves the needle",
   "From hype to systems: marketing that scales",
@@ -16,6 +15,7 @@ const PLACEHOLDER_TITLES = [
 
 // Real articles first; remaining titles are placeholders
 const FEATURED_ARTICLE_IDS = [
+  "product-led-growth-for-web3-teams",
   "treat-the-raise-like-a-product-launch",
   "imagining-ai-powered-fundraising-nonprofits",
 ] as const;

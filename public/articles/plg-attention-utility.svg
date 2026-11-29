@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="plgHeroTitle plgHeroDesc">
+  <title id="plgHeroTitle">From market attention to product utility</title>
+  <desc id="plgHeroDesc">Scattered signals on the left converge into a structured network on the right.</desc>
+  <rect width="1600" height="900" fill="#09090b"/>
+  <g stroke="#27272a" stroke-width="1" fill="none">
+    <path d="M0 180H1600M0 360H1600M0 540H1600M0 720H1600M200 0V900M400 0V900M600 0V900M800 0V900M1000 0V900M1200 0V900M1400 0V900" opacity="0.9"/>
+  </g>
+  <g fill="none" stroke="#3f3f46" stroke-width="1.25" opacity="0.85">
+    <path d="M120 210L188 164M188 164L250 248M120 210L96 310M250 248L210 360M340 140L410 190M410 190L360 280"/>
+    <path d="M80 480L150 430M150 430L220 520M80 560L170 610M300 470L380 420M380 420L450 510"/>
+    <path d="M140 700L230 660M230 660L190 760M300 720L390 690"/>
+  </g>
+  <g fill="#52525b">
+    <circle cx="120" cy="210" r="4"/><circle cx="188" cy="164" r="3"/><circle cx="250" cy="248" r="3.5"/>
+    <circle cx="96" cy="310" r="2.5"/><circle cx="210" cy="360" r="3"/><circle cx="340" cy="140" r="2.5"/>
+    <circle cx="410" cy="190" r="3.5"/><circle cx="360" cy="280" r="2.5"/><circle cx="70" cy="140" r="2"/>
+    <circle cx="280" cy="110" r="2"/><circle cx="160" cy="420" r="2"/><circle cx="80" cy="480" r="3"/>
+    <circle cx="150" cy="430" r="2.5"/><circle cx="220" cy="520" r="3.5"/><circle cx="80" cy="560" r="2"/>
+    <circle cx="170" cy="610" r="3"/><circle cx="300" cy="470" r="2.5"/><circle cx="380" cy="420" r="3"/>
+    <circle cx="450" cy="510" r="2.5"/><circle cx="140" cy="700" r="3"/><circle cx="230" cy="660" r="2.5"/>
+    <circle cx="190" cy="760" r="3"/><circle cx="300" cy="720" r="2"/><circle cx="390" cy="690" r="3"/>
+    <circle cx="60" cy="400" r="2"/><circle cx="480" cy="300" r="2"/><circle cx="420" cy="640" r="2"/>
+    <circle cx="250" cy="600" r="2"/><circle cx="330" cy="340" r="2"/>
+  </g>
+  <g fill="#4ade80" opacity="0.55">
+    <circle cx="188" cy="164" r="2"/><circle cx="220" cy="520" r="2"/><circle cx="410" cy="190" r="2"/>
+    <circle cx="190" cy="760" r="1.5"/><circle cx="150" cy="430" r="1.5"/>
+  </g>
+  <g fill="none" stroke="#4ade80" stroke-width="1.25" opacity="0.35">
+    <path d="M450 510C620 480 700 420 860 400"/>
+    <path d="M410 190C600 240 720 320 860 360"/>
+    <path d="M390 690C600 640 740 520 860 460"/>
+    <path d="M250 248C480 300 680 340 860 380"/>
+    <path d="M220 520C480 500 700 470 880 430"/>
+  </g>
+  <g stroke="#3f3f46" stroke-width="1.25" fill="none">
+    <path d="M980 250H1340M980 370H1340M980 490H1340M980 610H1340"/>
+    <path d="M1040 190V670M1160 190V670M1280 190V670"/>
+  </g>
+  <g stroke="#4ade80" stroke-width="1.5" fill="none" opacity="0.9">
+    <path d="M1040 370H1280M1160 250V610M1040 490H1280"/>
+    <path d="M1040 250H1160M1160 490H1280M1280 370H1340"/>
+  </g>
+  <g fill="#e4e4e7">
+    <circle cx="1040" cy="250" r="5"/><circle cx="1160" cy="250" r="5"/><circle cx="1280" cy="250" r="5"/>
+    <circle cx="1040" cy="370" r="5"/><circle cx="1160" cy="370" r="6.5"/><circle cx="1280" cy="370" r="5"/>
+    <circle cx="1040" cy="490" r="5"/><circle cx="1160" cy="490" r="5"/><circle cx="1280" cy="490" r="5"/>
+    <circle cx="1040" cy="610" r="5"/><circle cx="1160" cy="610" r="5"/><circle cx="1280" cy="610" r="5"/>
+    <circle cx="980" cy="370" r="3.5"/><circle cx="1340" cy="370" r="3.5"/>
+    <circle cx="980" cy="490" r="3.5"/><circle cx="1340" cy="490" r="3.5"/>
+  </g>
+  <g fill="#4ade80">
+    <circle cx="1160" cy="370" r="3.2"/>
+    <circle cx="1040" cy="370" r="2.2"/><circle cx="1280" cy="370" r="2.2"/>
+    <circle cx="1160" cy="250" r="2.2"/><circle cx="1160" cy="490" r="2.2"/><circle cx="1160" cy="610" r="2.2"/>
+  </g>
+</svg>

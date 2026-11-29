@@ -25,16 +25,18 @@ export async function generateMetadata({
     };
   }
 
-  const description = generateArticleDescription(article.content, article.title);
+  const description = article.description ?? generateArticleDescription(article.content, article.title);
   const ogImage = getArticleOgImage(article.id);
+  const title = article.seoTitle ?? article.title;
+  const ogHeight = ogImage.includes("/og/articles/") ? 630 : 800;
 
   return {
-    title: article.title,
+    title,
     description,
     keywords: article.tags,
     authors: [{ name: AUTHOR_NAME }],
     openGraph: {
-      title: article.title,
+      title,
       description,
       type: "article",
       publishedTime: article.date,
@@ -42,12 +44,12 @@ export async function generateMetadata({
       tags: article.tags,
       url: `${SITE_URL}/articles/${article.id}`,
       images: [
-        { url: ogImage, width: 1200, height: 800, alt: article.title },
+        { url: ogImage, width: 1200, height: ogHeight, alt: article.title },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title: article.title,
+      title,
       description,
       images: [ogImage],
     },
@@ -57,6 +59,62 @@ export async function generateMetadata({
   };
 }
 
-export default function ArticleLayout({ children }: ArticleLayoutProps) {
-  return <>{children}</>;
+export default async function ArticleLayout({ children, params }: ArticleLayoutProps) {
+  const { slug } = await params;
+  const article = getArticleById(slug);
+  if (!article) return <>{children}</>;
+
+  const pageUrl = `${SITE_URL}/articles/${article.id}`;
+  const description = article.description ?? generateArticleDescription(article.content, article.title);
+  const wordCount = article.content
+    .split("\n")
+    .filter((line) => !line.trim().startsWith(":::"))
+    .join(" ")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": `${pageUrl}#article`,
+    headline: article.title,
+    description,
+    image: getArticleOgImage(article.id),
+    datePublished: article.date,
+    dateModified: article.updated ?? article.date,
+    inLanguage: article.language ?? "en-US",
+    articleSection: article.category ?? article.tags[0],
+    keywords: article.tags.join(", "),
+    wordCount,
+    author: {
+      "@type": "Person",
+      name: AUTHOR_NAME,
+      url: SITE_URL,
+      sameAs: [
+        "https://www.linkedin.com/in/franlouco/",
+        "https://github.com/franlouc0",
+      ],
+    },
+    publisher: {
+      "@type": "Person",
+      name: AUTHOR_NAME,
+      url: SITE_URL,
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": pageUrl,
+    },
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      {children}
+    </>
+  );
 }

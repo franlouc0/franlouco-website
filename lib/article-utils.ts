@@ -4,9 +4,16 @@ import { Article } from "./articles";
  * Calculate reading time in minutes (average 200 words per minute)
  */
 export function calculateReadingTime(content: string): number {
-  const words = content.trim().split(/\s+/).length;
-  const readingTime = Math.ceil(words / 200); // 200 words per minute
-  return Math.max(1, readingTime); // At least 1 minute
+  const words = content
+    .split("\n")
+    .filter((line) => !line.trim().startsWith(":::"))
+    .join("\n")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
+  const readingTime = Math.ceil(words / 200);
+  return Math.max(1, readingTime);
 }
 
 const OG_DESCRIPTION_MAX_LENGTH = 160;

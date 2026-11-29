@@ -1,3 +1,5 @@
+import { productLedGrowthArticle } from "./article-plg";
+
 export interface Article {
   id: string;
   title: string;
@@ -5,9 +7,16 @@ export interface Article {
   date: string;
   author: string;
   tags: string[];
+  description?: string;
+  seoTitle?: string;
+  subtitle?: string;
+  category?: string;
+  updated?: string;
+  language?: string;
 }
 
 export const articles: Record<string, Article> = {
+  "product-led-growth-for-web3-teams": productLedGrowthArticle,
   "treat-the-raise-like-a-product-launch": {
     id: "treat-the-raise-like-a-product-launch",
     title: "Treat the raise like a product launch",
@@ -74,7 +83,7 @@ Launches are messy. The goal is not perfection. The goal is control, and the abi
 
 ## A launch is a system
 
-This IDO worked because narrative, education, community, and distribution were one system. Not a moment. Not a trend. Not a campaign. That mindset has shaped how I approach product, growth, and launches ever since.
+This IDO worked because narrative, education, community, and distribution were one system. Not a moment. Not a trend. Not a campaign. That mindset has shaped how I approach product, growth, and launches ever since. A raise can create attention. It does not, by itself, create a reason to keep using the product. I go further on that distinction in [Product-led growth for Web3 teams](/articles/product-led-growth-for-web3-teams).
 
 If you are building a protocol, a prediction market, or any product that needs trust before adoption, this is the work: calm strategy, fast execution, and clear thinking under pressure. That is the work I enjoy, and the work I am open to collaborating on.
     `.trim(),

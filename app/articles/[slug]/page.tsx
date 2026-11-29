@@ -68,7 +68,7 @@ function ArticleInfoCard({
     <div className="relative max-w-[220px] rounded-lg border border-zinc-200 bg-white/90 p-3 shadow-sm backdrop-blur-sm dark:border-zinc-700/50 dark:bg-zinc-900/90">
       <div className="mb-2 flex justify-end">
         <span className="text-[10px] font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-500">
-          Article
+          {article.category ?? "Article"}
         </span>
       </div>
       <div className="flex flex-col items-end gap-0.5 text-right">
@@ -207,11 +207,11 @@ export default function ArticlePage({ params }: ArticlePageProps) {
           </div>
 
           {/* About me */}
-          <section className="mt-8" aria-labelledby="about-heading">
+          <section className="relative z-30 mt-8" aria-labelledby="about-heading">
             <h2 id="about-heading" className="sr-only">
               About Francisco Lourenço
             </h2>
-            <div className="text-[15px] font-medium leading-relaxed text-zinc-600 dark:text-zinc-400">
+            <div className="group relative text-[15px] font-medium leading-relaxed text-zinc-600 dark:text-zinc-400">
               A crossover of{" "}
               <span className="underline decoration-green-400 decoration-2">
                 product
@@ -225,7 +225,7 @@ export default function ArticlePage({ params }: ArticlePageProps) {
                 tech
               </span>
               . Building and shipping ideas{" "}
-              <span className="group relative inline-block">
+              <span className="inline-block">
                 <button
                   type="button"
                   onClick={() => setIsInfoOpen(!isInfoOpen)}
@@ -240,7 +240,7 @@ export default function ArticlePage({ params }: ArticlePageProps) {
                 
                 {/* Desktop tooltip - hover only */}
                 <div
-                  className="pointer-events-none absolute left-full top-0 z-50 ml-2 hidden w-72 rounded-lg border border-zinc-200 bg-white p-3 text-[12px] leading-relaxed text-zinc-600 opacity-0 shadow-lg transition-opacity group-hover:pointer-events-auto group-hover:opacity-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400 lg:block"
+                  className="pointer-events-none absolute left-0 right-0 top-full z-50 mt-2 hidden rounded-lg border border-zinc-200 bg-white p-3 text-[12px] leading-relaxed text-zinc-600 opacity-0 shadow-lg transition-opacity group-hover:pointer-events-auto group-hover:opacity-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400 lg:block"
                   role="tooltip"
                 >
                   Data-driven marketing leader with 10+ years of experience in
@@ -397,8 +397,16 @@ export default function ArticlePage({ params }: ArticlePageProps) {
           }
         >
           <Image
-            src="/dark-mode-header-image.jpg"
-            alt=""
+            src={
+              article.id === "product-led-growth-for-web3-teams"
+                ? "/grid/grid-plg-web3.png"
+                : "/dark-mode-header-image.jpg"
+            }
+            alt={
+              article.id === "product-led-growth-for-web3-teams"
+                ? "Abstract field of signals converging into a connected system"
+                : ""
+            }
             fill
             className="object-cover"
             priority
@@ -467,6 +475,11 @@ export default function ArticlePage({ params }: ArticlePageProps) {
               >
                 {article.title}
               </h1>
+              {article.subtitle ? (
+                <p className="mt-3 max-w-2xl text-base font-medium leading-snug text-white/85 sm:text-lg">
+                  {article.subtitle}
+                </p>
+              ) : null}
             </div>
           </div>
 
@@ -497,7 +510,9 @@ export default function ArticlePage({ params }: ArticlePageProps) {
           <div className="mt-12 pt-8 border-t border-zinc-200 dark:border-zinc-800 flex flex-col gap-6 lg:flex-row lg:items-center lg:gap-8">
             <div className="min-w-0 lg:w-4/5">
               <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
-                If you&apos;d like to explore how design, technology, and purpose can work together - or turn ideas like these into reality - I&apos;d be happy to connect.
+                {article.id === "product-led-growth-for-web3-teams"
+                  ? "Building a product, developing an ecosystem or looking to establish a more effective growth strategy? Let's work together."
+                  : "If you'd like to explore how design, technology, and purpose can work together - or turn ideas like these into reality - I'd be happy to connect."}
               </p>
             </div>
             <div className="shrink-0 lg:w-1/5 flex justify-start lg:justify-end">

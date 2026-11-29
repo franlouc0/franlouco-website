@@ -361,11 +361,11 @@ export default function WorkPage({ params }: WorkPageProps) {
           </div>
 
           {/* About me */}
-          <section className="mt-8" aria-labelledby="about-heading">
+          <section className="relative z-30 mt-8" aria-labelledby="about-heading">
             <h2 id="about-heading" className="sr-only">
               About Francisco Lourenço
             </h2>
-            <div className="text-[15px] font-medium leading-relaxed text-zinc-600 dark:text-zinc-400">
+            <div className="group relative text-[15px] font-medium leading-relaxed text-zinc-600 dark:text-zinc-400">
               A crossover of{" "}
               <span className="underline decoration-green-400 decoration-2">
                 product
@@ -379,7 +379,7 @@ export default function WorkPage({ params }: WorkPageProps) {
                 tech
               </span>
               . Building and shipping ideas{" "}
-              <span className="group relative inline-block">
+              <span className="inline-block">
                 <button
                   type="button"
                   onClick={() => setIsInfoOpen(!isInfoOpen)}
@@ -394,7 +394,7 @@ export default function WorkPage({ params }: WorkPageProps) {
                 
                 {/* Desktop tooltip - hover only */}
                 <div
-                  className="pointer-events-none absolute left-full top-0 z-50 ml-2 hidden w-72 rounded-lg border border-zinc-200 bg-white p-3 text-[12px] leading-relaxed text-zinc-600 opacity-0 shadow-lg transition-opacity group-hover:pointer-events-auto group-hover:opacity-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400 lg:block"
+                  className="pointer-events-none absolute left-0 right-0 top-full z-50 mt-2 hidden rounded-lg border border-zinc-200 bg-white p-3 text-[12px] leading-relaxed text-zinc-600 opacity-0 shadow-lg transition-opacity group-hover:pointer-events-auto group-hover:opacity-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400 lg:block"
                   role="tooltip"
                 >
                   Data-driven marketing leader with 10+ years of experience in

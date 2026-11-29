@@ -1,0 +1,379 @@
+import type { ReactNode } from "react";
+
+export function ArticleHeroVisual() {
+  return (
+    <figure className="my-8">
+      <img
+        src="/articles/plg-attention-utility.svg"
+        alt="Abstract illustration of scattered signals on the left converging into a connected system on the right, from market attention to product utility."
+        width={1600}
+        height={900}
+        className="h-auto w-full rounded-lg border border-zinc-200 bg-zinc-950 dark:border-zinc-800"
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption className="mt-3 text-sm text-zinc-500 dark:text-zinc-400">
+        From market attention to product utility.
+      </figcaption>
+    </figure>
+  );
+}
+
+export function ArticlePullQuote({ quote }: { quote: string }) {
+  return (
+    <blockquote className="my-8 border-l-2 border-green-400 pl-4 text-lg font-medium leading-snug text-zinc-900 dark:text-zinc-50 sm:text-xl">
+      {quote}
+    </blockquote>
+  );
+}
+
+function FigureFrame({
+  number,
+  title,
+  description,
+  caption,
+  note,
+  children,
+}: {
+  number: string;
+  title: string;
+  description: string;
+  caption: string;
+  note?: string;
+  children: ReactNode;
+}) {
+  const titleId = `figure-${number}-title`;
+  const descId = `figure-${number}-desc`;
+  return (
+    <figure
+      className="my-8 rounded-lg border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-900/50 sm:p-6"
+      aria-labelledby={titleId}
+      aria-describedby={descId}
+    >
+      <figcaption>
+        <p className="text-[11px] font-semibold uppercase tracking-wide text-zinc-500">
+          Figure {number}
+        </p>
+        <p id={titleId} className="mt-1 text-base font-semibold text-zinc-900 dark:text-zinc-50">
+          {title}
+        </p>
+      </figcaption>
+      <div className="mt-5" role="img" aria-label={description}>
+        {children}
+      </div>
+      <p id={descId} className="mt-5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+        {caption}
+      </p>
+      {note ? (
+        <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-500">{note}</p>
+      ) : null}
+    </figure>
+  );
+}
+
+const attentionStages = [
+  {
+    width: "100%",
+    label: "Market attention",
+    detail: "KOLs, community, token launches, campaigns",
+    tone: "gap" as const,
+  },
+  {
+    width: "78%",
+    label: "Product acquisition",
+    detail: "People for whom the product can matter",
+    tone: "gap" as const,
+  },
+  {
+    width: "52%",
+    label: "Activation",
+    detail: "First product value",
+    tone: "value" as const,
+  },
+  {
+    width: "32%",
+    label: "Retention",
+    detail: "Recurring usage",
+    tone: "value" as const,
+  },
+];
+
+export function AttentionGapFigure() {
+  return (
+    <FigureFrame
+      number="01"
+      title="The attention-to-adoption gap"
+      description="A narrowing sequence from broad market attention, through product acquisition and activation, to a much smaller set of retained users. KOLs, community, token launches and campaigns sit at the wide end. First product value and recurring usage sit at the narrow end."
+      caption="Attention is an input, not an outcome."
+      note="Conceptual illustration. Not measured data."
+    >
+      <ol className="mx-auto flex max-w-xl flex-col items-center gap-2">
+        {attentionStages.map((stage) => (
+          <li
+            key={stage.label}
+            style={{ width: stage.width }}
+            className={
+              stage.tone === "value"
+                ? "rounded-md border border-green-400/40 bg-green-400/10 px-3 py-2.5 text-center"
+                : "rounded-md border border-zinc-300 bg-white px-3 py-2.5 text-center dark:border-zinc-700 dark:bg-zinc-950"
+            }
+          >
+            <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-50">{stage.label}</p>
+            <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">{stage.detail}</p>
+          </li>
+        ))}
+      </ol>
+      <p className="mt-4 text-center text-xs font-medium text-zinc-500 dark:text-zinc-400">
+        The narrow end is retained product usage. Everything above it can exist without that outcome.
+      </p>
+    </FigureFrame>
+  );
+}
+
+const loopStages = [
+  { n: "1", name: "Acquisition", detail: "Right audience" },
+  { n: "2", name: "Activation", detail: "First meaningful value" },
+  { n: "3", name: "Retention", detail: "Recurring usage" },
+  { n: "4", name: "Expansion", detail: "Increased utility" },
+  { n: "5", name: "Advocacy", detail: "Organic distribution" },
+];
+
+export function GrowthLoopFigure() {
+  return (
+    <FigureFrame
+      number="02"
+      title="The Web3 product-led growth loop"
+      description="Five stages around product value: acquisition of the right audience, activation as first meaningful value, retention as recurring usage, expansion as increased utility, and advocacy as organic distribution. Advocacy feeds back into acquisition."
+      caption="Product value sits at the centre of sustainable growth."
+    >
+      <div className="lg:hidden">
+        <ol className="space-y-2">
+          {loopStages.map((stage, index) => (
+            <li key={stage.name}>
+              <div className="rounded-md border border-zinc-300 bg-white px-3 py-2.5 dark:border-zinc-700 dark:bg-zinc-950">
+                <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-50">
+                  <span className="mr-2 text-green-500">{stage.n}</span>
+                  {stage.name}
+                </p>
+                <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">{stage.detail}</p>
+              </div>
+              {index < loopStages.length - 1 ? (
+                <p className="py-1 text-center text-xs text-zinc-400" aria-hidden="true">
+                  ↓
+                </p>
+              ) : null}
+            </li>
+          ))}
+        </ol>
+        <p className="mt-3 rounded-md border border-dashed border-green-400/50 px-3 py-2 text-center text-xs text-zinc-600 dark:text-zinc-300">
+          Advocacy returns to acquisition. Product value sits at the centre of each step.
+        </p>
+      </div>
+      <div className="relative mx-auto hidden h-[420px] max-w-lg lg:block">
+        <svg viewBox="0 0 100 100" className="absolute inset-6 h-[calc(100%-3rem)] w-[calc(100%-3rem)]" aria-hidden="true">
+          <circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" strokeWidth="0.4" className="text-zinc-300 dark:text-zinc-700" />
+          <path d="M50 18 L53 23 L47 23 Z" fill="currentColor" className="text-green-400" />
+        </svg>
+        <div className="absolute left-1/2 top-1/2 flex h-28 w-28 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-green-400/50 bg-green-400/10 text-center">
+          <p className="px-3 text-sm font-semibold leading-tight text-zinc-900 dark:text-zinc-50">
+            Product value
+          </p>
+        </div>
+        {loopStages.map((stage, index) => {
+          const angle = (-90 + index * 72) * (Math.PI / 180);
+          const x = 50 + Math.cos(angle) * 38;
+          const y = 50 + Math.sin(angle) * 38;
+          return (
+            <div
+              key={stage.name}
+              className="absolute w-36 -translate-x-1/2 -translate-y-1/2 rounded-md border border-zinc-300 bg-white px-2.5 py-2 text-center dark:border-zinc-700 dark:bg-zinc-950"
+              style={{ left: `${x}%`, top: `${y}%` }}
+            >
+              <p className="text-xs font-semibold text-zinc-900 dark:text-zinc-50">
+                <span className="text-green-500">{stage.n}</span> {stage.name}
+              </p>
+              <p className="mt-0.5 text-[11px] text-zinc-500 dark:text-zinc-400">{stage.detail}</p>
+            </div>
+          );
+        })}
+      </div>
+    </FigureFrame>
+  );
+}
+
+const planPhases = [
+  {
+    label: "Days 1-30",
+    name: "Diagnose",
+    items: ["Customer and product audit", "Activation definition", "Performance baseline"],
+  },
+  {
+    label: "Days 31-60",
+    name: "Experiment",
+    items: ["Prioritised experiments", "Onboarding improvements", "Channel validation"],
+  },
+  {
+    label: "Days 61-90",
+    name: "Consolidate",
+    items: ["Retention analysis", "Commercial evaluation", "Operating rhythm"],
+  },
+];
+
+export function NinetyDayFigure() {
+  return (
+    <FigureFrame
+      number="03"
+      title="The 90-day growth operating plan"
+      description="Three equal phases. Days 1 to 30 diagnose the customer, the product and a performance baseline, including a definition of activation. Days 31 to 60 run prioritised experiments, onboarding improvements and channel validation. Days 61 to 90 consolidate retention analysis, commercial evaluation and an operating rhythm."
+      caption="Growth begins with understanding the business, followed by experimentation and evidence-based execution."
+    >
+      <ol className="grid grid-cols-1 gap-3 lg:grid-cols-3">
+        {planPhases.map((phase, index) => (
+          <li
+            key={phase.name}
+            className="rounded-md border border-zinc-300 bg-white p-4 dark:border-zinc-700 dark:bg-zinc-950"
+          >
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-green-500">
+              {phase.label}
+            </p>
+            <p className="mt-1 text-sm font-semibold text-zinc-900 dark:text-zinc-50">{phase.name}</p>
+            <ul className="mt-3 space-y-1.5">
+              {phase.items.map((item) => (
+                <li key={item} className="text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+                  {item}
+                </li>
+              ))}
+            </ul>
+            {index < planPhases.length - 1 ? (
+              <p className="mt-3 text-xs text-zinc-400 lg:hidden" aria-hidden="true">
+                Continues into the next phase
+              </p>
+            ) : null}
+          </li>
+        ))}
+      </ol>
+    </FigureFrame>
+  );
+}
+
+const functions = [
+  { name: "Product", detail: "Utility and user experience" },
+  { name: "Marketing", detail: "Demand and positioning" },
+  { name: "Commercial", detail: "Revenue and partnerships" },
+  { name: "Operations", detail: "Systems and execution" },
+];
+
+export function LeadershipFigure() {
+  return (
+    <FigureFrame
+      number="04"
+      title="Cross-functional growth leadership"
+      description="Growth leadership at the centre, connected to product, marketing, commercial and operations. Product covers utility and user experience. Marketing covers demand and positioning. Commercial covers revenue and partnerships. Operations covers systems and execution. The functions share objectives, data and accountability."
+      caption="Growth is a business responsibility, not just a marketing function."
+    >
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        {functions.slice(0, 2).map((item) => (
+          <div
+            key={item.name}
+            className="rounded-md border border-zinc-300 bg-white px-3 py-3 dark:border-zinc-700 dark:bg-zinc-950"
+          >
+            <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-50">{item.name}</p>
+            <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">{item.detail}</p>
+          </div>
+        ))}
+      </div>
+      <div className="mx-auto mt-3 max-w-xs rounded-md border border-green-400/40 bg-green-400/10 px-3 py-3 text-center">
+        <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-50">Growth leadership</p>
+        <p className="mt-1 text-[11px] leading-relaxed text-zinc-600 dark:text-zinc-300">
+          Connects the four functions to one business outcome.
+        </p>
+      </div>
+      <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        {functions.slice(2).map((item) => (
+          <div
+            key={item.name}
+            className="rounded-md border border-zinc-300 bg-white px-3 py-3 dark:border-zinc-700 dark:bg-zinc-950"
+          >
+            <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-50">{item.name}</p>
+            <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">{item.detail}</p>
+          </div>
+        ))}
+      </div>
+      <p className="mt-4 text-center text-xs font-medium text-zinc-500 dark:text-zinc-400">
+        Shared objectives. Shared data. Shared accountability.
+      </p>
+    </FigureFrame>
+  );
+}
+
+const comparisonRows = [
+  ["Social media followers", "Qualified acquisition and product conversion"],
+  ["Connected wallets", "Participants completing a core product action"],
+  ["Transaction volume", "Recurring, meaningful product activity"],
+  ["Total value locked", "Retained and actively utilised capital"],
+  ["Airdrop participation", "Post-incentive participant retention"],
+  ["Announced partnerships", "Live integrations generating activity"],
+  ["Developer registrations", "Active production deployments"],
+  ["Token price", "Sustainable utility and protocol economics"],
+];
+
+export function AdoptionComparisonTable() {
+  return (
+    <div className="my-8 overflow-x-auto rounded-lg border border-zinc-200 dark:border-zinc-800">
+      <table className="w-full min-w-[36rem] border-collapse text-left text-sm">
+        <caption className="border-b border-zinc-200 px-4 py-3 text-left text-sm font-medium text-zinc-700 dark:border-zinc-800 dark:text-zinc-300">
+          Common indicators compared with more meaningful measures of adoption. The first column is not useless. Its relevance depends on context.
+        </caption>
+        <thead>
+          <tr className="bg-zinc-50 dark:bg-zinc-900/60">
+            <th scope="col" className="px-4 py-3 font-semibold text-zinc-900 dark:text-zinc-50">
+              Common indicator
+            </th>
+            <th scope="col" className="px-4 py-3 font-semibold text-zinc-900 dark:text-zinc-50">
+              More meaningful adoption indicator
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {comparisonRows.map(([common, meaningful]) => (
+            <tr key={common} className="border-t border-zinc-200 dark:border-zinc-800">
+              <th scope="row" className="px-4 py-3 font-medium text-zinc-700 dark:text-zinc-300">
+                {common}
+              </th>
+              <td className="px-4 py-3 text-zinc-600 dark:text-zinc-400">{meaningful}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+export function ArticleDirective({ kind }: { kind: string }) {
+  switch (kind) {
+    case "hero":
+      return <ArticleHeroVisual />;
+    case "figure attention":
+      return <AttentionGapFigure />;
+    case "figure loop":
+      return <GrowthLoopFigure />;
+    case "figure plan":
+      return <NinetyDayFigure />;
+    case "figure leadership":
+      return <LeadershipFigure />;
+    case "table adoption":
+      return <AdoptionComparisonTable />;
+    default:
+      if (kind.startsWith("quote ")) {
+        return <ArticlePullQuote quote={kind.slice(6)} />;
+      }
+      if (kind.startsWith("lead ")) {
+        return (
+          <p className="text-lg font-medium leading-relaxed text-zinc-800 dark:text-zinc-200">
+            {kind.slice(5)}
+          </p>
+        );
+      }
+      return null;
+  }
+}
