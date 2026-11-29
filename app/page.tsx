@@ -64,7 +64,7 @@ const projects = [
     id: 12,
     title: "From strategy to systems: driving growth at IBC Group",
     description: "Managing growth across technology and Web3 projects while developing AI-assisted systems for strategy and execution.",
-    image: "/grid/grid-ibc.png",
+    image: "/images/work/ibc/header.jpg",
     span: "row-span-1",
     href: "/work/driving-growth-web3-blockchain"
   },
@@ -96,13 +96,6 @@ const projects = [
     title: "Grumpy Frogz", 
     description: "A personal NFT collection built in 2022 as a Midjourney prompt experiment", 
     image: "/grid/grid-grumpy-frogz.png", 
-    span: "row-span-1" 
-  },
-  { 
-    id: 9, 
-    title: "IoT Platform", 
-    description: "Connected devices", 
-    image: "https://images.unsplash.com/photo-1557682250-33bd709cbe85?auto=format&fit=crop&w=800&q=80", 
     span: "row-span-1" 
   },
 ];
@@ -353,7 +346,7 @@ export default function Home() {
                         src={project.image}
                         alt={`${project.title} - ${project.description}`}
                         fill
-                        className="object-cover transition-transform duration-300 group-hover:scale-105"
+                        className={`object-cover transition-transform duration-300 group-hover:scale-105${project.id === 12 ? " object-[72%_center]" : ""}`}
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                         loading="lazy"
                       />
