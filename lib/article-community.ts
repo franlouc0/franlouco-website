@@ -24,7 +24,6 @@ export const communityBeforeTokenArticle: Article = {
   ],
   content: `
 :::lead A practical perspective on Web3 community building, token incentives and the difference between attracting an audience and creating an ecosystem people want to participate in.
-:::hero community
 
 ## What remains when the rewards disappear?
 

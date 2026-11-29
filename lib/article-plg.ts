@@ -35,8 +35,6 @@ Those were not the same job, and they are not a claim on the results of entire c
 
 Product-led growth deserves particular attention in Web3 because so much of the industry is organised around moments: a listing, an airdrop, a partnership announcement, a market cycle. A product business is organised around repetition. Someone comes back because the product did something useful the last time.
 
-:::hero
-
 ## What is product-led growth in Web3?
 
 Product-led growth in Web3 is a business strategy in which the utility of a blockchain product, protocol or application becomes a primary driver of acquisition, activation, retention and expansion.
