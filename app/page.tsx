@@ -60,6 +60,14 @@ const projects = [
     span: "row-span-2",
     href: "/work/scaling-sales-partnerships-blockchain"
   },
+  {
+    id: 12,
+    title: "From strategy to systems: driving growth at IBC Group",
+    description: "Managing growth across technology and Web3 projects while developing AI-assisted systems for strategy and execution.",
+    image: "/grid/grid-ibc.png",
+    span: "row-span-1",
+    href: "/work/driving-growth-web3-blockchain"
+  },
   { 
     id: 3, 
     title: "Apex Legends Manager Simulator", 
@@ -395,6 +403,22 @@ export default function Home() {
                                 style={{ width: '17px', height: '17px' }}
                               />
                               BEPRO Network
+                            </span>
+                          </div>
+                        )}
+                        {/* IBC Group tag - top-left, only for project id 12 */}
+                        {project.id === 12 && (
+                          <div className="absolute top-3 left-3 z-10">
+                            <span className="inline-flex items-center gap-1.5 rounded-md border border-white/20 bg-white/90 backdrop-blur-sm px-2 py-1 text-[10px] font-semibold text-zinc-900 shadow-lg dark:border-zinc-700/50 dark:bg-zinc-900/90 dark:text-zinc-50">
+                              <Image
+                                src="/ibcgroup.png"
+                                alt="IBC Group"
+                                width={17}
+                                height={17}
+                                className="rounded object-cover shrink-0"
+                                style={{ width: '17px', height: '17px' }}
+                              />
+                              IBC Group
                             </span>
                           </div>
                         )}

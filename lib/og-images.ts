@@ -8,6 +8,7 @@ const WORK_GRID_IMAGES: Record<string, string> = {
   "how-we-achieved-166-mom-ngo-growth": "/grid/grid-coompass.png",
   "scaling-sales-partnerships-blockchain": "/grid/grid-bepronetwork.png",
   "super-muscles-card-collection": "/grid/grid-super-muscles.png",
+  "driving-growth-web3-blockchain": "/grid/grid-ibc.png",
 };
 
 /** Grid images used on homepage for featured articles. Used as OG image for article pages. */

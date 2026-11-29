@@ -7,6 +7,11 @@ export interface Work {
   period: string;
   logo: string;
   headerImage?: string; // Header image that fills the container
+  seoTitle?: string;
+  metaDescription?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  navTitle?: string;
   numbers: {
     value: string;
     label: string;
@@ -656,27 +661,39 @@ export const works: Record<string, Work> = {
   },
   "driving-growth-web3-blockchain": {
     id: "driving-growth-web3-blockchain",
-    title: "Driving growth for Web3 projects and blockchain initiatives",
-    subtitle: "Marketing growth strategies for Web3 and blockchain",
+    title: "From strategy to systems: driving growth at IBC Group",
+    subtitle: "Connecting product, marketing, AI and operational execution across a portfolio of technology and Web3 businesses.",
+    seoTitle: "Web3 Growth & AI Operations at IBC Group",
+    metaDescription:
+      "How Francisco Lourenço connected product, growth, GTM strategy and AI-assisted execution across five featured technology projects at IBC Group.",
+    ogTitle: "From Strategy to Systems: Driving Growth at IBC Group",
+    ogDescription:
+      "Five technology projects, cross-functional growth leadership and an AI-assisted framework connecting strategy with execution.",
+    navTitle: "From strategy to systems at IBC Group",
     company: "IBC Group",
-    role: "Web3 Marketing Growth Manager",
-    period: "2025 - Present",
+    role: "Web3 Marketing & Growth Manager",
+    period: "August 2025 - July 2026",
     logo: "/ibcgroup.png",
+    headerImage: "/images/work/ibc/header.jpg",
     numbers: [
-      { value: "10+", label: "projects" },
-      { value: "200%+", label: "avg growth" }
+      { value: "5", label: "featured projects" },
+      { value: "1", label: "growth framework" },
+      { value: "12", label: "months" }
     ],
     scope: [
-      "Growth strategy",
-      "Marketing execution",
-      "Project management",
-      "Performance optimization"
+      "Growth strategy and GTM",
+      "Product development and validation",
+      "Cross-functional team management",
+      "Client and stakeholder management",
+      "AI-assisted operational systems"
     ],
     metrics: [
-      { label: "Status", value: "Active" },
+      { label: "Status", value: "Concluded" },
       { label: "Focus", value: "Growth" }
     ],
-    impact: "Driving marketing growth strategies for Web3 projects and blockchain initiatives.",
+    impact: "Managed growth across five technology and Web3 projects and built an internal system for turning strategy into execution.",
+    insight:
+      "Building a technology business that needs stronger alignment between product, growth and execution? Let's work together.",
   },
   "strategic-partnerships-web3-digital-marketing": {
     id: "strategic-partnerships-web3-digital-marketing",

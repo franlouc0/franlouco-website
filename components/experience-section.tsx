@@ -43,9 +43,9 @@ const experiences: Experience[] = [
     isActive: true,
   },
   {
-    role: "Web3 Marketing Growth Manager",
+    role: "Web3 Marketing & Growth Manager",
     company: "IBC Group",
-    years: "2025 - 2026",
+    years: "August 2025 - July 2026",
     logo: "/ibcgroup.png",
   },
   {

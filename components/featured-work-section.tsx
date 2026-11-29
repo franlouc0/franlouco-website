@@ -84,7 +84,8 @@ export function FeaturedWorkSection({}: FeaturedWorkSectionProps = {}) {
             "how-we-raised-715k-ido", // ID 1 - Polkamarkets
             "how-we-achieved-166-mom-ngo-growth", // ID 4 - Coompass
             "scaling-sales-partnerships-blockchain", // ID 7 - BEPRO Network
-            "super-muscles-card-collection" // Father-son creative collaboration
+            "super-muscles-card-collection", // Father-son creative collaboration
+            "driving-growth-web3-blockchain"
           ];
           const isActive = featuredWorkIds.includes(workId);
           
@@ -97,7 +98,7 @@ export function FeaturedWorkSection({}: FeaturedWorkSectionProps = {}) {
                 onClick={(e) => handleWorkLinkClick(e, href)}
                 className="flex items-center gap-1 text-xs text-zinc-600 transition-colors hover:text-zinc-900 hover:underline dark:text-zinc-400 dark:hover:text-zinc-200 w-full text-left"
               >
-                <span className="truncate">{work.title}</span>
+                <span className="truncate">{work.navTitle ?? work.title}</span>
                 <span className="shrink-0">→</span>
               </Link>
             );

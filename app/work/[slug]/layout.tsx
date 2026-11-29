@@ -21,8 +21,9 @@ export async function generateMetadata({
     return { title: "Work Not Found" };
   }
 
-  const title = work.title;
+  const title = work.seoTitle ?? work.title;
   const rawDescription =
+    work.metaDescription ||
     work.subtitle ||
     `${work.company} — ${work.role} (${work.period}). ${work.impact}`;
   const description =
@@ -36,8 +37,8 @@ export async function generateMetadata({
     description,
     authors: [{ name: AUTHOR_NAME }],
     openGraph: {
-      title: `${title} | Francisco Lourenço`,
-      description,
+      title: work.ogTitle ?? `${title} | Francisco Lourenço`,
+      description: work.ogDescription ?? description,
       type: "article",
       url: `${SITE_URL}/work/${work.id}`,
       siteName: "Francisco Lourenço",
@@ -45,15 +46,15 @@ export async function generateMetadata({
         {
           url: ogImage,
           width: 1200,
-          height: 800,
+          height: work.ogTitle ? 630 : 800,
           alt: `${work.company} — ${work.title}`,
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${title} | Francisco Lourenço`,
-      description,
+      title: work.ogTitle ?? `${title} | Francisco Lourenço`,
+      description: work.ogDescription ?? description,
       images: [ogImage],
     },
     alternates: {
@@ -62,6 +63,44 @@ export async function generateMetadata({
   };
 }
 
-export default function WorkLayout({ children }: WorkLayoutProps) {
-  return <>{children}</>;
+export default async function WorkLayout({ children, params }: WorkLayoutProps) {
+  const { slug } = await params;
+  const work = getWorkById(slug);
+  if (slug !== "driving-growth-web3-blockchain" || !work) {
+    return <>{children}</>;
+  }
+
+  const pageUrl = `${SITE_URL}/work/${work.id}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: work.title,
+    headline: work.title,
+    description: work.metaDescription,
+    url: pageUrl,
+    image: getWorkOgImage(work.id),
+    inLanguage: "en-GB",
+    datePublished: "2026-11-29",
+    dateModified: "2026-11-29",
+    author: {
+      "@type": "Person",
+      name: AUTHOR_NAME,
+      url: SITE_URL,
+    },
+    creator: {
+      "@type": "Person",
+      name: AUTHOR_NAME,
+      url: SITE_URL,
+    },
+    about: ["IBC Group", "Web3 growth", "Go-to-market strategy", "From Slides to Systems"],
+    keywords: "IBC Group, Web3 growth, go-to-market, From Slides to Systems, LitVM, SIXR Cricket, REalloys, SendFeedback.ai",
+    mainEntityOfPage: pageUrl,
+  };
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      {children}
+    </>
+  );
 }
