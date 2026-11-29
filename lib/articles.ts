@@ -1,3 +1,4 @@
+import { communityBeforeTokenArticle } from "./article-community";
 import { productLedGrowthArticle } from "./article-plg";
 
 export interface Article {
@@ -17,6 +18,7 @@ export interface Article {
 
 export const articles: Record<string, Article> = {
   "product-led-growth-for-web3-teams": productLedGrowthArticle,
+  "building-community-before-the-token": communityBeforeTokenArticle,
   "treat-the-raise-like-a-product-launch": {
     id: "treat-the-raise-like-a-product-launch",
     title: "Treat the raise like a product launch",

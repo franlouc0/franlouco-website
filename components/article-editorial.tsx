@@ -1,4 +1,15 @@
 import type { ReactNode } from "react";
+import {
+  AudienceCommunityFigure,
+  CommunityHeroVisual,
+  CommunityPlanFigure,
+  CommunitySignalsTable,
+  FeedbackLoopFigure,
+  MotivationFigure,
+  ParticipationLadderFigure,
+  SequenceComparisonFigure,
+  TokenReadinessFigure,
+} from "./article-community-figures";
 
 export function ArticleHeroVisual() {
   return (
@@ -27,7 +38,7 @@ export function ArticlePullQuote({ quote }: { quote: string }) {
   );
 }
 
-function FigureFrame({
+export function FigureFrame({
   number,
   title,
   description,
@@ -363,6 +374,24 @@ export function ArticleDirective({ kind }: { kind: string }) {
       return <LeadershipFigure />;
     case "table adoption":
       return <AdoptionComparisonTable />;
+    case "hero community":
+      return <CommunityHeroVisual />;
+    case "figure audience":
+      return <AudienceCommunityFigure />;
+    case "figure sequences":
+      return <SequenceComparisonFigure />;
+    case "figure ladder":
+      return <ParticipationLadderFigure />;
+    case "figure motivation":
+      return <MotivationFigure />;
+    case "figure feedback":
+      return <FeedbackLoopFigure />;
+    case "figure readiness":
+      return <TokenReadinessFigure />;
+    case "figure community-plan":
+      return <CommunityPlanFigure />;
+    case "table signals":
+      return <CommunitySignalsTable />;
     default:
       if (kind.startsWith("quote ")) {
         return <ArticlePullQuote quote={kind.slice(6)} />;

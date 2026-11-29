@@ -400,12 +400,16 @@ export default function ArticlePage({ params }: ArticlePageProps) {
             src={
               article.id === "product-led-growth-for-web3-teams"
                 ? "/grid/grid-plg-web3.png"
-                : "/dark-mode-header-image.jpg"
+                : article.id === "building-community-before-the-token"
+                  ? "/grid/grid-community-before-token.png"
+                  : "/dark-mode-header-image.jpg"
             }
             alt={
               article.id === "product-led-growth-for-web3-teams"
                 ? "Abstract field of signals converging into a connected system"
-                : ""
+                : article.id === "building-community-before-the-token"
+                  ? "A network of connected participants with a separate geometric token beside it"
+                  : ""
             }
             fill
             className="object-cover"
@@ -512,7 +516,9 @@ export default function ArticlePage({ params }: ArticlePageProps) {
               <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
                 {article.id === "product-led-growth-for-web3-teams"
                   ? "Building a product, developing an ecosystem or looking to establish a more effective growth strategy? Let's work together."
-                  : "If you'd like to explore how design, technology, and purpose can work together - or turn ideas like these into reality - I'd be happy to connect."}
+                  : article.id === "building-community-before-the-token"
+                    ? "Building a Web3 product, preparing for market or developing a community-led growth strategy? Let's work together."
+                    : "If you'd like to explore how design, technology, and purpose can work together - or turn ideas like these into reality - I'd be happy to connect."}
               </p>
             </div>
             <div className="shrink-0 lg:w-1/5 flex justify-start lg:justify-end">

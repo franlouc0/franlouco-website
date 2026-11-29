@@ -121,7 +121,7 @@ A North Star metric is the single measure of retained value a team agrees to man
 
 ## Community and incentives should reinforce product utility
 
-Community is a structural feature of Web3, not a channel to be bolted on after a token. People distribute a product, argue with it, govern it and, at their best, improve it. Ambassador programmes, referrals, quests, liquidity incentives and grants can all reinforce that, when they pay for behaviour the product needs anyway.
+Community is a structural feature of Web3, not a channel to be bolted on after a token. I have written separately about [building that community before a token tries to create one](/articles/building-community-before-the-token). People distribute a product, argue with it, govern it and, at their best, improve it. Ambassador programmes, referrals, quests, liquidity incentives and grants can all reinforce that, when they pay for behaviour the product needs anyway.
 
 They can also train the opposite behaviour. A quest that rewards a wallet connection teaches people to connect wallets. An airdrop that rewards one transaction teaches people to transact once. Liquidity incentives that pay more than the product earns teach capital to leave when the payment stops. Incentive design changes a community faster than a change of messaging, because people are rational about the reward in front of them.
 

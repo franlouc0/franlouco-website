@@ -36,6 +36,14 @@ const projects = [
     span: "row-span-1",
     href: "/articles/product-led-growth-for-web3-teams"
   },
+  {
+    id: 11,
+    title: "Building community before the token",
+    description: "Why genuine Web3 communities are built around shared purpose and product utility before financial incentives.",
+    image: "/grid/grid-community-before-token.png",
+    span: "row-span-1",
+    href: "/articles/building-community-before-the-token"
+  },
   { 
     id: 4, 
     title: "How we achieved 166% MoM NGO growth in an ESG marketplace", 
@@ -407,7 +415,7 @@ export default function Home() {
                           </div>
                         )}
                         <div className="absolute top-3 right-3 z-10">
-                          {project.id === 2 || project.id === 10 ? (
+                          {project.id === 2 || project.id === 10 || project.id === 11 ? (
                             <span className="inline-flex items-center rounded-md border border-violet-400 bg-violet-400 px-2 py-1 text-[10px] font-semibold text-white dark:border-violet-400 dark:bg-violet-400 dark:text-white">
                               Featured Article
                             </span>
