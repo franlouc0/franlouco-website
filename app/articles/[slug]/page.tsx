@@ -211,7 +211,7 @@ export default function ArticlePage({ params }: ArticlePageProps) {
             <h2 id="about-heading" className="sr-only">
               About Francisco Lourenço
             </h2>
-            <div className="group relative text-[15px] font-medium leading-relaxed text-zinc-600 dark:text-zinc-400">
+            <div className="relative text-[15px] font-medium leading-relaxed text-zinc-600 dark:text-zinc-400">
               A crossover of{" "}
               <span className="underline decoration-green-400 decoration-2">
                 product
@@ -225,7 +225,7 @@ export default function ArticlePage({ params }: ArticlePageProps) {
                 tech
               </span>
               . Building and shipping ideas{" "}
-              <span className="inline-block">
+              <span className="group inline-block">
                 <button
                   type="button"
                   onClick={() => setIsInfoOpen(!isInfoOpen)}
