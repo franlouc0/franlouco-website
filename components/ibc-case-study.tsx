@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 const projects = [
   {
@@ -179,7 +180,7 @@ export function IbcCaseStudy() {
             The deliverable is LitVM GTM Plan 3.0, an execution dashboard updated in April 2026. It covers what had changed in the strategy, the priorities, the workstreams, KOL status, a timeline, execution ownership, risks and dependencies, and success metrics by phase. The page is explicit that timelines and targets are illustrative, and that they move with partners and market conditions. I am not treating those figures as measured results.
           </p>
           <p>
-            The useful decision in the plan is the sequence. Testnet momentum, builder participation and a coherent narrative sit before a token generation event. Scaling spend before there is a product signal is listed as a risk, not as a tactic. The page also splits ownership so the client can see it: growth strategy, messaging, influencer coordination and tracking on one side; product updates, partnerships, founder visibility and approvals on the other. I did not run the product or the exchange conversations. I made the growth side legible against them. That is the same judgement I wrote about in <a className="font-medium text-green-700 underline decoration-green-400 underline-offset-2 dark:text-green-400" href="/articles/building-community-before-the-token">Building community before the token</a>.
+            The useful decision in the plan is the sequence. Testnet momentum, builder participation and a coherent narrative sit before a token generation event. Scaling spend before there is a product signal is listed as a risk, not as a tactic. The page also splits ownership so the client can see it: growth strategy, messaging, influencer coordination and tracking on one side; product updates, partnerships, founder visibility and approvals on the other. I did not run the product or the exchange conversations. I made the growth side legible against them. That is the same judgement I wrote about in <Link className="font-medium text-green-700 underline decoration-green-400 underline-offset-2 dark:text-green-400" href="/articles/building-community-before-the-token">Building community before the token</Link>.
           </p>
           <p>
             The broader objectives of the engagement were, in my judgement, substantially met. What I can point to without inventing a scoreboard is the operating model: growth activity written against product and network readiness, with owners and dependencies visible.
@@ -201,7 +202,7 @@ export function IbcCaseStudy() {
             I worked on product positioning, the growth sequence, engagement validation, audience and community strategy, distribution planning, success criteria and the risks of skipping a phase. The published deliverable is the SIXR GTM Plan. It is organised as a live engagement phase: the product is in market, and each stage is meant to earn the evidence required for the next. The page itself records the Powerplay launch and treats live engagement validation as underway. I am not adding player counts, retention rates or token results that the plan does not establish as measured outcomes.
           </p>
           <p>
-            The plan says the primary risk is not a lack of reach. It is scaling attention before product signals, retention and the referral mechanics are proven. The phases cover why the sequence exists, the live engagement work, liquidity and distribution, the split between Web2 and Web3 audiences, timelines, dependencies, positioning and what happens if a phase is skipped. The planning logic is the one I argue for in <a className="font-medium text-green-700 underline decoration-green-400 underline-offset-2 dark:text-green-400" href="/articles/product-led-growth-for-web3-teams">Product-led growth for Web3 teams</a>. A larger audience does not repair a weak reason to come back. The broader objectives of this engagement were, as I understand them, substantially met. The evidence I am willing to publish is the plan and the sequence it enforces.
+            The plan says the primary risk is not a lack of reach. It is scaling attention before product signals, retention and the referral mechanics are proven. The phases cover why the sequence exists, the live engagement work, liquidity and distribution, the split between Web2 and Web3 audiences, timelines, dependencies, positioning and what happens if a phase is skipped. The planning logic is the one I argue for in <Link className="font-medium text-green-700 underline decoration-green-400 underline-offset-2 dark:text-green-400" href="/articles/product-led-growth-for-web3-teams">Product-led growth for Web3 teams</Link>. A larger audience does not repair a weak reason to come back. The broader objectives of this engagement were, as I understand them, substantially met. The evidence I am willing to publish is the plan and the sequence it enforces.
           </p>
           <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">Scaling acquisition should follow evidence of product engagement, not substitute for it.</p>
         </div>
@@ -401,6 +402,9 @@ export function IbcCaseStudy() {
           </p>
           <p>
             The most useful contribution is not always another campaign. Sometimes it is a better system through which the business can grow.
+          </p>
+          <p>
+            The same connection between marketing leadership and a product shows up earlier at <Link className="font-medium text-green-700 underline decoration-green-400 underline-offset-2 dark:text-green-400" href="/work/how-we-raised-715k-ido">Polkamarkets</Link>, where I was CMO and co-founder. <Link className="font-medium text-green-700 underline decoration-green-400 underline-offset-2 dark:text-green-400" href="/work/i-built-an-advertising-platform-that-promises-nothing">Useless Ads</Link> is the small, solo version: product, distribution and operations, without a team.
           </p>
         </div>
       </section>

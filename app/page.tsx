@@ -176,6 +176,10 @@ export default function Home() {
             </button>
           </div>
 
+          <p className="text-sm font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
+            Marketing, Growth &amp; Operations Executive
+          </p>
+
           {/* About me */}
           <section className="relative z-30 mt-8" aria-labelledby="about-heading">
             <h2 id="about-heading" className="sr-only">
@@ -213,23 +217,7 @@ export default function Home() {
                   className="pointer-events-none absolute left-0 right-0 top-full z-50 mt-2 hidden rounded-lg border border-zinc-200 bg-white p-3 text-[12px] leading-relaxed text-zinc-600 opacity-0 shadow-lg transition-opacity group-hover:pointer-events-auto group-hover:opacity-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400 lg:block"
                   role="tooltip"
                 >
-                  Data-driven marketing leader with 10+ years of experience in
-                  Web3, blockchain, and digital marketing including hands-on
-                  leadership of multiple IDO token launches.
-                  <br />
-                  <br />
-                  I&apos;ve built and executed GTM plans that align tokenomics,
-                  messaging, and timing. Developed strong partnerships with KOLs
-                  and influencers.
-                  <br />
-                  <br />
-                  Grown vibrant communities that fueled pre-sale fundraising and
-                  drove smooth token sales.
-                  <br />
-                  <br />
-                  I&apos;m good at brand positioning, user acquisition, viral
-                  campaigns, and performance marketing to power business
-                  expansion.
+                  The professional profile covers marketing leadership, go-to-market, operations and technology ventures, across Web2 and Web3.
                 </div>
 
                 {/* Mobile modal - click to open, centered */}
@@ -254,28 +242,23 @@ export default function Home() {
                       >
                         <X className="h-4 w-4" />
                       </button>
-                      Data-driven marketing leader with 10+ years of experience in
-                      Web3, blockchain, and digital marketing including hands-on
-                      leadership of multiple IDO token launches.
-                      <br />
-                      <br />
-                      I&apos;ve built and executed GTM plans that align tokenomics,
-                      messaging, and timing. Developed strong partnerships with KOLs
-                      and influencers.
-                      <br />
-                      <br />
-                      Grown vibrant communities that fueled pre-sale fundraising and
-                      drove smooth token sales.
-                      <br />
-                      <br />
-                      I&apos;m good at brand positioning, user acquisition, viral
-                      campaigns, and performance marketing to power business
-                      expansion.
+                      The professional profile covers marketing leadership, go-to-market, operations and technology ventures, across Web2 and Web3.
                     </div>
                   </>
                 )}
               </span>
             </div>
+            <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+              Portugal-based executive and entrepreneur, working across marketing leadership, go-to-market, operations and technology ventures, from Web2 to Web3.
+            </p>
+            <p className="mt-2">
+              <Link
+                href="/about"
+                className="text-sm font-medium text-green-700 underline decoration-green-400 underline-offset-2 hover:text-green-800 dark:text-green-400"
+              >
+                Professional profile
+              </Link>
+            </p>
           </section>
 
           {/* Featured Work */}
@@ -320,6 +303,18 @@ export default function Home() {
             aria-label="Francisco Lourenço on LinkedIn"
           >
             LinkedIn
+          </Link>
+          <span
+            className="text-[8px] text-zinc-300 dark:text-zinc-800"
+            aria-hidden="true"
+          >
+            |
+          </span>
+          <Link
+            href="/about"
+            className="text-xs text-zinc-600 transition-colors hover:text-zinc-900 hover:underline dark:text-zinc-400 dark:hover:text-zinc-200"
+          >
+            Profile
           </Link>
           <span
             className="text-[8px] text-zinc-300 dark:text-zinc-800"
@@ -485,6 +480,18 @@ export default function Home() {
           aria-label="Francisco Lourenço on LinkedIn"
         >
           LinkedIn
+        </Link>
+        <span
+          className="text-[8px] text-zinc-300 dark:text-zinc-800"
+          aria-hidden="true"
+        >
+          |
+        </span>
+        <Link
+          href="/about"
+          className="text-xs text-zinc-600 transition-colors hover:text-zinc-900 hover:underline dark:text-zinc-400 dark:hover:text-zinc-200"
+        >
+          Profile
         </Link>
         <span
           className="text-[8px] text-zinc-300 dark:text-zinc-800"

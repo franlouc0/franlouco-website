@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SITE_URL, AUTHOR_NAME } from "@/lib/constants";
+import { PERSON_ID } from "@/lib/entity";
 import { getWorkOgImage } from "@/lib/og-images";
 import { getWorkById, getAllWorkIds } from "@/lib/work";
 
@@ -42,6 +43,7 @@ export async function generateMetadata({
       type: "article",
       url: `${SITE_URL}/work/${work.id}`,
       siteName: "Francisco Lourenço",
+      publishedTime: work.datePublished,
       images: [
         {
           url: ogImage,
@@ -60,6 +62,7 @@ export async function generateMetadata({
     alternates: {
       canonical: `${SITE_URL}/work/${work.id}`,
     },
+    ...(work.noindex ? { robots: { index: false, follow: true } } : {}),
   };
 }
 
@@ -87,7 +90,8 @@ export default async function WorkLayout({ children, params }: WorkLayoutProps) 
   const pageUrl = `${SITE_URL}/work/${work.id}`;
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "CreativeWork",
+    "@type": "Article",
+    "@id": `${pageUrl}#article`,
     name: work.title,
     headline: work.title,
     description: work.metaDescription,
@@ -96,19 +100,13 @@ export default async function WorkLayout({ children, params }: WorkLayoutProps) 
     inLanguage: "en-GB",
     datePublished: schema.date,
     dateModified: schema.date,
-    author: {
-      "@type": "Person",
-      name: AUTHOR_NAME,
-      url: SITE_URL,
-    },
-    creator: {
-      "@type": "Person",
-      name: AUTHOR_NAME,
-      url: SITE_URL,
-    },
-    about: schema.about,
+    author: { "@id": PERSON_ID },
+    about: schema.about.map((name) => ({ "@type": "Thing", name })),
     keywords: schema.keywords,
-    mainEntityOfPage: pageUrl,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": pageUrl,
+    },
   };
 
   return (

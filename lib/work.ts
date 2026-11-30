@@ -5,6 +5,10 @@ export interface Work {
   company: string;
   role: string;
   period: string;
+  /** ISO date the case study was published. Omit on unpublished placeholders. */
+  datePublished?: string;
+  /** Incomplete pages stay reachable but are left out of search results. */
+  noindex?: boolean;
   logo: string;
   headerImage?: string; // Header image that fills the container
   seoTitle?: string;
@@ -384,6 +388,7 @@ export const works: Record<string, Work> = {
       { label: "Role", value: "Consultant" }
     ],
     impact: "Strategic marketing and business development for Web3 projects and token launches.",
+    noindex: true,
   },
   "scaling-sales-partnerships-blockchain": {
     id: "scaling-sales-partnerships-blockchain",
@@ -673,6 +678,7 @@ export const works: Record<string, Work> = {
     company: "IBC Group",
     role: "Web3 Marketing & Growth Manager",
     period: "August 2025 - July 2026",
+    datePublished: "2026-11-29",
     logo: "/ibcgroup.png",
     headerImage: "/images/work/ibc/header.jpg",
     numbers: [
@@ -709,6 +715,7 @@ export const works: Record<string, Work> = {
     company: "Useless Ads",
     role: "Founder, Solo Builder & Growth Lead",
     period: "October 2026 onwards",
+    datePublished: "2026-11-30",
     logo: "/uselessads.png",
     headerImage: "/grid/grid-useless.png",
     numbers: [
@@ -753,6 +760,7 @@ export const works: Record<string, Work> = {
       { label: "Role", value: "Partner" }
     ],
     impact: "Strategic partnership and business development in Web3 and digital marketing.",
+    noindex: true,
   },
 };
 
@@ -763,3 +771,55 @@ export function getWorkById(id: string): Work | undefined {
 export function getAllWorkIds(): string[] {
   return Object.keys(works);
 }
+
+/** Editorial connections between finished case studies. Not generated from tags. */
+export const relatedWork: Record<string, { href: string; label: string }[]> = {
+  "how-we-raised-715k-ido": [
+    {
+      href: "/work/driving-growth-web3-blockchain",
+      label: "From Slides to Systems, later go-to-market work treated as an operating system",
+    },
+    {
+      href: "/work/i-built-an-advertising-platform-that-promises-nothing",
+      label: "Useless Ads, a smaller founder-led product and distribution experiment",
+    },
+  ],
+  "how-we-achieved-166-mom-ngo-growth": [
+    {
+      href: "/work/driving-growth-web3-blockchain",
+      label: "IBC Group, where growth work sat next to product and execution",
+    },
+    {
+      href: "/articles/imagining-ai-powered-fundraising-nonprofits",
+      label: "A later note on fundraising products for nonprofits",
+    },
+  ],
+  "scaling-sales-partnerships-blockchain": [
+    {
+      href: "/work/how-we-raised-715k-ido",
+      label: "Polkamarkets, where partnerships sat inside marketing leadership and a product launch",
+    },
+  ],
+  "super-muscles-card-collection": [
+    {
+      href: "/work/i-built-an-advertising-platform-that-promises-nothing",
+      label: "Useless Ads, another small product shaped, built and put in front of people",
+    },
+  ],
+  "driving-growth-web3-blockchain": [
+    {
+      href: "/work/how-we-raised-715k-ido",
+      label: "Polkamarkets, earlier marketing leadership inside a company I co-founded",
+    },
+    {
+      href: "/work/i-built-an-advertising-platform-that-promises-nothing",
+      label: "Useless Ads, the same loop of product, distribution and operations, run alone",
+    },
+  ],
+  "i-built-an-advertising-platform-that-promises-nothing": [
+    {
+      href: "/work/how-we-raised-715k-ido",
+      label: "Polkamarkets, company-scale marketing leadership before this one-person experiment",
+    },
+  ],
+};

@@ -4,7 +4,7 @@ import * as React from "react";
 import { ChevronUp, ChevronDown } from "lucide-react";
 import { ExperienceCard } from "./experience-card";
 
-interface Experience {
+export interface Experience {
   role: string;
   company: string;
   years: string;
@@ -13,7 +13,7 @@ interface Experience {
   isActive?: boolean;
 }
 
-const experiences: Experience[] = [
+export const experiences: Experience[] = [
   {
     role: "COO & CMO",
     company: "Amplear",

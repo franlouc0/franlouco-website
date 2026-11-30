@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { UselessRevenueCalculator } from "@/components/useless-revenue-calculator";
 
@@ -46,10 +47,31 @@ const validation = [
 
 export function UselessAdsCaseStudy() {
   return (
-    <div className="space-y-14 text-[15px] leading-relaxed text-zinc-700 dark:text-zinc-300">
+    <article className="space-y-14 text-[15px] leading-relaxed text-zinc-700 dark:text-zinc-300">
       <section aria-labelledby="opening">
         <h2 id="opening" className="sr-only">The experiment</h2>
-        <div className="space-y-4">
+        <p className="text-sm text-zinc-500 dark:text-zinc-400">
+          Case study by <Link className="font-medium text-green-700 underline decoration-green-400 underline-offset-2 dark:text-green-400" href="/about">Francisco Lourenço</Link>, founder of Useless Ads. The public experiment began on <time dateTime="2026-10-17">17 October 2026</time>. The figures below are a snapshot from <time dateTime="2026-11-30">30 November 2026</time>, not live performance.
+        </p>
+        <dl className="mt-6 grid gap-x-6 gap-y-3 border-y border-zinc-200 py-4 text-sm dark:border-zinc-800 sm:grid-cols-2">
+          <div>
+            <dt className="text-[11px] font-semibold uppercase tracking-wide text-zinc-500">Product</dt>
+            <dd className="mt-1 text-zinc-900 dark:text-zinc-50">Useless Ads</dd>
+          </div>
+          <div>
+            <dt className="text-[11px] font-semibold uppercase tracking-wide text-zinc-500">Role</dt>
+            <dd className="mt-1 text-zinc-900 dark:text-zinc-50">Founder, Solo Builder and Growth Lead</dd>
+          </div>
+          <div>
+            <dt className="text-[11px] font-semibold uppercase tracking-wide text-zinc-500">Period</dt>
+            <dd className="mt-1 text-zinc-900 dark:text-zinc-50"><time dateTime="2026-10">October 2026 onwards</time></dd>
+          </div>
+          <div>
+            <dt className="text-[11px] font-semibold uppercase tracking-wide text-zinc-500">Website</dt>
+            <dd className="mt-1"><ExternalLink href="https://uselessads.site/">uselessads.site</ExternalLink></dd>
+          </div>
+        </dl>
+        <div className="mt-6 space-y-4">
           <p>
             Most advertising platforms sell the promise of something. More impressions. More clicks. More customers. A better conversion rate. A return on the money.
           </p>
@@ -210,7 +232,7 @@ export function UselessAdsCaseStudy() {
           <p className="mt-4 text-sm text-zinc-600 dark:text-zinc-400">An independently developed application connected to existing commercial infrastructure.</p>
         </figure>
         <p>
-          The same habit of using AI to turn a brief into a working page shows up in a different setting in <a className="font-medium text-green-700 underline decoration-green-400 underline-offset-2 dark:text-green-400" href="/work/driving-growth-web3-blockchain">From strategy to systems: driving growth at IBC Group</a>. <a className="font-medium text-green-700 underline decoration-green-400 underline-offset-2 dark:text-green-400" href="/work/super-muscles-card-collection">Super Muscles</a> is the other end of that range: a small creative product, built with the same tools, for a different reason.
+          The same habit of using AI to turn a brief into a working page shows up in a different setting in <Link className="font-medium text-green-700 underline decoration-green-400 underline-offset-2 dark:text-green-400" href="/work/driving-growth-web3-blockchain">From strategy to systems: driving growth at IBC Group</Link>. <Link className="font-medium text-green-700 underline decoration-green-400 underline-offset-2 dark:text-green-400" href="/work/super-muscles-card-collection">Super Muscles</Link> is the other end of that range: a small creative product, built with the same tools, for a different reason.
         </p>
       </section>
 
@@ -393,7 +415,7 @@ export function UselessAdsCaseStudy() {
             Early customers reached through an existing network are a legitimate start. They are not, by themselves, evidence that unfamiliar people will keep finding the product and paying. I do not know the split, so I will not invent a percentage. The open question is whether there is a repeatable way for a stranger to meet Useless Ads, understand it and finish checkout.
           </p>
           <p>
-            I have written about the same distinction in a different market: attention is not adoption, and a crowd is not a community that does anything. That argument is in <a className="font-medium text-green-700 underline decoration-green-400 underline-offset-2 dark:text-green-400" href="/articles/building-community-before-the-token">Building community before the token</a> and, on the question of what happens after the first visit, in <a className="font-medium text-green-700 underline decoration-green-400 underline-offset-2 dark:text-green-400" href="/articles/product-led-growth-for-web3-teams">Product-led growth for Web3 teams</a>.
+            I have written about the same distinction in a different market: attention is not adoption, and a crowd is not a community that does anything. That argument is in <Link className="font-medium text-green-700 underline decoration-green-400 underline-offset-2 dark:text-green-400" href="/articles/building-community-before-the-token">Building community before the token</Link> and, on the question of what happens after the first visit, in <Link className="font-medium text-green-700 underline decoration-green-400 underline-offset-2 dark:text-green-400" href="/articles/product-led-growth-for-web3-teams">Product-led growth for Web3 teams</Link>.
           </p>
         </div>
       </section>
@@ -486,6 +508,6 @@ export function UselessAdsCaseStudy() {
           <p>And that was worth considerably more than $0.99.</p>
         </div>
       </section>
-    </div>
+    </article>
   );
 }

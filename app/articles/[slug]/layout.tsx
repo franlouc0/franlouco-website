@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SITE_URL, AUTHOR_NAME } from "@/lib/constants";
+import { PERSON_ID } from "@/lib/entity";
 import { getArticleById, getAllArticleIds } from "@/lib/articles";
 import { generateArticleDescription } from "@/lib/article-utils";
 import { getArticleOgImage } from "@/lib/og-images";
@@ -88,20 +89,8 @@ export default async function ArticleLayout({ children, params }: ArticleLayoutP
     articleSection: article.category ?? article.tags[0],
     keywords: article.tags.join(", "),
     wordCount,
-    author: {
-      "@type": "Person",
-      name: AUTHOR_NAME,
-      url: SITE_URL,
-      sameAs: [
-        "https://www.linkedin.com/in/franlouco/",
-        "https://github.com/franlouc0",
-      ],
-    },
-    publisher: {
-      "@type": "Person",
-      name: AUTHOR_NAME,
-      url: SITE_URL,
-    },
+    author: { "@id": PERSON_ID },
+    publisher: { "@id": PERSON_ID },
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": pageUrl,

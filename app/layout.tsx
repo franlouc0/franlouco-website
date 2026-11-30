@@ -3,37 +3,26 @@ import { Inter } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
-import { SITE_URL, SITE_NAME, AUTHOR_NAME, AUTHOR_EMAIL, DEFAULT_LOCALE } from "@/lib/constants";
+import { SITE_URL, SITE_NAME, AUTHOR_NAME, DEFAULT_LOCALE } from "@/lib/constants";
+import { SITE_DESCRIPTION, personJsonLd, websiteJsonLd } from "@/lib/entity";
 
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Francisco Lourenço | Product, Growth, AI & Web3 Expert",
+    default: "Francisco Lourenço | Marketing, Growth & Operations Executive",
     template: "%s | Francisco Lourenço",
   },
-  description:
-    "Product & Growth expert. CMO & Co-Founder at Coompass. 10+ years in digital marketing, IDO launches, token sales, community building. Product, growth & tech.",
+  description: SITE_DESCRIPTION,
   keywords: [
     "Francisco Lourenço",
-    "Product Manager",
-    "Growth Marketing",
-    "Web3 Marketing",
-    "CMO",
-    "IDO Launch",
-    "Token Sales",
-    "Community Building",
-    "Digital Marketing",
-    "AI Marketing",
-    "Blockchain Marketing",
-    "Coompass",
-    "Polkamarkets",
-    "Polkastarter",
-    "Product Strategy",
-    "Growth Strategy",
-    "Web3 Consultant",
-    "Marketing Consultant",
+    "marketing leadership",
+    "growth strategy",
+    "go-to-market",
+    "operations",
+    "entrepreneurship",
+    "Web3",
     "Portugal",
   ],
   authors: [{ name: AUTHOR_NAME, url: SITE_URL }],
@@ -61,23 +50,21 @@ export const metadata: Metadata = {
     locale: DEFAULT_LOCALE,
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: "Francisco Lourenço | Product, Growth, AI & Web3 Expert",
-    description:
-      "Product & Growth expert. CMO & Co-Founder at Coompass. 10+ years in digital marketing, IDO launches, token sales, community building. Product, growth & tech.",
+    title: "Francisco Lourenço | Marketing, Growth & Operations Executive",
+    description: SITE_DESCRIPTION,
     images: [
       {
         url: `${SITE_URL}/opengraph-image2.png`,
         width: 1200,
         height: 800,
-        alt: "Francisco Lourenço - Product, Growth, AI & Web3 Expert",
+        alt: "Francisco Lourenço, marketing, growth and operations executive",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Francisco Lourenço | Product, Growth, AI & Web3 Expert",
-    description:
-      "Product & Growth expert. CMO & Co-Founder at Coompass. 10+ years in digital marketing, IDO launches, token sales, community building.",
+    title: "Francisco Lourenço | Marketing, Growth & Operations Executive",
+    description: SITE_DESCRIPTION,
     images: [`${SITE_URL}/opengraph-image2.png`],
   },
   robots: {
@@ -107,97 +94,9 @@ export const viewport: Viewport = {
   ],
 };
 
-// JSON-LD Structured Data - defined outside component for better performance
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Francisco Lourenço",
-  jobTitle: "Product & Growth Expert | CMO & Co-Founder",
-  description:
-    "Product and Growth expert specializing in AI, Software, and Web3. CMO & Co-Founder at Coompass.",
-  url: SITE_URL,
-  image: {
-    "@type": "ImageObject",
-    url: `${SITE_URL}/opengraph-image2.png`,
-    width: 1200,
-    height: 800,
-    caption: "Francisco Lourenço - Product, Growth, AI & Web3 Expert",
-  },
-  email: AUTHOR_EMAIL,
-  sameAs: [
-    "https://www.linkedin.com/in/franlouco/",
-    "https://github.com/franlouc0",
-  ],
-  alumniOf: [
-    {
-      "@type": "Organization",
-      name: "Würth Portugal",
-    },
-    {
-      "@type": "Organization",
-      name: "AKI Portugal",
-    },
-    {
-      "@type": "Organization",
-      name: "Havas Media Portugal",
-    },
-    {
-      "@type": "Organization",
-      name: "ZON Optimus",
-    },
-  ],
-  hasOccupation: [
-    {
-      "@type": "Occupation",
-      name: "COO & CMO",
-      occupationLocation: {
-        "@type": "Organization",
-        name: "Amplear",
-      },
-    },
-    {
-      "@type": "Occupation",
-      name: "Advisor",
-      occupationLocation: {
-        "@type": "Organization",
-        name: "Superstables",
-      },
-    },
-    {
-      "@type": "Occupation",
-      name: "Advisor",
-      occupationLocation: {
-        "@type": "Organization",
-        name: "Coompass",
-      },
-    },
-    {
-      "@type": "Occupation",
-      name: "Partner",
-      occupationLocation: {
-        "@type": "Organization",
-        name: "Broadpath",
-      },
-    },
-  ],
-  knowsAbout: [
-    "Product Management",
-    "Growth Marketing",
-    "Web3 Marketing",
-    "IDO Launch",
-    "Token Sales",
-    "Community Building",
-    "Digital Marketing",
-    "AI Marketing",
-    "Blockchain",
-    "Blockchain Marketing",
-    "Product Strategy",
-    "Growth Strategy",
-  ],
-  address: {
-    "@type": "PostalAddress",
-    addressCountry: "PT",
-  },
+  "@graph": [personJsonLd, websiteJsonLd],
 };
 
 export default function RootLayout({
