@@ -65,7 +65,7 @@ const projects = [
     title: "From strategy to systems: driving growth at IBC Group",
     description: "Managing growth across technology and Web3 projects while developing AI-assisted systems for strategy and execution.",
     image: "/images/work/ibc/header.jpg",
-    span: "row-span-1",
+    span: "row-span-2",
     href: "/work/driving-growth-web3-blockchain"
   },
   { 

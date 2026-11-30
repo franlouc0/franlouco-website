@@ -136,26 +136,34 @@ export function IbcCaseStudy() {
         <p className="mt-4">
           These five projects are the portfolio this case study covers. I am not describing a larger unnamed book of clients. The products, markets and commercial objectives differed. The responsibility did not: understand the business, name the growth challenge, set priorities and connect those priorities to something a team can run.
         </p>
-        <ul className="mt-6 grid gap-4 sm:grid-cols-2">
-          {projects.map((project) => (
-            <li key={project.id} className={project.id === "framework" ? "sm:col-span-2" : undefined}>
-              <a href={`#${project.id}`} className="group block overflow-hidden rounded-lg border border-zinc-200 bg-zinc-950 dark:border-zinc-800">
-                <Image
-                  src={project.image}
-                  alt={project.alt}
-                  width={1400}
-                  height={880}
-                  className="h-40 w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02] sm:h-48"
-                />
-                <div className="p-4">
-                  <p className="text-[11px] font-semibold uppercase tracking-wide text-green-400">{project.category}</p>
-                  <p className="mt-1 text-sm font-semibold text-zinc-50">{project.name}</p>
-                  <p className="mt-1 text-xs leading-relaxed text-zinc-400">{project.text}</p>
-                </div>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-6 w-full overflow-hidden py-2 motion-reduce:overflow-x-auto">
+          <div className="flex w-max animate-marquee gap-4 hover:[animation-play-state:paused] motion-reduce:animate-none">
+            {[0, 1].map((copy) =>
+              projects.map((project) => (
+                <a
+                  key={`${copy}-${project.id}`}
+                  href={`#${project.id}`}
+                  aria-hidden={copy === 1 ? true : undefined}
+                  tabIndex={copy === 1 ? -1 : undefined}
+                  className="group block w-64 shrink-0 overflow-hidden rounded-lg border border-zinc-200 bg-zinc-950 dark:border-zinc-800"
+                >
+                  <Image
+                    src={project.image}
+                    alt={copy === 0 ? project.alt : ""}
+                    width={640}
+                    height={400}
+                    className="h-36 w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+                  />
+                  <div className="p-4">
+                    <p className="text-[11px] font-semibold uppercase tracking-wide text-green-400">{project.category}</p>
+                    <p className="mt-1 text-sm font-semibold text-zinc-50">{project.name}</p>
+                    <p className="mt-1 text-xs leading-relaxed text-zinc-400">{project.text}</p>
+                  </div>
+                </a>
+              ))
+            )}
+          </div>
+        </div>
       </section>
 
       <section id="litvm" aria-labelledby="litvm-heading" className="scroll-mt-6">
