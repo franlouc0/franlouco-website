@@ -63,10 +63,24 @@ export async function generateMetadata({
   };
 }
 
+const caseStudySchema: Record<string, { date: string; about: string[]; keywords: string }> = {
+  "driving-growth-web3-blockchain": {
+    date: "2026-11-29",
+    about: ["IBC Group", "Web3 growth", "Go-to-market strategy", "From Slides to Systems"],
+    keywords: "IBC Group, Web3 growth, go-to-market, From Slides to Systems, LitVM, SIXR Cricket, REalloys, SendFeedback.ai",
+  },
+  "useless-ads": {
+    date: "2026-11-30",
+    about: ["Useless Ads", "AI-assisted software development", "Building in public", "Micro-subscriptions"],
+    keywords: "Useless Ads, building in public, AI-assisted development, micro-SaaS, organic growth, Cursor, Stripe, Supabase",
+  },
+};
+
 export default async function WorkLayout({ children, params }: WorkLayoutProps) {
   const { slug } = await params;
   const work = getWorkById(slug);
-  if (slug !== "driving-growth-web3-blockchain" || !work) {
+  const schema = caseStudySchema[slug];
+  if (!schema || !work) {
     return <>{children}</>;
   }
 
@@ -80,8 +94,8 @@ export default async function WorkLayout({ children, params }: WorkLayoutProps) 
     url: pageUrl,
     image: getWorkOgImage(work.id),
     inLanguage: "en-GB",
-    datePublished: "2026-11-29",
-    dateModified: "2026-11-29",
+    datePublished: schema.date,
+    dateModified: schema.date,
     author: {
       "@type": "Person",
       name: AUTHOR_NAME,
@@ -92,8 +106,8 @@ export default async function WorkLayout({ children, params }: WorkLayoutProps) 
       name: AUTHOR_NAME,
       url: SITE_URL,
     },
-    about: ["IBC Group", "Web3 growth", "Go-to-market strategy", "From Slides to Systems"],
-    keywords: "IBC Group, Web3 growth, go-to-market, From Slides to Systems, LitVM, SIXR Cricket, REalloys, SendFeedback.ai",
+    about: schema.about,
+    keywords: schema.keywords,
     mainEntityOfPage: pageUrl,
   };
 

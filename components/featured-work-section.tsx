@@ -85,7 +85,8 @@ export function FeaturedWorkSection({}: FeaturedWorkSectionProps = {}) {
             "how-we-achieved-166-mom-ngo-growth", // ID 4 - Coompass
             "scaling-sales-partnerships-blockchain", // ID 7 - BEPRO Network
             "super-muscles-card-collection", // Father-son creative collaboration
-            "driving-growth-web3-blockchain"
+            "driving-growth-web3-blockchain",
+            "useless-ads"
           ];
           const isActive = featuredWorkIds.includes(workId);
           

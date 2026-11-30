@@ -10,6 +10,7 @@ import { FeaturedArticlesSection } from "@/components/featured-articles-section"
 import { FeaturedWorkSection } from "@/components/featured-work-section";
 import { ContactModal } from "@/components/contact-modal";
 import { IbcCaseStudy } from "@/components/ibc-case-study";
+import { UselessAdsCaseStudy } from "@/components/useless-ads-case-study";
 import { use, useState, useEffect, useRef } from "react";
 import { getWorkById, type Work } from "@/lib/work";
 import { getYouTubeVideoId } from "@/lib/utils";
@@ -559,7 +560,9 @@ export default function WorkPage({ params }: WorkPageProps) {
             className={
               work.id === "driving-growth-web3-blockchain"
                 ? "object-cover object-[72%_center]"
-                : "object-cover"
+                : work.id === "useless-ads"
+                  ? "object-cover object-center"
+                  : "object-cover"
             }
             priority
           />
@@ -569,7 +572,9 @@ export default function WorkPage({ params }: WorkPageProps) {
             className={
               work.id === "driving-growth-web3-blockchain"
                 ? "absolute inset-0 bg-gradient-to-r from-black/75 via-black/35 to-black/25"
-                : "absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-black/80"
+                : work.id === "useless-ads"
+                  ? "absolute inset-0 bg-gradient-to-b from-black/75 via-black/55 to-black/80"
+                  : "absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-black/80"
             }
           />
           
@@ -681,6 +686,7 @@ export default function WorkPage({ params }: WorkPageProps) {
             <WorkInfoCard work={work} scrollProgress={0} variant="mobile" />
           </div>
           {work.id === "driving-growth-web3-blockchain" && <IbcCaseStudy />}
+          {work.id === "useless-ads" && <UselessAdsCaseStudy />}
 
           {/* Visual Proof Section - Seamless Gallery */}
           {work.id !== "driving-growth-web3-blockchain" && work.visuals && work.visuals.length > 0 && (

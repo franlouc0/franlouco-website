@@ -77,10 +77,11 @@ const projects = [
   },
   { 
     id: 5, 
-    title: "The Useless Directory", 
-    description: "A digital marketplace for useless products. Pay cents. Get a pixel. Expect nothing.", 
-    image: "/grid/grid-useless.png", 
-    span: "row-span-1" 
+    title: "I built an advertising platform that promises nothing",
+    description: "From idea to €140 in six weeks. A solo experiment in AI-assisted development, micro-subscriptions and organic distribution.",
+    image: "/grid/grid-useless.png",
+    span: "row-span-1",
+    href: "/work/useless-ads"
   },
   { 
     id: 6, 
@@ -396,6 +397,22 @@ export default function Home() {
                                 style={{ width: '17px', height: '17px' }}
                               />
                               BEPRO Network
+                            </span>
+                          </div>
+                        )}
+                        {/* Useless Ads tag - top-left, only for project id 5 */}
+                        {project.id === 5 && (
+                          <div className="absolute top-3 left-3 z-10">
+                            <span className="inline-flex items-center gap-1.5 rounded-md border border-white/20 bg-white/90 backdrop-blur-sm px-2 py-1 text-[10px] font-semibold text-zinc-900 shadow-lg dark:border-zinc-700/50 dark:bg-zinc-900/90 dark:text-zinc-50">
+                              <Image
+                                src="/uselessads.png"
+                                alt="Useless Ads"
+                                width={17}
+                                height={17}
+                                className="rounded object-cover shrink-0"
+                                style={{ width: "17px", height: "17px" }}
+                              />
+                              Useless Ads
                             </span>
                           </div>
                         )}

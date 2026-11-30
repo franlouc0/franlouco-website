@@ -695,6 +695,41 @@ export const works: Record<string, Work> = {
     insight:
       "Building a technology business that needs stronger alignment between product, growth and execution? Let's work together.",
   },
+  "useless-ads": {
+    id: "useless-ads",
+    title: "I built an advertising platform that promises nothing",
+    subtitle: "What a $0.99/week side project taught me about building with AI, monetisation and organic growth.",
+    seoTitle: "Building Useless Ads: A Solo Founder Experiment",
+    metaDescription:
+      "How I built Useless Ads with AI, generated €140 in six weeks and tested organic customer acquisition through X, founder communities and product listings.",
+    ogTitle: "I built an advertising platform that promises nothing",
+    ogDescription:
+      "A solo experiment in AI-assisted development, micro-subscriptions and organic distribution. About €140 in six weeks.",
+    navTitle: "Building and selling Useless Ads",
+    company: "Useless Ads",
+    role: "Founder, Solo Builder & Growth Lead",
+    period: "October 2026 onwards",
+    logo: "/uselessads.png",
+    headerImage: "/grid/grid-useless.png",
+    numbers: [
+      { value: "€140", label: "total revenue" },
+      { value: "€15", label: "MRR" },
+      { value: "15/50", label: "spots occupied" },
+    ],
+    scope: [
+      "Product strategy",
+      "AI-assisted development",
+      "SaaS monetisation",
+      "Growth and distribution",
+      "Product analytics",
+    ],
+    metrics: [
+      { label: "Snapshot", value: "30 Nov 2026" },
+      { label: "Focus", value: "Product experiment" },
+    ],
+    impact: "A solo product experiment in AI-assisted development, micro-subscriptions and organic distribution.",
+    insight: "Building a product, testing a new business model or looking to connect product and growth? Let's work together.",
+  },
   "strategic-partnerships-web3-digital-marketing": {
     id: "strategic-partnerships-web3-digital-marketing",
     title: "Strategic partnerships in Web3 and digital marketing",
