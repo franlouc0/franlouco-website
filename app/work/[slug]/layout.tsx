@@ -69,7 +69,7 @@ const caseStudySchema: Record<string, { date: string; about: string[]; keywords:
     about: ["IBC Group", "Web3 growth", "Go-to-market strategy", "From Slides to Systems"],
     keywords: "IBC Group, Web3 growth, go-to-market, From Slides to Systems, LitVM, SIXR Cricket, REalloys, SendFeedback.ai",
   },
-  "useless-ads": {
+  "i-built-an-advertising-platform-that-promises-nothing": {
     date: "2026-11-30",
     about: ["Useless Ads", "AI-assisted software development", "Building in public", "Micro-subscriptions"],
     keywords: "Useless Ads, building in public, AI-assisted development, micro-SaaS, organic growth, Cursor, Stripe, Supabase",

@@ -695,8 +695,8 @@ export const works: Record<string, Work> = {
     insight:
       "Building a technology business that needs stronger alignment between product, growth and execution? Let's work together.",
   },
-  "useless-ads": {
-    id: "useless-ads",
+  "i-built-an-advertising-platform-that-promises-nothing": {
+    id: "i-built-an-advertising-platform-that-promises-nothing",
     title: "I built an advertising platform that promises nothing",
     subtitle: "What a $0.99/week side project taught me about building with AI, monetisation and organic growth.",
     seoTitle: "Building Useless Ads: A Solo Founder Experiment",

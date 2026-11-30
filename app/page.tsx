@@ -81,7 +81,7 @@ const projects = [
     description: "From idea to €140 in six weeks. A solo experiment in AI-assisted development, micro-subscriptions and organic distribution.",
     image: "/grid/grid-useless.png",
     span: "row-span-2",
-    href: "/work/useless-ads"
+    href: "/work/i-built-an-advertising-platform-that-promises-nothing"
   },
   { 
     id: 6, 

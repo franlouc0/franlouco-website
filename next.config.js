@@ -21,6 +21,11 @@ const nextConfig = {
         destination: "/articles/treat-the-raise-like-a-product-launch",
         permanent: true,
       },
+      {
+        source: "/work/useless-ads",
+        destination: "/work/i-built-an-advertising-platform-that-promises-nothing",
+        permanent: true,
+      },
     ];
   },
 }

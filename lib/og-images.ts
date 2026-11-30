@@ -9,7 +9,7 @@ const WORK_GRID_IMAGES: Record<string, string> = {
   "scaling-sales-partnerships-blockchain": "/grid/grid-bepronetwork.png",
   "super-muscles-card-collection": "/grid/grid-super-muscles.png",
   "driving-growth-web3-blockchain": "/grid/grid-ibc.png",
-  "useless-ads": "/grid/grid-useless.png",
+  "i-built-an-advertising-platform-that-promises-nothing": "/grid/grid-useless.png",
 };
 
 /** Grid images used on homepage for featured articles. Used as OG image for article pages. */

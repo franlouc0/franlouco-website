@@ -15,7 +15,7 @@ const FEATURED_WORK_IDS = [
   "scaling-sales-partnerships-blockchain",
   "super-muscles-card-collection",
   "driving-growth-web3-blockchain",
-  "useless-ads",
+  "i-built-an-advertising-platform-that-promises-nothing",
 ];
 
 export function FeaturedWorkSection({}: FeaturedWorkSectionProps = {}) {
