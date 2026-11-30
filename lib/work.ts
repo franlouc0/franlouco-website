@@ -763,7 +763,3 @@ export function getWorkById(id: string): Work | undefined {
 export function getAllWorkIds(): string[] {
   return Object.keys(works);
 }
-
-export function getAllWorks(): Work[] {
-  return Object.values(works);
-}

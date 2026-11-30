@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { X, ChevronDown, Check } from "lucide-react";
+import { INQUIRY_OPTIONS } from "@/lib/contact";
 
 interface ContactModalProps {
   isOpen: boolean;
@@ -415,7 +416,7 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
       });
-      const data = await res.json().catch(() => ({}));
+      await res.json().catch(() => ({}));
       if (!res.ok) {
         setSubmitStatus("error");
         return;
@@ -545,17 +546,7 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
                   onChange={(value) => handleMultiselectChange("inquiryType", value)}
                   placeholder="Select an option..."
                   required
-                  options={[
-                    { value: "marketing-growth", label: "Marketing & Growth Strategy" },
-                    { value: "ido-token", label: "IDO/Token Launch Consultation" },
-                    { value: "community", label: "Community Building & Engagement" },
-                    { value: "partnership", label: "Partnership Opportunities" },
-                    { value: "advisory", label: "Advisory Role" },
-                    { value: "speaking", label: "Speaking/Content Collaboration" },
-                    { value: "hiring", label: "Career Opportunity (I'm hiring)" },
-                    { value: "job-seeking", label: "Job Opportunity (I'm looking for work)" },
-                    { value: "general", label: "General Inquiry" },
-                  ]}
+                  options={[...INQUIRY_OPTIONS]}
                 />
               </div>
 

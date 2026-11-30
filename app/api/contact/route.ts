@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
+import { escapeHtml, inquiryLabels, isValidEmail } from "@/lib/contact";
 
 const CONTACT_EMAIL = process.env.CONTACT_EMAIL ?? "francisco.guerra.lourenco@gmail.com";
 const FROM_EMAIL = process.env.RESEND_FROM_EMAIL ?? "onboarding@resend.dev";
@@ -56,7 +57,6 @@ export async function POST(request: Request) {
       { status: 429 }
     );
   }
-  recordRequest(ip);
 
   let body: { inquiryType?: string[]; name?: string; email?: string; message?: string };
   try {
@@ -65,42 +65,52 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid JSON body." }, { status: 400 });
   }
 
-  const { inquiryType = [], name, email, message } = body;
+  const name = body.name?.trim() ?? "";
+  const email = body.email?.trim() ?? "";
+  const message = body.message?.trim() ?? "";
+  const labels = inquiryLabels(body.inquiryType);
 
-  if (!name?.trim() || !email?.trim() || !message?.trim()) {
+  if (!name || !email || !message) {
     return NextResponse.json(
       { error: "Name, email, and message are required." },
       { status: 400 }
     );
   }
+  if (name.length > 200 || message.length > 5000 || !isValidEmail(email)) {
+    return NextResponse.json(
+      { error: "Please check the name, email, and message." },
+      { status: 400 }
+    );
+  }
 
-  const inquiryLabel = Array.isArray(inquiryType) && inquiryType.length > 0
-    ? inquiryType.join(", ")
-    : "Not specified";
+  recordRequest(ip);
 
+  const inquiryLabel = labels.length > 0 ? labels.join(", ") : "Not specified";
+  const safeName = escapeHtml(name);
   const html = `
-    <p><strong>Inquiry type:</strong> ${inquiryLabel}</p>
-    <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+    <p><strong>Inquiry type:</strong> ${escapeHtml(inquiryLabel)}</p>
+    <p><strong>Name:</strong> ${safeName}</p>
     <p><strong>Email:</strong> ${escapeHtml(email)}</p>
     <p><strong>Message:</strong></p>
     <pre>${escapeHtml(message)}</pre>
   `;
 
-  const from = FROM_NAME ? `"${FROM_NAME.replace(/"/g, '\\"')}" <${FROM_EMAIL}>` : FROM_EMAIL;
-  const replyTo = `"${name.trim().replace(/"/g, '\\"')}" <${email.trim()}>`;
+  const from = FROM_NAME ? `"${FROM_NAME.replace(/"/g, "")}" <${FROM_EMAIL}>` : FROM_EMAIL;
+  const replyTo = email;
+  const subjectName = name.replace(/[\r\n"]/g, " ").slice(0, 200);
 
   const { data, error } = await resend.emails.send({
     from,
     to: CONTACT_EMAIL,
     replyTo,
-    subject: `${SUBJECT_PREFIX}: ${escapeHtml(name)}`,
+    subject: `${SUBJECT_PREFIX}: ${subjectName}`,
     html,
   });
 
   if (error) {
     console.error("Resend error:", error);
     return NextResponse.json(
-      { error: error.message ?? "Failed to send email." },
+      { error: "Failed to send email." },
       { status: 500 }
     );
   }
@@ -108,11 +118,3 @@ export async function POST(request: Request) {
   return NextResponse.json({ success: true, id: data?.id });
 }
 
-function escapeHtml(text: string): string {
-  return text
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#039;");
-}

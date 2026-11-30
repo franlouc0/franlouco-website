@@ -80,7 +80,7 @@ const projects = [
     title: "I built an advertising platform that promises nothing",
     description: "From idea to €140 in six weeks. A solo experiment in AI-assisted development, micro-subscriptions and organic distribution.",
     image: "/grid/grid-useless.png",
-    span: "row-span-1",
+    span: "row-span-2",
     href: "/work/useless-ads"
   },
   { 
@@ -100,6 +100,33 @@ const projects = [
     span: "row-span-1" 
   },
 ];
+
+const PROJECT_BADGES: Record<number, { src: string; label: string }> = {
+  1: { src: "/polkamarkets.jpg", label: "Polkamarkets" },
+  4: { src: "/coompass.jpg", label: "Coompass" },
+  5: { src: "/uselessads.png", label: "Useless Ads" },
+  6: { src: "/supermuscles.png", label: "Super Muscles" },
+  7: { src: "/bepronetwork.jpg", label: "BEPRO Network" },
+  12: { src: "/ibcgroup.png", label: "IBC Group" },
+};
+
+function ProjectBadge({ src, label }: { src: string; label: string }) {
+  return (
+    <div className="absolute top-3 left-3 z-10">
+      <span className="inline-flex items-center gap-1.5 rounded-md border border-white/20 bg-white/90 backdrop-blur-sm px-2 py-1 text-[10px] font-semibold text-zinc-900 shadow-lg dark:border-zinc-700/50 dark:bg-zinc-900/90 dark:text-zinc-50">
+        <Image
+          src={src}
+          alt={label}
+          width={17}
+          height={17}
+          className="rounded object-cover shrink-0"
+          style={{ width: "17px", height: "17px" }}
+        />
+        {label}
+      </span>
+    </div>
+  );
+}
 
 export default function Home() {
   const [isContactOpen, setIsContactOpen] = useState(false);
@@ -352,101 +379,8 @@ export default function Home() {
                         loading="lazy"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent">
-                        {/* Polkamarkets tag - top-left, only for project id 1 */}
-                        {project.id === 1 && (
-                          <div className="absolute top-3 left-3 z-10">
-                            <span className="inline-flex items-center gap-1.5 rounded-md border border-white/20 bg-white/90 backdrop-blur-sm px-2 py-1 text-[10px] font-semibold text-zinc-900 shadow-lg dark:border-zinc-700/50 dark:bg-zinc-900/90 dark:text-zinc-50">
-                              <Image
-                                src="/polkamarkets.jpg"
-                                alt="Polkamarkets"
-                                width={17}
-                                height={17}
-                                className="rounded object-cover shrink-0"
-                                style={{ width: '17px', height: '17px' }}
-                              />
-                              Polkamarkets
-                            </span>
-                          </div>
-                        )}
-                        {/* Coompass tag - top-left, only for project id 4 */}
-                        {project.id === 4 && (
-                          <div className="absolute top-3 left-3 z-10">
-                            <span className="inline-flex items-center gap-1.5 rounded-md border border-white/20 bg-white/90 backdrop-blur-sm px-2 py-1 text-[10px] font-semibold text-zinc-900 shadow-lg dark:border-zinc-700/50 dark:bg-zinc-900/90 dark:text-zinc-50">
-                              <Image
-                                src="/coompass.jpg"
-                                alt="Coompass"
-                                width={17}
-                                height={17}
-                                className="rounded object-cover shrink-0"
-                                style={{ width: '17px', height: '17px' }}
-                              />
-                              Coompass
-                            </span>
-                          </div>
-                        )}
-                        {/* BEPRO Network tag - top-left, only for project id 7 */}
-                        {project.id === 7 && (
-                          <div className="absolute top-3 left-3 z-10">
-                            <span className="inline-flex items-center gap-1.5 rounded-md border border-white/20 bg-white/90 backdrop-blur-sm px-2 py-1 text-[10px] font-semibold text-zinc-900 shadow-lg dark:border-zinc-700/50 dark:bg-zinc-900/90 dark:text-zinc-50">
-                              <Image
-                                src="/bepronetwork.jpg"
-                                alt="BEPRO Network"
-                                width={17}
-                                height={17}
-                                className="rounded object-cover shrink-0"
-                                style={{ width: '17px', height: '17px' }}
-                              />
-                              BEPRO Network
-                            </span>
-                          </div>
-                        )}
-                        {/* Useless Ads tag - top-left, only for project id 5 */}
-                        {project.id === 5 && (
-                          <div className="absolute top-3 left-3 z-10">
-                            <span className="inline-flex items-center gap-1.5 rounded-md border border-white/20 bg-white/90 backdrop-blur-sm px-2 py-1 text-[10px] font-semibold text-zinc-900 shadow-lg dark:border-zinc-700/50 dark:bg-zinc-900/90 dark:text-zinc-50">
-                              <Image
-                                src="/uselessads.png"
-                                alt="Useless Ads"
-                                width={17}
-                                height={17}
-                                className="rounded object-cover shrink-0"
-                                style={{ width: "17px", height: "17px" }}
-                              />
-                              Useless Ads
-                            </span>
-                          </div>
-                        )}
-                        {/* IBC Group tag - top-left, only for project id 12 */}
-                        {project.id === 12 && (
-                          <div className="absolute top-3 left-3 z-10">
-                            <span className="inline-flex items-center gap-1.5 rounded-md border border-white/20 bg-white/90 backdrop-blur-sm px-2 py-1 text-[10px] font-semibold text-zinc-900 shadow-lg dark:border-zinc-700/50 dark:bg-zinc-900/90 dark:text-zinc-50">
-                              <Image
-                                src="/ibcgroup.png"
-                                alt="IBC Group"
-                                width={17}
-                                height={17}
-                                className="rounded object-cover shrink-0"
-                                style={{ width: '17px', height: '17px' }}
-                              />
-                              IBC Group
-                            </span>
-                          </div>
-                        )}
-                        {/* Super Muscles tag - top-left, only for project id 6 */}
-                        {project.id === 6 && (
-                          <div className="absolute top-3 left-3 z-10">
-                            <span className="inline-flex items-center gap-1.5 rounded-md border border-white/20 bg-white/90 backdrop-blur-sm px-2 py-1 text-[10px] font-semibold text-zinc-900 shadow-lg dark:border-zinc-700/50 dark:bg-zinc-900/90 dark:text-zinc-50">
-                              <Image
-                                src="/supermuscles.png"
-                                alt="Super Muscles"
-                                width={17}
-                                height={17}
-                                className="rounded object-cover shrink-0"
-                                style={{ width: '17px', height: '17px' }}
-                              />
-                              Super Muscles
-                            </span>
-                          </div>
+                        {PROJECT_BADGES[project.id] && (
+                          <ProjectBadge src={PROJECT_BADGES[project.id].src} label={PROJECT_BADGES[project.id].label} />
                         )}
                         <div className="absolute top-3 right-3 z-10">
                           {project.id === 2 || project.id === 10 || project.id === 11 ? (

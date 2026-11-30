@@ -9,6 +9,15 @@ interface FeaturedWorkSectionProps {}
 
 const ITEMS_PER_PAGE = 7;
 
+const FEATURED_WORK_IDS = [
+  "how-we-raised-715k-ido",
+  "how-we-achieved-166-mom-ngo-growth",
+  "scaling-sales-partnerships-blockchain",
+  "super-muscles-card-collection",
+  "driving-growth-web3-blockchain",
+  "useless-ads",
+];
+
 export function FeaturedWorkSection({}: FeaturedWorkSectionProps = {}) {
   const [startIndex, setStartIndex] = React.useState(0);
   const workIds = React.useMemo(() => getAllWorkIds(), []);
@@ -80,15 +89,7 @@ export function FeaturedWorkSection({}: FeaturedWorkSectionProps = {}) {
           const work = getWorkById(workId);
           if (!work) return null;
           
-          const featuredWorkIds = [
-            "how-we-raised-715k-ido", // ID 1 - Polkamarkets
-            "how-we-achieved-166-mom-ngo-growth", // ID 4 - Coompass
-            "scaling-sales-partnerships-blockchain", // ID 7 - BEPRO Network
-            "super-muscles-card-collection", // Father-son creative collaboration
-            "driving-growth-web3-blockchain",
-            "useless-ads"
-          ];
-          const isActive = featuredWorkIds.includes(workId);
+          const isActive = FEATURED_WORK_IDS.includes(workId);
           
           if (isActive) {
             const href = `/work/${work.id}`;

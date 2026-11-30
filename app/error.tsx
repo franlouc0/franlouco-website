@@ -23,7 +23,7 @@ export default function Error({
           Something went wrong!
         </h1>
         <p className="mb-8 text-zinc-600 dark:text-zinc-400">
-          {error.message || "An unexpected error occurred"}
+          An unexpected error occurred. Please try again.
         </p>
         <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
           <button
