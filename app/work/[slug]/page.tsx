@@ -318,11 +318,6 @@ export default function WorkPage({ params }: WorkPageProps) {
   const scrollContainerRef = useRef<HTMLElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
 
-  // Always use dark mode header image
-  const getHeaderImage = () => {
-    return work?.headerImage || "/dark-mode-header-image.jpg";
-  };
-
   // Scroll tracking for header animation
   useEffect(() => {
     const scrollContainer = scrollContainerRef.current;
@@ -420,7 +415,7 @@ export default function WorkPage({ params }: WorkPageProps) {
         {/* Profile section */}
         <header className="mb-8">
           <div className="flex items-center justify-between gap-4 mb-8">
-            <p className="text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-3xl">
+            <div className="text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-3xl">
               <div>FRANCISCO</div>
               <div className="flex items-center gap-0 pl-12 sm:pl-16 relative">
                 <span>LOURENÇ</span>
@@ -436,7 +431,7 @@ export default function WorkPage({ params }: WorkPageProps) {
                   />
                 </div>
               </div>
-            </p>
+            </div>
             
             {/* Mobile button - top right, aligned with title */}
             <button
@@ -522,6 +517,18 @@ export default function WorkPage({ params }: WorkPageProps) {
           >
             |
           </span>
+          <Link
+            href="/about"
+            className="text-xs text-zinc-600 transition-colors hover:text-zinc-900 hover:underline dark:text-zinc-400 dark:hover:text-zinc-200"
+          >
+            Profile
+          </Link>
+          <span
+            className="text-[8px] text-zinc-300 dark:text-zinc-800"
+            aria-hidden="true"
+          >
+            |
+          </span>
           <button
             type="button"
             onClick={() => setIsContactOpen(true)}
@@ -563,7 +570,7 @@ export default function WorkPage({ params }: WorkPageProps) {
         >
           {/* Header Image - Full width */}
           <Image
-            src={getHeaderImage()}
+            src="/dark-mode-header-image.jpg"
             alt={work.company}
             fill
             className={
@@ -1132,13 +1139,26 @@ export default function WorkPage({ params }: WorkPageProps) {
         >
           |
         </span>
-        <a
-          href="mailto:hello@franlou.co"
+        <Link
+          href="/about"
           className="text-xs text-zinc-600 transition-colors hover:text-zinc-900 hover:underline dark:text-zinc-400 dark:hover:text-zinc-200"
-          aria-label="Email Francisco Lourenço"
         >
-          Email
-        </a>
+          Profile
+        </Link>
+        <span
+          className="text-[8px] text-zinc-300 dark:text-zinc-800"
+          aria-hidden="true"
+        >
+          |
+        </span>
+        <button
+          type="button"
+          onClick={() => setIsContactOpen(true)}
+          className="text-xs text-zinc-600 transition-colors hover:text-zinc-900 hover:underline dark:text-zinc-400 dark:hover:text-zinc-200"
+          aria-label="Open contact form"
+        >
+          Contact
+        </button>
         <div className="ml-auto">
           <ThemeToggle />
         </div>

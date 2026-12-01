@@ -172,7 +172,7 @@ export default function ArticlePage({ params }: ArticlePageProps) {
         {/* Profile section */}
         <header className="mb-8">
           <div className="flex items-center justify-between gap-4 mb-8">
-            <p className="text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-3xl">
+            <div className="text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-3xl">
               <div>FRANCISCO</div>
               <div className="flex items-center gap-0 pl-12 sm:pl-16 relative">
                 <span>LOURENÇ</span>
@@ -188,7 +188,7 @@ export default function ArticlePage({ params }: ArticlePageProps) {
                   />
                 </div>
               </div>
-            </p>
+            </div>
             
             {/* Mobile button - top right, aligned with title */}
             <button
@@ -274,6 +274,18 @@ export default function ArticlePage({ params }: ArticlePageProps) {
           >
             |
           </span>
+          <Link
+            href="/about"
+            className="text-xs text-zinc-600 transition-colors hover:text-zinc-900 hover:underline dark:text-zinc-400 dark:hover:text-zinc-200"
+          >
+            Profile
+          </Link>
+          <span
+            className="text-[8px] text-zinc-300 dark:text-zinc-800"
+            aria-hidden="true"
+          >
+            |
+          </span>
           <button
             type="button"
             onClick={() => setIsContactOpen(true)}
@@ -314,20 +326,8 @@ export default function ArticlePage({ params }: ArticlePageProps) {
           }
         >
           <Image
-            src={
-              article.id === "product-led-growth-for-web3-teams"
-                ? "/grid/grid-plg-web3.png"
-                : article.id === "building-community-before-the-token"
-                  ? "/grid/grid-community-before-token.png"
-                  : "/dark-mode-header-image.jpg"
-            }
-            alt={
-              article.id === "product-led-growth-for-web3-teams"
-                ? "Abstract field of signals converging into a connected system"
-                : article.id === "building-community-before-the-token"
-                  ? "A network of connected participants with a separate geometric token beside it"
-                  : ""
-            }
+            src="/dark-mode-header-image.jpg"
+            alt=""
             fill
             className="object-cover"
             priority
@@ -496,6 +496,18 @@ export default function ArticlePage({ params }: ArticlePageProps) {
           aria-label="Francisco Lourenço on LinkedIn"
         >
           LinkedIn
+        </Link>
+        <span
+          className="text-[8px] text-zinc-300 dark:text-zinc-800"
+          aria-hidden="true"
+        >
+          |
+        </span>
+        <Link
+          href="/about"
+          className="text-xs text-zinc-600 transition-colors hover:text-zinc-900 hover:underline dark:text-zinc-400 dark:hover:text-zinc-200"
+        >
+          Profile
         </Link>
         <span
           className="text-[8px] text-zinc-300 dark:text-zinc-800"

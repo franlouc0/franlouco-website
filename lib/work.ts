@@ -10,7 +10,6 @@ export interface Work {
   /** Incomplete pages stay reachable but are left out of search results. */
   noindex?: boolean;
   logo: string;
-  headerImage?: string; // Header image that fills the container
   seoTitle?: string;
   metaDescription?: string;
   ogTitle?: string;
@@ -680,7 +679,6 @@ export const works: Record<string, Work> = {
     period: "August 2025 - July 2026",
     datePublished: "2026-11-29",
     logo: "/ibcgroup.png",
-    headerImage: "/images/work/ibc/header.jpg",
     numbers: [
       { value: "5", label: "featured projects" },
       { value: "1", label: "growth framework" },
@@ -717,7 +715,6 @@ export const works: Record<string, Work> = {
     period: "October 2026 onwards",
     datePublished: "2026-11-30",
     logo: "/uselessads.png",
-    headerImage: "/grid/grid-useless.png",
     numbers: [
       { value: "€140", label: "total revenue" },
       { value: "€15", label: "MRR" },
