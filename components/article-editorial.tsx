@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { ExecutionProgressTable, OperatingRhythmTable } from "./article-execution-tables";
 import {
   CmoAccountabilityFigure,
   CmoDiagnosticFigure,
@@ -412,6 +413,10 @@ export function ArticleDirective({ kind }: { kind: string }) {
       return <CmoNinetyDayFigure />;
     case "table cmo-measures":
       return <CmoMeasurementTable />;
+    case "table execution-progress":
+      return <ExecutionProgressTable />;
+    case "table operating-rhythm":
+      return <OperatingRhythmTable />;
     default:
       if (kind.startsWith("quote ")) {
         return <ArticlePullQuote quote={kind.slice(6)} />;

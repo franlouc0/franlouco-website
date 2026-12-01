@@ -214,6 +214,11 @@ export default function AboutPage() {
           </h2>
           <ul className="mt-4 space-y-2 text-sm">
             <li>
+              <Link href="/articles/why-most-startup-growth-strategies-fail-at-execution" className={linkClass}>
+                Why Most Startup Growth Strategies Fail at Execution
+              </Link>
+            </li>
+            <li>
               <Link href="/articles/what-a-startup-actually-needs-from-a-cmo" className={linkClass}>
                 What a Startup Actually Needs From a CMO
               </Link>

@@ -29,6 +29,14 @@ const projects = [
     href: "/articles/imagining-ai-powered-fundraising-nonprofits"
   },
   {
+    id: 14,
+    title: "Why Most Startup Growth Strategies Fail at Execution",
+    description: "Why ownership, prioritisation and operational discipline matter more than another growth plan.",
+    image: "/grid/grid-growth-execution.png",
+    span: "row-span-1",
+    href: "/articles/why-most-startup-growth-strategies-fail-at-execution"
+  },
+  {
     id: 13,
     title: "What a Startup Actually Needs From a CMO",
     description: "What founders should expect from a marketing executive, when to hire one and why growth requires more than marketing.",
@@ -320,7 +328,7 @@ export default function Home() {
                           <ProjectBadge src={PROJECT_BADGES[project.id].src} label={PROJECT_BADGES[project.id].label} />
                         )}
                         <div className="absolute top-3 right-3 z-10">
-                          {project.id === 2 || project.id === 10 || project.id === 11 || project.id === 13 ? (
+                          {project.id === 2 || project.id === 10 || project.id === 11 || project.id === 13 || project.id === 14 ? (
                             <span className="inline-flex items-center rounded-md border border-violet-400 bg-violet-400 px-2 py-1 text-[10px] font-semibold text-white dark:border-violet-400 dark:bg-violet-400 dark:text-white">
                               Featured Article
                             </span>

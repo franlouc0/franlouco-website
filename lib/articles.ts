@@ -1,6 +1,7 @@
 import { communityBeforeTokenArticle } from "./article-community";
 import { productLedGrowthArticle } from "./article-plg";
 import { startupCmoArticle } from "./article-cmo";
+import { growthExecutionArticle } from "./article-execution";
 
 export interface Article {
   id: string;
@@ -19,6 +20,7 @@ export interface Article {
 }
 
 export const articles: Record<string, Article> = {
+  "why-most-startup-growth-strategies-fail-at-execution": growthExecutionArticle,
   "what-a-startup-actually-needs-from-a-cmo": startupCmoArticle,
   "product-led-growth-for-web3-teams": productLedGrowthArticle,
   "building-community-before-the-token": communityBeforeTokenArticle,

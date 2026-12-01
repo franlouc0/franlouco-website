@@ -18,6 +18,7 @@ const ARTICLE_GRID_IMAGES: Record<string, string> = {
   "product-led-growth-for-web3-teams": "/grid/grid-plg-web3.png",
   "building-community-before-the-token": "/grid/grid-community-before-token.png",
   "what-a-startup-actually-needs-from-a-cmo": "/grid/grid-startup-cmo.png",
+  "why-most-startup-growth-strategies-fail-at-execution": "/grid/grid-growth-execution.png",
 };
 
 /** Base URL for dynamic OG image (grid + logo overlay). */

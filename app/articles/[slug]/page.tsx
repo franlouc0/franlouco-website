@@ -446,6 +446,8 @@ export default function ArticlePage({ params }: ArticlePageProps) {
                     ? "Building a Web3 product, preparing for market or developing a community-led growth strategy? Let's work together."
                     : article.id === "what-a-startup-actually-needs-from-a-cmo"
                       ? "Building a technology business that needs stronger alignment between product, growth and execution? Let's work together."
+                      : article.id === "why-most-startup-growth-strategies-fail-at-execution"
+                        ? "Trying to turn a growth strategy into work the organisation can actually carry out? Let's work together."
                       : "If you'd like to explore how design, technology, and purpose can work together - or turn ideas like these into reality - I'd be happy to connect."}
               </p>
             </div>
