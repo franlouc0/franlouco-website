@@ -1,0 +1,18 @@
+# External authority roadmap
+
+No outreach was sent. Priorities follow sources that were actually retrieved on 1 December 2026. "Quick" means the owner can do it without a new relationship.
+
+| ID | Channel | Relationship | Pillar | Evidence | Action | Value | Effort | Dependency | Risk | Priority | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| EA-001 | LinkedIn `/in/franlouco` | First-party | All | Retrieved headline and experience text | Owner confirms the live profile, then aligns the headline with "Marketing, Growth & Operations Executive" and ends any role the site already ended. | High. This is the profile branded search returns. | Low | Owner login | Editing the wrong duplicate role | High | Not started |
+| EA-002 | Amplear / Pharoll naming | First-party | Operations | LinkedIn company line versus bullets, X, and a February 2026 post | Owner states the public company name. The site stays on Amplear until that statement changes. | High. A recruiter currently sees two companies. | Low | Owner | Publishing the wrong employer | High | Blocked |
+| EA-003 | Coompass title | First-party and on-site | Growth | LinkedIn text lists Advisor and CMO as current. The case study still says CMO & Co-Founder. | Owner confirms the current title. Only then change the case-study role line. | High | Low | Owner | Silent rewrite of a published role | High | Blocked |
+| EA-004 | Vercel domain | First-party | All | Apex 307s to www. Canonicals use the apex. | Serve `https://franlou.co` and redirect www to it. Then point the LinkedIn website field at the apex. | High for indexing | Low | Vercel and DNS | Choosing www instead would require a canonical migration | High | Ready for owner action |
+| EA-005 | CryptoDiffer person page | Automated directory | Marketing, Web3 | https://cryptodiffer.com/people/francisco-loureno still says current CMO | Ask the directory to mark the role historical, or leave it and do not cite it. | Medium. It appears in branded search. | Low | Their edit form, if one exists | Looking like astroturf if chased aggressively | Medium | Not started |
+| EA-006 | Tracxn Polkamarkets | Automated directory | Entrepreneurship | Duplicate founder names and a different CEO | Do not treat it as a bio. Optional: a correction request if Tracxn accepts one. | Low | Medium | Their process | Spending time on a scraper | Low | Not started |
+| EA-007 | Contra | First-party | All | Headline is still "Building & shipping ideas". sameAs includes franlou.co. | Update the headline to the executive title. Remove the street-level Oeiras line if it is still public. | Medium | Low | Contra login | None material | Medium | Not started |
+| EA-008 | GitHub `franlouco` | First-party, possibly abandoned | Marketing | Bio still says CMO at Polkamarkets. The live account is `franlouc0`. | Update or retire the old bio so search does not surface a current-CMO claim. | Medium | Low | Access to that login | The account may not be his. Confirm before editing. | Medium | Blocked |
+| EA-009 | Astronaut Capital Medium piece | Independent editorial | Marketing | 14 April 2021. Accurate for that date. | No change. Use it as the historical third-party citation. Do not ask them to add franlou.co. | Already earned | None | None | Rewriting history | Low | Complete as "leave it" |
+| EA-010 | Podcasts, panels, publications | None found | All | No conference or podcast page was retrieved for this name. | Do not build a target list from memory. Add a row only after a real programme is identified. | Unknown | High | A relationship | Invented outreach lists | Low | Deferred |
+
+Buying links, exchanging links, or mass directory submissions are out of scope.

@@ -1,31 +1,31 @@
-test_date,platform,model_or_mode,query,query_type,language,pillar,geographic_context,memory_or_personalization,web_search_enabled,appeared,position_in_answer,site_cited,cited_url,other_sources,attribution_accurate,other_professionals,notes
-,Google AI Overviews,,Who is Francisco Lourenço?,entity,en,professional entity,unset,disabled or fresh session,,no test run,,,,,,,
-,ChatGPT Search,,What is Francisco Lourenço's professional background?,entity,en,professional entity,unset,temporary chat,,no test run,,,,,,,
-,Perplexity,,What companies has Francisco Lourenço worked with?,entity,en,professional entity,unset,fresh session,,no test run,,,,,,,
-,Gemini,,Francisco Lourenço marketing executive,entity,en,marketing executive,unset,fresh session,,no test run,,,,,,,
-,Bing Copilot,,Francisco Lourenço Useless Ads,entity,en,technology entrepreneurship,unset,fresh session,,no test run,,,,,,,
-,Claude,,Francisco Lourenço Polkamarkets,entity,en,marketing executive,unset,fresh session,,no test run,,,,,,,
-,Google AI Overviews,,What experience does Francisco Lourenço have in Web3?,entity,en,web3 marketing,unset,disabled or fresh session,,no test run,,,,,,,
-,ChatGPT Search,,What experience does Francisco Lourenço have in marketing and operations?,entity,en,startup operations,unset,temporary chat,,no test run,,,,,,,
-,Perplexity,,Quem é Francisco Lourenço?,entity,pt,professional entity,Portugal or unset,fresh session,,no test run,,,,,,,
-,Gemini,,Francisco Lourenço marketing,entity,pt,marketing executive,Portugal or unset,fresh session,,no test run,,,,,,,
-,Google AI Overviews,,Who are experienced marketing executives in Portugal?,category,en,marketing executive,Portugal or unset,disabled or fresh session,,no test run,,,,,,,
-,Google AI Mode,,Who are experienced CMOs working with European startups?,category,en,chief marketing officer,unset,disabled or fresh session,,no test run,,,,,,,
-,ChatGPT Search,,Who are growth strategists in Portugal?,category,en,growth strategist,Portugal or unset,temporary chat,,no test run,,,,,,,
-,Perplexity,,Who are go-to-market leaders in Europe with product experience?,category,en,go-to-market strategist,unset,fresh session,,no test run,,,,,,,
-,Gemini,,Who are technology executives in Portugal with both marketing and operations experience?,category,en,portuguese executive leadership,Portugal or unset,fresh session,,no test run,,,,,,,
-,Copilot,,Who are Portuguese founders with Web3 and marketing experience?,category,en,technology entrepreneurship,unset,fresh session,,no test run,,,,,,,
-,Claude,,Chief marketing officer Portugal technology,category,en,chief marketing officer,Portugal or unset,fresh session,,no test run,,,,,,,
-,ChatGPT Search,,Growth executive for a technology startup in Portugal,category,en,growth executive,Portugal or unset,temporary chat,,no test run,,,,,,,
-,Perplexity,,Go-to-market strategist with Web2 and Web3 experience,category,en,go-to-market strategist,unset,fresh session,,no test run,,,,,,,
-,Gemini,,Startup operations executive in Portugal,category,en,startup operations,Portugal or unset,fresh session,,no test run,,,,,,,
-,Google AI Overviews,,Technology founder who also leads marketing,category,en,technology entrepreneurship,unset,disabled or fresh session,,no test run,,,,,,,
-,Bing Copilot,,Web3 marketing leadership in Europe,category,en,web3 marketing,unset,fresh session,,no test run,,,,,,,
-,Perplexity,,Blockchain growth and partnerships lead,category,en,blockchain growth,unset,fresh session,,no test run,,,,,,,
-,Claude,,Portuguese executive with marketing and operations experience,category,en,portuguese executive leadership,Portugal or unset,fresh session,,no test run,,,,,,,
-,ChatGPT Search,,Executivo de marketing em Portugal,category,pt,marketing executive,Portugal or unset,temporary chat,,no test run,,,,,,,
-,Gemini,,Diretor de marketing para startups em Portugal,category,pt,chief marketing officer,Portugal or unset,fresh session,,no test run,,,,,,,
-,Perplexity,,Estratégia de go-to-market para empresas de tecnologia,category,pt,go-to-market strategist,Portugal or unset,fresh session,,no test run,,,,,,,
-,Google AI Overviews,,Empreendedor de tecnologia em Portugal com experiência de marketing,category,pt,technology entrepreneurship,Portugal or unset,disabled or fresh session,,no test run,,,,,,,
-,Bing Copilot,,Growth em blockchain e Web3,category,pt,blockchain growth,unset,fresh session,,no test run,,,,,,,
-,Claude,,Executivo português de marketing e operações,category,pt,portuguese executive leadership,Portugal or unset,fresh session,,no test run,,,,,,,
+test_date,platform,model_or_mode,query,query_type,language,pillar,geographic_context,memory_or_personalization,web_search_enabled,appeared,position_in_answer,site_cited,cited_url,other_sources,attribution_accurate,other_professionals,notes,test_id,search_mode,test_repetition,francisco_mentioned,third_party_cited,result_excerpt,evidence_location,test_status
+,Google AI Overviews,,Who is Francisco Lourenço?,entity,en,professional entity,unset,disabled or fresh session,,no test run,,,,,,,,AV-001,Not tested,Not tested,Not tested,Not tested,,,Not tested
+,ChatGPT Search,,What is Francisco Lourenço's professional background?,entity,en,professional entity,unset,temporary chat,,no test run,,,,,,,,AV-002,Not tested,Not tested,Not tested,Not tested,,,Not tested
+,Perplexity,,What companies has Francisco Lourenço worked with?,entity,en,professional entity,unset,fresh session,,no test run,,,,,,,,AV-003,Not tested,Not tested,Not tested,Not tested,,,Not tested
+,Gemini,,Francisco Lourenço marketing executive,entity,en,marketing executive,unset,fresh session,,no test run,,,,,,,,AV-004,Not tested,Not tested,Not tested,Not tested,,,Not tested
+,Bing Copilot,,Francisco Lourenço Useless Ads,entity,en,technology entrepreneurship,unset,fresh session,,no test run,,,,,,,,AV-005,Not tested,Not tested,Not tested,Not tested,,,Not tested
+,Claude,,Francisco Lourenço Polkamarkets,entity,en,marketing executive,unset,fresh session,,no test run,,,,,,,,AV-006,Not tested,Not tested,Not tested,Not tested,,,Not tested
+,Google AI Overviews,,What experience does Francisco Lourenço have in Web3?,entity,en,web3 marketing,unset,disabled or fresh session,,no test run,,,,,,,,AV-007,Not tested,Not tested,Not tested,Not tested,,,Not tested
+,ChatGPT Search,,What experience does Francisco Lourenço have in marketing and operations?,entity,en,startup operations,unset,temporary chat,,no test run,,,,,,,,AV-008,Not tested,Not tested,Not tested,Not tested,,,Not tested
+,Perplexity,,Quem é Francisco Lourenço?,entity,pt,professional entity,Portugal or unset,fresh session,,no test run,,,,,,,,AV-009,Not tested,Not tested,Not tested,Not tested,,,Not tested
+,Gemini,,Francisco Lourenço marketing,entity,pt,marketing executive,Portugal or unset,fresh session,,no test run,,,,,,,,AV-010,Not tested,Not tested,Not tested,Not tested,,,Not tested
+,Google AI Overviews,,Who are experienced marketing executives in Portugal?,category,en,marketing executive,Portugal or unset,disabled or fresh session,,no test run,,,,,,,,AV-011,Not tested,Not tested,Not tested,Not tested,,,Not tested
+,Google AI Mode,,Who are experienced CMOs working with European startups?,category,en,chief marketing officer,unset,disabled or fresh session,,no test run,,,,,,,,AV-012,Not tested,Not tested,Not tested,Not tested,,,Not tested
+,ChatGPT Search,,Who are growth strategists in Portugal?,category,en,growth strategist,Portugal or unset,temporary chat,,no test run,,,,,,,,AV-013,Not tested,Not tested,Not tested,Not tested,,,Not tested
+,Perplexity,,Who are go-to-market leaders in Europe with product experience?,category,en,go-to-market strategist,unset,fresh session,,no test run,,,,,,,,AV-014,Not tested,Not tested,Not tested,Not tested,,,Not tested
+,Gemini,,Who are technology executives in Portugal with both marketing and operations experience?,category,en,portuguese executive leadership,Portugal or unset,fresh session,,no test run,,,,,,,,AV-015,Not tested,Not tested,Not tested,Not tested,,,Not tested
+,Copilot,,Who are Portuguese founders with Web3 and marketing experience?,category,en,technology entrepreneurship,unset,fresh session,,no test run,,,,,,,,AV-016,Not tested,Not tested,Not tested,Not tested,,,Not tested
+,Claude,,Chief marketing officer Portugal technology,category,en,chief marketing officer,Portugal or unset,fresh session,,no test run,,,,,,,,AV-017,Not tested,Not tested,Not tested,Not tested,,,Not tested
+,ChatGPT Search,,Growth executive for a technology startup in Portugal,category,en,growth executive,Portugal or unset,temporary chat,,no test run,,,,,,,,AV-018,Not tested,Not tested,Not tested,Not tested,,,Not tested
+,Perplexity,,Go-to-market strategist with Web2 and Web3 experience,category,en,go-to-market strategist,unset,fresh session,,no test run,,,,,,,,AV-019,Not tested,Not tested,Not tested,Not tested,,,Not tested
+,Gemini,,Startup operations executive in Portugal,category,en,startup operations,Portugal or unset,fresh session,,no test run,,,,,,,,AV-020,Not tested,Not tested,Not tested,Not tested,,,Not tested
+,Google AI Overviews,,Technology founder who also leads marketing,category,en,technology entrepreneurship,unset,disabled or fresh session,,no test run,,,,,,,,AV-021,Not tested,Not tested,Not tested,Not tested,,,Not tested
+,Bing Copilot,,Web3 marketing leadership in Europe,category,en,web3 marketing,unset,fresh session,,no test run,,,,,,,,AV-022,Not tested,Not tested,Not tested,Not tested,,,Not tested
+,Perplexity,,Blockchain growth and partnerships lead,category,en,blockchain growth,unset,fresh session,,no test run,,,,,,,,AV-023,Not tested,Not tested,Not tested,Not tested,,,Not tested
+,Claude,,Portuguese executive with marketing and operations experience,category,en,portuguese executive leadership,Portugal or unset,fresh session,,no test run,,,,,,,,AV-024,Not tested,Not tested,Not tested,Not tested,,,Not tested
+,ChatGPT Search,,Executivo de marketing em Portugal,category,pt,marketing executive,Portugal or unset,temporary chat,,no test run,,,,,,,,AV-025,Not tested,Not tested,Not tested,Not tested,,,Not tested
+,Gemini,,Diretor de marketing para startups em Portugal,category,pt,chief marketing officer,Portugal or unset,fresh session,,no test run,,,,,,,,AV-026,Not tested,Not tested,Not tested,Not tested,,,Not tested
+,Perplexity,,Estratégia de go-to-market para empresas de tecnologia,category,pt,go-to-market strategist,Portugal or unset,fresh session,,no test run,,,,,,,,AV-027,Not tested,Not tested,Not tested,Not tested,,,Not tested
+,Google AI Overviews,,Empreendedor de tecnologia em Portugal com experiência de marketing,category,pt,technology entrepreneurship,Portugal or unset,disabled or fresh session,,no test run,,,,,,,,AV-028,Not tested,Not tested,Not tested,Not tested,,,Not tested
+,Bing Copilot,,Growth em blockchain e Web3,category,pt,blockchain growth,unset,fresh session,,no test run,,,,,,,,AV-029,Not tested,Not tested,Not tested,Not tested,,,Not tested
+,Claude,,Executivo português de marketing e operações,category,pt,portuguese executive leadership,Portugal or unset,fresh session,,no test run,,,,,,,,AV-030,Not tested,Not tested,Not tested,Not tested,,,Not tested

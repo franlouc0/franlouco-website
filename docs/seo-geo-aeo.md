@@ -251,3 +251,9 @@ Nothing in the repository can sign in to Google Search Console or Bing Webmaster
 3. In Search Console, submit the sitemap and inspect `/about`.
 4. Confirm the two placeholder URLs are excluded, and that their HTML still says `noindex`.
 5. Do not announce rankings, citations, or AI recommendations that a test has not recorded.
+
+## Phase 3 note, 1 December 2026
+
+Production was inspected over HTTP. The latest local commit was already reflected in the public HTML. One host mismatch remains, and it is not fixed in this repository: `https://franlou.co/` returns 307 to `https://www.franlou.co/`, while canonicals, the sitemap, and the Person `@id` use `https://franlou.co`. The owner should make the apex host the one that serves pages. Do not retarget canonicals to `www` unless that decision is reversed.
+
+Search Console, Bing, and the AI benchmark are still not executed. The operating record is `docs/project-authority/`. The benchmark file stays `docs/ai-visibility-benchmark.csv`. Rows remain `no test run` until a real platform is queried.
