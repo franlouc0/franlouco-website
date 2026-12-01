@@ -254,6 +254,6 @@ Nothing in the repository can sign in to Google Search Console or Bing Webmaster
 
 ## Phase 3 note, 1 December 2026
 
-Production was inspected over HTTP. The latest local commit was already reflected in the public HTML. One host mismatch remains, and it is not fixed in this repository: `https://franlou.co/` returns 307 to `https://www.franlou.co/`, while canonicals, the sitemap, and the Person `@id` use `https://franlou.co`. The owner should make the apex host the one that serves pages. Do not retarget canonicals to `www` unless that decision is reversed.
+An earlier HTTP pass the same day found `https://franlou.co/` returning 307 to `https://www.franlou.co/`. After the Vercel domain change, a second live pass confirmed the apex is the serving host. `https://franlou.co` and `https://franlou.co/` both return 200. `https://www.franlou.co/` returns 308 to `https://franlou.co/`. HTTP requests return 308 to the HTTPS apex. The homepage canonical and `og:url` are `https://franlou.co`. The Person `@id` remains `https://franlou.co/#person`. The sitemap lists 14 URLs on that host, and each returned 200 with `index, follow`. Do not retarget canonicals to `www`.
 
 Search Console, Bing, and the AI benchmark are still not executed. The operating record is `docs/project-authority/`. The benchmark file stays `docs/ai-visibility-benchmark.csv`. Rows remain `no test run` until a real platform is queried.

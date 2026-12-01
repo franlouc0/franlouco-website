@@ -8,44 +8,45 @@ The public HTML included the Phase 2 headline, the Portugal sentence, `Professio
 
 ## Host
 
-| Request | Result |
-| --- | --- |
-| `http://franlou.co/` | 308 to `https://franlou.co/` |
-| `https://franlou.co/` | 307 to `https://www.franlou.co/` |
-| `https://www.franlou.co/` | 200 |
-| Canonical on the www homepage | `https://franlou.co` |
-| Sitemap | `https://franlou.co/sitemap.xml`, locations on the apex host |
-| Person `@id` | `https://franlou.co/#person` |
+An earlier pass on 1 December 2026 found `https://franlou.co/` returning 307 to `https://www.franlou.co/`. The owner then set the apex as the primary Vercel domain. The table below is a second live pass the same day, after that change. No application code was changed.
 
-Classification: production differs from the canonical host. The 307 is temporary, so it is reversible, but crawlers are being sent to `www` while every on-site signal names the apex. A LinkedIn post from 6 February 2026 links to `https://www.franlou.co`.
+| Request | Status | Resolved URL | Outcome |
+| --- | --- | --- | --- |
+| `https://franlou.co` | 200 | `https://franlou.co` | Passed |
+| `https://franlou.co/` | 200 | `https://franlou.co/` | Passed |
+| `https://www.franlou.co/` | 308, then 200 | `https://franlou.co/` | Passed. One permanent hop. |
+| `http://franlou.co/` | 308, then 200 | `https://franlou.co/` | Passed. One permanent hop. |
+| `http://www.franlou.co/` | 308, 308, then 200 | `https://franlou.co/` | Passed. Two permanent hops: HTTP to HTTPS on `www`, then `www` to the apex. No loop. |
+| `https://www.franlou.co/about?utm=pa013` | 308, then 200 | `https://franlou.co/about?utm=pa013` | Passed. Path and query kept. |
+| `http://franlou.co/about?utm=pa013` | 308, then 200 | `https://franlou.co/about?utm=pa013` | Passed. |
+| `http://www.franlou.co/work/how-we-raised-715k-ido?ref=pa013` | 308, 308, then 200 | `https://franlou.co/work/how-we-raised-715k-ido?ref=pa013` | Passed. |
 
-Recommended owner action: in Vercel, serve `https://franlou.co` and permanently redirect `www` to it. Do not rewrite `SITE_URL` to `www` unless the owner chooses `www` as the canonical host. This was not changed in code.
+The homepage `link rel="canonical"` and `og:url` are `https://franlou.co`, without a trailing slash. The sitemap uses the same form. Both the slashed and unslashed homepage requests return 200 and declare that canonical. Person `@id` in the homepage JSON-LD is `https://franlou.co/#person`. `worksFor` is absent. A LinkedIn post from 6 February 2026 still links to `https://www.franlou.co`; that URL now 308s to the apex.
 
 ## Pages checked
 
 | URL | Status | Indexing signal | Notes |
 | --- | --- | --- | --- |
-| `/` | 200 on www after 307 | `index, follow` | Title and description match the executive positioning. JSON-LD Person + WebSite. No `worksFor`. |
-| `/about` | 200 | `index, follow` | `ProfilePage` with `mainEntity` `@id` of the Person. Canonical `https://franlou.co/about`. |
-| `/work/how-we-raised-715k-ido` | 200 | `index, follow` | In the sitemap. No Article JSON-LD in the response. That matches the rule that visual case studies are not given Article schema. |
-| `/work/i-built-an-advertising-platform-that-promises-nothing` | 200 | `index, follow` | Article JSON-LD present. Header image is `dark-mode-header-image`. |
-| `/work/useless-ads` | 307 to www, then 308 to the long slug | Redirect | Not in the sitemap. |
-| `/articles/how-we-raised-715k-ido` | 307 to www | Redirect | App redirect target is `/articles/treat-the-raise-like-a-product-launch`. The second hop was not re-fetched after the www hop failed to resolve a relative Location in the checker. The redirect exists in `next.config.js`. |
-| `/articles/product-led-growth-for-web3-teams` | 200 | `index, follow` | `BlogPosting`, author `@id` `https://franlou.co/#person`. |
+| `/` | 200 on the apex | `index, follow` | Canonical and `og:url` are `https://franlou.co`. JSON-LD Person + WebSite. No `worksFor`. |
+| `/about` | 200 | `index, follow` | Canonical and `og:url` are `https://franlou.co/about`. `ProfilePage` `@id` `https://franlou.co/about#profile`. Twitter image `https://franlou.co/opengraph-image2.png`. |
+| Every sitemap URL | 200 | `index, follow` | 14 URLs. Each canonical and `og:url` uses `https://franlou.co`. Open Graph images that are present also use that host. |
+| `/work/useless-ads` | 308 to the long slug, then 200 | Redirect | Query `src=legacy` was preserved. Not in the sitemap. `www` adds one 308 before this hop. |
+| `/articles/how-we-raised-715k-ido` | 308 to `/articles/treat-the-raise-like-a-product-launch`, then 200 | Redirect | Query `src=legacy` was preserved. Not in the sitemap. |
 | `/work/building-web3-marketing-strategies` | 200 | `noindex, follow` | Not in the sitemap. |
-| `/robots.txt` | 200 | n/a | Allow `/`. Disallow `/api/` only. Sitemap declared. |
-| `/sitemap.xml` | 200 | n/a | 14 URLs: home, about, 6 work, 6 articles. No placeholder work URLs. No redirected URLs. |
-
-Broadpath HTML was not re-fetched. The sitemap omits it, and the repository marks it `noindex`. Treat the live `noindex` meta as not re-confirmed this pass.
+| `/work/strategic-partnerships-web3-digital-marketing` | 200 | `noindex, follow` | Not in the sitemap. Confirmed on this pass. |
+| `/robots.txt` | 200 | n/a | Allow `/`. Disallow `/api/` only. Sitemap `https://franlou.co/sitemap.xml`. |
+| `/sitemap.xml` | 200 | n/a | 14 apex URLs. No `www`, no redirected URLs, no `noindex` URLs. |
 
 `/_next/` is not disallowed. A homepage document was returned as rendered HTML, which is what a crawler that does not execute JavaScript still receives from this Next.js setup. No `X-Robots-Tag` header was present on the responses inspected. HSTS is set. There was no `google-site-verification` meta.
 
-GA4 `G-VSBRK1TQDG` appears once in the about document. No second tag was found.
+GA4 `G-VSBRK1TQDG` is one measurement id. On the homepage it appears in the script preload, the Next.js script descriptor, and a single `gtag('config', ...)` call. The same pattern is on `/about` and on each sitemap URL. There is no second measurement id.
 
-Mobile layout was not re-checked in a phone viewport during this pass. Earlier UI work had been checked in a browser. This audit does not repeat that as a new mobile pass.
+The only chain longer than one hop is a request that is both `http` and `www`, or a legacy path on top of that. Each hop is permanent, the path and query survive, and none loop. `http://www` goes to `https://www` before the apex. That order is the platform redirect, not an application redirect.
+
+Mobile layout was not re-checked in a phone viewport during this pass.
 
 ## Readiness
 
-The site can be submitted to search engines after the host decision. Submitting the current sitemap while the apex 307s to `www` will send Google a list of URLs that immediately redirect. Fix the host first, then submit.
+The canonical host is ready for sitemap submission. Search Console and Bing are still not verified, so Phase 3 stays in progress. Submit `https://franlou.co/sitemap.xml` after the domain property is verified.
 
-No deploy was triggered by this audit.
+No deploy was triggered by this check. PA-013 is complete.
