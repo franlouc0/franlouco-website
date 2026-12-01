@@ -20,7 +20,7 @@ Owner-confirmed on 1 December 2026. This repository still cannot open either acc
 | Useless Ads inspection | Not indexed. Indexing requested. | Known, not yet crawled. First recorded 1 December 2026. Indexing requested. |
 | Other sitemap URLs | 11 unverified | 11 unverified |
 
-14 is the number of URLs each product found in the sitemap. It is not an indexed-page count. Confirmed indexed URLs are at least one per engine, the homepage. A request is not indexing. The 11 uninspected URLs are not non-indexed. Bing "not yet crawled" is not a confirmed defect. Next review: 8 December 2026. PA-015 stays in progress.
+14 is the number of URLs each product found in the sitemap. It is not an indexed-page count. Confirmed indexed URLs are at least one per engine, the homepage. A request is not indexing. The 11 uninspected URLs are not non-indexed. Bing "not yet crawled" is not a confirmed defect. Next review: 8 December 2026. PA-015 stays in progress. On that date, also recheck Google and Bing indexing, review Vercel firewall and bot protection if the dashboard is available, review crawler logs if they exist, and test direct website retrieval in a fresh AI session. PA-017 stays open. Declared user-agent tests are not proof of crawler access, and the three ChatGPT retrieval reports, on GTM-01, GRO-01, and ENT-02, are not a confirmed application defect. That check now has higher priority inside the same 8 December review.
 
 The canonical host is `https://franlou.co`. Official reference for a domain property: [Add a property](https://support.google.com/webmasters/answer/34592).
 

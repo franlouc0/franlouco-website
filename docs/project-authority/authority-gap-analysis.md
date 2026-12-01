@@ -16,46 +16,58 @@ Dimensions, each 0–2 where used:
 - Organisational: LinkedIn experience text. Not re-verified while logged in.
 - Independent: Astronaut Capital / Medium, 14 April 2021, names him CMO and cites Würth. CryptoDiffer still calls him the current CMO. That second source is stale.
 - Search: branded query returned LinkedIn and the Medium piece, not franlou.co. Unbranded "leading startup CMOs in Portugal" did not return him. People returned are recorded in the competitor file.
-- AI: unknown.
-- Identity: the site is clear. LinkedIn's headline is a job title, not the executive positioning.
-- Evidence quality 2. External validation 2 for the 2021 fact, 0 for the 2026 positioning. Identity clarity 1. Search accessibility: the case study is indexable. Observed unbranded visibility: not present in the one query.
-- Next: keep the 2021 citation. Do not ask Astronaut Capital to rename him. Ask the owner to align the LinkedIn headline.
+- MKT-02, "Who are the leading startup marketing executives in Portugal?", was supplied by the owner for five platforms on 1 December 2026. It does not replace AV-011. Francisco was mentioned in 1 of 5 answers. ChatGPT linked `https://franlou.co/` and `https://pt.linkedin.com/in/franlouco`, listed him fifth in an eight-person shortlist, and said his recent portfolio and measurable results could not be independently verified through the sources retrieved. That is not an explicit website retrieval failure, and it is not successful retrieval. Fifth place is not a ranking. The employer was spelled AMPLEAR. The site uses Amplear. The claim of 15+ years remains unverified.
+- In that answer he was the only person placed under combined CMO and COO responsibilities. That is observed positioning, not established superiority. The stated relevance was building a marketing function from scratch, Web3 and blockchain marketing, combined CMO and COO responsibilities, and founder-led marketing.
+- Across the five ChatGPT answers so far, the observed associations are Web3 marketing, cross-functional leadership, go-to-market, growth, startup marketing, product, entrepreneurship, early-stage technology, business operations, and combined CMO and COO responsibilities. These are AI-generated descriptions. They are not attributed to the recent website changes. Model, personalization, and memory were not documented.
+- Within MKT-02, Luís Rocha was named in 3 of 5 answers and Pedro Marzagão in 2. Hugo H. Macedo and Hugo Macedo were each named once and stay separate. After ENT-02, stored observations confirm Francisco in 6 of 6 tested categories, Hugo H. Macedo and Sofia de Mello-Barreto in 5, Luís Rocha, Madalena Rugeroni, Fernando Amaral, and Pedro Marzagão in 3, and Gustavo Silva in 2. Category coverage is not platform frequency or competence.
+- Evidence quality 2. External validation 2 for the 2021 fact, 0 for the 2026 positioning. Identity clarity 1. Search accessibility: the case study is indexable. Observed unbranded visibility: absent from the earlier web-index query, and present in 1 of 5 MKT-02 answers.
+- Next: keep the 2021 citation. Do not ask Astronaut Capital to rename him. Ask the owner to align the LinkedIn headline. Do not invent a marketing ranking page.
 
 ## Growth
 
 - First-party: IBC Group case study. Coompass case study. The Coompass page still says CMO & Co-Founder while the experience list says Advisor.
 - Organisational: LinkedIn IBC dates match the site (August 2025–July 2026).
 - Independent: none found in this pass.
-- Search: no unbranded growth query was run. Unknown, not a negative.
-- AI: unknown.
-- Evidence quality 2. External validation 0. Identity clarity 1 because of the Coompass title. Search accessibility: both case studies are in the sitemap. IBC has `datePublished`. Coompass has no `lastmod` because `datePublished` is unset.
-- Next: owner confirms the Coompass title. Do not invent a growth ranking page.
+- GRO-01, "Who are the leading growth strategists in Portugal?", was supplied by the owner for five platforms on 1 December 2026. It does not replace AV-013, which asks "Who are growth strategists in Portugal?" and remains untested. Francisco was mentioned in 1 of 5 answers. ChatGPT linked `https://franlou.co/` and `https://pt.linkedin.com/in/franlouco`, listed him fourth in an eight-person shortlist, and said the personal website could not be retrieved. Fourth place is not a ranking. The link is not evidence the page supported the answer. The other four platforms did not link the site.
+- The stated positioning was growth strategy, marketing, product development, business operations, entrepreneurship, and Web3, with relevance to early-stage startup growth, Web3 and blockchain growth, and growth and business operations. Attribution is partially accurate. The claim of more than 15 years remains unverified, as in OPS-02. Surfaced sources, including Umbrex, GrowthMentor, Forbes Communications Council, Meetup, Madgrowth, jornalpt50.pt, FLAG, and mellobarreto.com, were not independently verified.
+- Within this query, Hugo H. Macedo, Loic Jeanjean, and Ricardo Gil were each named in 2 of 5 answers. Francisco was named in 1. Hugo H. Macedo and Sofia de Mello-Barreto now appear in OPS-02, GTM-01, and GRO-01. That repetition is a research priority, not a competence ranking.
+- Evidence quality 2. External validation 0. Identity clarity 1 because of the Coompass title. Search accessibility: both case studies are in the sitemap. IBC has `datePublished`. Coompass has no `lastmod` because `datePublished` is unset. Observed AI visibility for this query is 1 of 5, with 0 confirmed successful website retrievals.
+- Next: owner confirms the Coompass title. Do not invent a growth ranking page. Keep the retrieval question under PA-017.
 
 ## Go-to-market
 
 - First-party: the IBC case study is the GTM evidence. Polkamarkets covers a launch, which is adjacent.
 - Independent: the 2021 Medium piece is about the token and the team, not a GTM method.
-- Unbranded GTM queries: not run.
-- Evidence quality 1. External validation 0 for GTM as a practice. Others unknown.
-- Next: no new article in this phase. A later editorial piece can explain one GTM decision already documented in the IBC page.
+- GTM-01, "Who are the leading go-to-market strategists in Portugal?", was supplied by the owner for five platforms on 1 December 2026. Francisco was mentioned in 1 of 5 answers. ChatGPT linked `https://franlou.co/` and explicitly reported that the website could not be retrieved. That link did not support the answer. The other four platforms did not link the site, and their retrieval status is not established.
+- ChatGPT placed him in a Web3 and emerging-technology section, outside the primary general GTM shortlist, and also mentioned him in the comparison and final assessment. That placement is not a ranking. The stated history, former CMO and co-founder of Polkamarkets, with management, digital marketing, e-commerce, and blockchain product launch experience, is broadly consistent with the known record. Recent GTM work was absent. That omission is not recorded as a factual error. CryptoDiffer and a second, unidentified source were displayed and were not verified for this answer.
+- Filipe Castro Matos was named in 3 of 5 answers. Hugo H. Macedo, Tristan Gillen, and Yuliya Andreyuk were named in 2. Francisco was named in 1. Mention frequency is not competence or a ranking.
+- Evidence quality 1. External validation 0 for GTM as a practice. Observed AI visibility for this query is 1 of 5, with 0 confirmed successful website retrievals. The other benchmark rows for this pillar remain untested.
+- Next: no new article in this phase. Investigate the reported retrieval failure under PA-017. Do not change crawler policy from this one answer. A later editorial piece can explain one GTM decision already documented in the IBC page.
 
 ## Operations
 
 - First-party: the experience row COO & CMO at Amplear, 2026–Present. No operations case study.
 - Organisational: LinkedIn and X disagree on whether the company is Amplear or Pharoll.
 - Independent: none found.
-- Unbranded operations queries: not run.
-- Evidence quality 1. External validation 0. Identity clarity 0 until the owner says which company name is public.
-- Next: owner resolves Amplear / Pharoll before any operations page is written.
+- OPS-02, "Who are the Portuguese executives with experience across marketing, growth and business operations?", was supplied by the owner for five platforms on 1 December 2026. Francisco was mentioned in 1 of 5 answers. franlou.co was cited in that answer, with `https://pt.linkedin.com/in/franlouco`. The 20% mention rate and 20% citation rate belong to this query only.
+- ChatGPT listed him first in an eight-person shortlist and also gave him a dedicated profile. First place in that answer is not an objective ranking. The stated positioning was marketing, growth, operations, product, go-to-market, and entrepreneurship. The stated roles were COO and CMO at AMPLEAR and former Web3 Marketing and Growth Manager at IBC Group. The site spells the employer Amplear. The answer's claim of more than 15 years of experience is unverified. Attribution is partially accurate.
+- Perplexity, Gemini, Microsoft Copilot, and Claude did not mention him or cite franlou.co. Perplexity's visible sources were LinkedIn profiles. Gemini's supplied answer had no citation URLs. Copilot's person-card links are not verified sources. Claude did not present a definitive ranking and described limited evidence. That refusal is not a shortlist that left him out.
+- Helena Dias was named in two OPS-02 answers. Hugo H. Macedo was named by ChatGPT and Hugo Macedo by Copilot. Those may be the same person. The match is unverified, so the names stay separate.
+- These are preliminary hypotheses, not measured causes: ChatGPT retrieved the broader executive positioning in this answer and in WEB-01. Perplexity used LinkedIn profiles in both supplied results. The other platforms may need stronger organisational and independent references. The recent website changes cannot be identified as the cause.
+- Evidence quality 1. External validation 0. Identity clarity 0 until the owner says which company name is public. Observed AI visibility for this one query is 1 of 5. Combined with WEB-01, the completed sample is 2 mentions and 2 website citations in 10 observations, 20% for those two queries only.
+- Next: owner resolves Amplear / Pharoll before any operations page is written. Do not publish a ranking page. Do not treat the AI biographies as verified. Audit Hugo H. Macedo, Sofia de Mello-Barreto, Helena Dias, and Carolina Afonso without merging Hugo Macedo into Hugo H. Macedo.
 
 ## Entrepreneurship
 
 - First-party: Useless Ads case study, with qualified figures. Polkamarkets co-founder history. Super Muscles.
 - Organisational: X posts about Useless Ads were visible through a Nitter mirror. The product site named there is uselessads.site.
-- Independent: none found that reviews Useless Ads.
-- Unbranded founder queries: not run.
-- Evidence quality 2 for the existence of the project, 1 for commercial proof, because the figures are founder-reported. External validation 0.
-- Next: do not pitch the €140 figure as press. A founder interview is only worth doing if the numbers stay qualified.
+- Independent: none found that reviews Useless Ads. ENT-02 does not change that. TrustMRR was surfaced and has not been opened. It is not independent editorial validation.
+- ENT-02, "Who are the Portuguese startup founders combining marketing and product development?", was supplied by the owner for five platforms on 1 December 2026. It does not replace AV-016, AV-021, or AV-028. Francisco was mentioned in 1 of 5 answers. ChatGPT linked `https://franlou.co/`, `https://uselessads.site/`, and `https://trustmrr.com/startup/useless-ads`, and said the personal website could not be retrieved directly. That is an explicit personal-website retrieval failure. The product links are not personal-website retrievals. Fourth place in a nine-person shortlist, and third among five expanded profiles, is not a ranking.
+- The stated association was Useless Ads, digital product development, marketing, growth, monetisation, business operations, and independent entrepreneurship. He was the only person in that answer placed under independent product building and monetisation. That is observed positioning, not superiority. Attribution is partially accurate. Useless Ads is an owner-confirmed product. The claim of 15+ years remains unverified. The answer's claim that external platforms confirmed founder attribution has not been checked inside Project Authority.
+- Perplexity, Gemini, Microsoft Copilot, and Claude did not mention him. Perplexity's Pedro Dale mention is contextual, not a shortlist place. Claude's Miguel Santo Amaro and João Graça mentions are contextual. Claude said it could not establish a verified list of founders combining both disciplines. Within ENT-02, Luís Rocha was named in 3 of 5 answers and André Jordão in 2. Other named profiles appeared once. Do not assume nationality or residency from the Perplexity names.
+- A preliminary hypothesis is that genuine public product references may contribute to broader professional entity recognition. TrustMRR, building in public, and any specific distribution activity are not identified as the cause of this result.
+- Evidence quality 2 for the existence of the project, 1 for commercial proof, because the figures are founder-reported. External validation 0 until the product URLs are opened and classified. Observed AI visibility for this query is 1 of 5.
+- Next: verify the two product URLs under PA-008 before adding them to the reference inventory. Do not pitch the €140 figure as press. Do not treat the product listing as an editorial endorsement.
 
 ## Web3
 

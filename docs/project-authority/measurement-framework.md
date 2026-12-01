@@ -23,14 +23,21 @@ Source: Google Search Console and Bing Webmaster Tools. Both were configured by 
 
 ## AI visibility
 
-Source: completed rows in `docs/ai-visibility-benchmark.csv` where `test_status` is not `Not tested`. On 1 December 2026 the only completed rows are the five WEB-01 observations. Their unprompted mention rate is 1/5 and their website citation rate is 1/5. Those rates are for that query. They are not the rate for AV-001 to AV-030, which remain `Not tested`. Do not publish a programme-wide rate.
+Source: completed rows in `docs/ai-visibility-benchmark.csv` where `test_status` is not `Not tested`. On 1 December 2026 the completed rows are WEB-01, OPS-02, GTM-01, GRO-01, MKT-02, and ENT-02, five platforms each. Together they are 6 mentions and 6 personal-website links in 30 observations, 20% for those six queries. All six links came from ChatGPT. They are not the rate for AV-001 to AV-030, which remain `Not tested`, and they are not stable platform scores.
+
+`site_cited` means the personal website URL appeared in the answer. It does not mean the platform retrieved the page. WEB-01 and OPS-02 stay `website_retrieval` Unknown. MKT-02 ChatGPT also stays Unknown: it limited verification of recent portfolio and results, which is `evidence_verification_limitation` Yes, not a retrieval failure. GTM-01, GRO-01, and ENT-02 ChatGPT are `Explicit failure`. ENT-02 also linked https://uselessads.site/ and a TrustMRR product listing. Those are product references, kept separate from the personal-website link, and they are not confirmed retrieval of franlou.co. Absence of an explicit failure is not successful retrieval. Confirmed successful retrievals: 0. Explicit failures: 3. Evidence verification limitations: 1. Unknown personal-website retrievals: 3.
 
 | Metric | Definition |
 | --- | --- |
 | Unprompted mention rate | Completed unbranded tests in which `francisco_mentioned` is Yes, divided by completed unbranded tests. |
-| Website citation rate | Completed tests in which `site_cited` is Yes, divided by completed tests. |
-| Attribution accuracy | Mentions marked accurate, divided by mentions that were assessed. Untested mentions are excluded. |
-| Third-party citation rate | Completed tests in which `third_party_cited` is Yes, divided by completed tests. |
+| Website link inclusion | Completed tests in which `site_cited` is Yes, divided by completed tests. This is the historical website citation rate. |
+| Successful website retrieval | Completed tests in which `website_retrieval` is Successful. Unknown and Not established are excluded, not counted as failures. |
+| Explicit retrieval failure | Completed tests in which the answer reported that the website could not be retrieved. A limit on verifying results is not this metric. |
+| Evidence verification limitation | Completed tests in which the answer said recent portfolio or results could not be verified through the sources it retrieved, without saying the website itself could not be retrieved. |
+| Website supporting citation | Completed tests in which `website_supporting_citation` is Yes. A link with a failed retrieval is No. |
+| Attribution accuracy | Mentions marked accurate, divided by mentions that were assessed. Untested mentions are excluded. An incomplete recent history is not automatically an error. |
+| Third-party citation rate | Completed tests in which `third_party_cited` is Yes, divided by completed tests. Claimed and unverified sources are not Yes. |
+| Independently verified evidence | Supporting sources opened and checked. Not established is not a no. |
 
 A model-only answer is stored separately from a web-enabled answer. One product is not used to imitate another.
 
