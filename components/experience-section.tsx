@@ -45,7 +45,7 @@ export const experiences: Experience[] = [
   {
     role: "Web3 Marketing & Growth Manager",
     company: "IBC Group",
-    years: "August 2025 - July 2026",
+    years: "2025 - 2026",
     logo: "/ibcgroup.png",
   },
   {
