@@ -1,5 +1,13 @@
 import type { ReactNode } from "react";
 import {
+  CmoAccountabilityFigure,
+  CmoDiagnosticFigure,
+  CmoMaturityFigure,
+  CmoMeasurementTable,
+  CmoNinetyDayFigure,
+  CmoOperatingModelFigure,
+} from "./article-cmo-figures";
+import {
   AudienceCommunityFigure,
   CommunityHeroVisual,
   CommunityPlanFigure,
@@ -392,6 +400,18 @@ export function ArticleDirective({ kind }: { kind: string }) {
       return <CommunityPlanFigure />;
     case "table signals":
       return <CommunitySignalsTable />;
+    case "figure cmo-diagnostic":
+      return <CmoDiagnosticFigure />;
+    case "figure cmo-maturity":
+      return <CmoMaturityFigure />;
+    case "figure cmo-operating":
+      return <CmoOperatingModelFigure />;
+    case "figure cmo-accountability":
+      return <CmoAccountabilityFigure />;
+    case "figure cmo-ninety":
+      return <CmoNinetyDayFigure />;
+    case "table cmo-measures":
+      return <CmoMeasurementTable />;
     default:
       if (kind.startsWith("quote ")) {
         return <ArticlePullQuote quote={kind.slice(6)} />;

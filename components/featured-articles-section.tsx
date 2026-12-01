@@ -14,6 +14,7 @@ const PLACEHOLDER_TITLES = [
 
 // Real articles first; remaining titles are placeholders
 const FEATURED_ARTICLE_IDS = [
+  "what-a-startup-actually-needs-from-a-cmo",
   "product-led-growth-for-web3-teams",
   "building-community-before-the-token",
   "treat-the-raise-like-a-product-launch",

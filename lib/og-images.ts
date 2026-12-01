@@ -17,6 +17,7 @@ const ARTICLE_GRID_IMAGES: Record<string, string> = {
   "imagining-ai-powered-fundraising-nonprofits": "/grid/grid-redcross.png",
   "product-led-growth-for-web3-teams": "/grid/grid-plg-web3.png",
   "building-community-before-the-token": "/grid/grid-community-before-token.png",
+  "what-a-startup-actually-needs-from-a-cmo": "/grid/grid-startup-cmo.png",
 };
 
 /** Base URL for dynamic OG image (grid + logo overlay). */

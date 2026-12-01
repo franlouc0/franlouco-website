@@ -214,6 +214,11 @@ export default function AboutPage() {
           </h2>
           <ul className="mt-4 space-y-2 text-sm">
             <li>
+              <Link href="/articles/what-a-startup-actually-needs-from-a-cmo" className={linkClass}>
+                What a Startup Actually Needs From a CMO
+              </Link>
+            </li>
+            <li>
               <Link href="/articles/product-led-growth-for-web3-teams" className={linkClass}>
                 Product-led growth for Web3 teams
               </Link>

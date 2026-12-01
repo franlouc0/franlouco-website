@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="cmoHeroTitle cmoHeroDesc">
+  <title id="cmoHeroTitle">From fragmented marketing activity to a connected business system</title>
+  <desc id="cmoHeroDesc">Disconnected nodes on the left give way to six business functions arranged around a shared outcome on the right.</desc>
+  <rect width="1600" height="900" fill="#09090b"/>
+  <g stroke="#27272a" stroke-width="1" fill="none">
+    <path d="M0 150H1600M0 300H1600M0 450H1600M0 600H1600M0 750H1600M160 0V900M320 0V900M480 0V900M640 0V900M800 0V900M960 0V900M1120 0V900M1280 0V900M1440 0V900"/>
+  </g>
+  <g fill="none" stroke="#3f3f46" stroke-width="1.25">
+    <path d="M90 220L160 170M160 170L240 250M90 220L70 320M240 250L200 360"/>
+    <path d="M120 470L200 420M200 420L280 510M100 560L190 620"/>
+    <path d="M150 690L240 650M240 650L210 760M320 140L400 200M400 200L360 290"/>
+    <path d="M340 480L430 440M430 440L500 530M80 400L40 180"/>
+  </g>
+  <g fill="#52525b">
+    <circle cx="90" cy="220" r="4"/><circle cx="160" cy="170" r="3"/><circle cx="240" cy="250" r="3.5"/>
+    <circle cx="70" cy="320" r="2.5"/><circle cx="200" cy="360" r="3"/><circle cx="320" cy="140" r="2.5"/>
+    <circle cx="400" cy="200" r="3.5"/><circle cx="360" cy="290" r="2.5"/><circle cx="120" cy="470" r="3"/>
+    <circle cx="200" cy="420" r="2.5"/><circle cx="280" cy="510" r="3.5"/><circle cx="100" cy="560" r="2"/>
+    <circle cx="190" cy="620" r="3"/><circle cx="150" cy="690" r="3"/><circle cx="240" cy="650" r="2.5"/>
+    <circle cx="210" cy="760" r="3"/><circle cx="340" cy="480" r="2.5"/><circle cx="430" cy="440" r="3"/>
+    <circle cx="500" cy="530" r="2.5"/><circle cx="40" cy="180" r="2"/><circle cx="80" cy="400" r="2"/>
+    <circle cx="460" cy="700" r="2"/><circle cx="300" cy="300" r="2"/>
+  </g>
+  <g fill="none" stroke="#4ade80" stroke-width="1.25" opacity="0.4">
+    <path d="M500 530C680 500 760 460 900 430"/>
+    <path d="M400 200C620 250 760 340 900 390"/>
+    <path d="M210 760C520 700 740 560 900 480"/>
+    <path d="M280 510C560 490 760 460 920 440"/>
+  </g>
+  <g fill="none" stroke="#3f3f46" stroke-width="1.25">
+    <path d="M1080 250L1240 360M1400 250L1240 360M1080 560L1240 450M1400 560L1240 450M1160 180L1240 360M1320 180L1240 360M1160 680L1240 450M1320 680L1240 450"/>
+  </g>
+  <g fill="none" stroke="#4ade80" stroke-width="1.5" opacity="0.85">
+    <path d="M1080 250L1240 360M1400 250L1240 360M1080 560L1240 450M1400 560L1240 450"/>
+  </g>
+  <g fill="#18181b" stroke="#3f3f46" stroke-width="1.25">
+    <rect x="1008" y="214" width="144" height="72" rx="8"/>
+    <rect x="1328" y="214" width="144" height="72" rx="8"/>
+    <rect x="1008" y="524" width="144" height="72" rx="8"/>
+    <rect x="1328" y="524" width="144" height="72" rx="8"/>
+    <rect x="1088" y="144" width="144" height="72" rx="8"/>
+    <rect x="1248" y="644" width="144" height="72" rx="8"/>
+  </g>
+  <rect x="1168" y="330" width="144" height="88" rx="8" fill="#052e16" stroke="#4ade80" stroke-width="1.5"/>
+  <g fill="#e4e4e7" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle">
+    <text x="1080" y="256">CEO</text>
+    <text x="1400" y="256">CMO</text>
+    <text x="1080" y="566">Product</text>
+    <text x="1400" y="566">Commercial</text>
+    <text x="1160" y="186">Finance</text>
+    <text x="1320" y="686">COO</text>
+  </g>
+  <g fill="#a1a1aa" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">
+    <text x="1080" y="276">Direction</text>
+    <text x="1400" y="276">Demand</text>
+    <text x="1080" y="586">Utility</text>
+    <text x="1400" y="586">Revenue</text>
+    <text x="1160" y="206">Capital</text>
+    <text x="1320" y="706">Execution</text>
+  </g>
+  <g fill="#4ade80" font-family="ui-sans-serif, system-ui, sans-serif" text-anchor="middle">
+    <text x="1240" y="368" font-size="16">Outcomes</text>
+    <text x="1240" y="390" font-size="12" fill="#86efac">Shared, not owned</text>
+    <text x="1240" y="408" font-size="12" fill="#86efac">by one function</text>
+  </g>
+</svg>

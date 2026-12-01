@@ -28,6 +28,14 @@ const projects = [
     span: "row-span-1",
     href: "/articles/imagining-ai-powered-fundraising-nonprofits"
   },
+  {
+    id: 13,
+    title: "What a Startup Actually Needs From a CMO",
+    description: "What founders should expect from a marketing executive, when to hire one and why growth requires more than marketing.",
+    image: "/grid/grid-startup-cmo.png",
+    span: "row-span-1",
+    href: "/articles/what-a-startup-actually-needs-from-a-cmo"
+  },
   { 
     id: 10, 
     title: "Product-led growth for Web3 teams", 
@@ -312,7 +320,7 @@ export default function Home() {
                           <ProjectBadge src={PROJECT_BADGES[project.id].src} label={PROJECT_BADGES[project.id].label} />
                         )}
                         <div className="absolute top-3 right-3 z-10">
-                          {project.id === 2 || project.id === 10 || project.id === 11 ? (
+                          {project.id === 2 || project.id === 10 || project.id === 11 || project.id === 13 ? (
                             <span className="inline-flex items-center rounded-md border border-violet-400 bg-violet-400 px-2 py-1 text-[10px] font-semibold text-white dark:border-violet-400 dark:bg-violet-400 dark:text-white">
                               Featured Article
                             </span>

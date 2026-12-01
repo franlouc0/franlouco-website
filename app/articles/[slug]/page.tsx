@@ -444,7 +444,9 @@ export default function ArticlePage({ params }: ArticlePageProps) {
                   ? "Building a product, developing an ecosystem or looking to establish a more effective growth strategy? Let's work together."
                   : article.id === "building-community-before-the-token"
                     ? "Building a Web3 product, preparing for market or developing a community-led growth strategy? Let's work together."
-                    : "If you'd like to explore how design, technology, and purpose can work together - or turn ideas like these into reality - I'd be happy to connect."}
+                    : article.id === "what-a-startup-actually-needs-from-a-cmo"
+                      ? "Building a technology business that needs stronger alignment between product, growth and execution? Let's work together."
+                      : "If you'd like to explore how design, technology, and purpose can work together - or turn ideas like these into reality - I'd be happy to connect."}
               </p>
             </div>
             <div className="shrink-0 lg:w-1/5 flex justify-start lg:justify-end">
