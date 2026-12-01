@@ -7,7 +7,7 @@ import { getAllWorkIds, getWorkById } from "@/lib/work";
 
 interface FeaturedWorkSectionProps {}
 
-const ITEMS_PER_PAGE = 7;
+const ITEMS_PER_PAGE = 5;
 
 const FEATURED_WORK_IDS = [
   "how-we-raised-715k-ido",

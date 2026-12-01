@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, Check, Info, Share2, X } from "lucide-react";
+import { ArrowLeft, Check, Share2 } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { ExperienceSection } from "@/components/experience-section";
 import { FeaturedArticlesSection } from "@/components/featured-articles-section";
@@ -26,7 +26,6 @@ const chromeButton =
 
 export default function AboutPage() {
   const [isContactOpen, setIsContactOpen] = useState(false);
-  const [isInfoOpen, setIsInfoOpen] = useState(false);
   const [isShareCopied, setIsShareCopied] = useState(false);
 
   const handleShare = async () => {
@@ -327,68 +326,13 @@ export default function AboutPage() {
               <h2 id="about-heading" className="sr-only">
                 About Francisco Lourenço
               </h2>
-              <div className="relative text-[15px] font-medium leading-relaxed text-zinc-600 dark:text-zinc-400">
-                A crossover of{" "}
-                <span className="underline decoration-green-400 decoration-2">product</span>
-                ,{" "}
-                <span className="underline decoration-green-400 decoration-2">growth</span>
-                , and{" "}
-                <span className="underline decoration-green-400 decoration-2">tech</span>
-                . Building and shipping ideas{" "}
-                <span className="group inline-block">
-                  <button
-                    type="button"
-                    onClick={() => setIsInfoOpen(!isInfoOpen)}
-                    className="lg:cursor-help"
-                    aria-label="More about Francisco Lourenço's experience"
-                  >
-                    <Info
-                      className="inline h-3 w-3 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300"
-                      aria-hidden="true"
-                    />
-                  </button>
-                  <div
-                    className="pointer-events-none absolute left-0 right-0 top-full z-50 mt-2 hidden rounded-lg border border-zinc-200 bg-white p-3 text-[12px] leading-relaxed text-zinc-600 opacity-0 shadow-lg transition-opacity group-hover:pointer-events-auto group-hover:opacity-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400 lg:block"
-                    role="tooltip"
-                  >
-                    The professional profile covers marketing leadership, go-to-market, operations and technology ventures, across Web2 and Web3.
-                  </div>
-                  {isInfoOpen && (
-                    <>
-                      <div
-                        className="fixed inset-0 z-40 bg-black/50 lg:hidden"
-                        onClick={() => setIsInfoOpen(false)}
-                        aria-hidden="true"
-                      />
-                      <div
-                        className="fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 -translate-y-1/2 rounded-lg border border-zinc-200 bg-white p-4 text-[12px] leading-relaxed text-zinc-600 shadow-lg dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400 lg:hidden"
-                        role="dialog"
-                        aria-modal="true"
-                        aria-label="More about Francisco Lourenço's experience"
-                      >
-                        <button
-                          type="button"
-                          onClick={() => setIsInfoOpen(false)}
-                          className="absolute right-2 top-2 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300"
-                          aria-label="Close"
-                        >
-                          <X className="h-4 w-4" />
-                        </button>
-                        The professional profile covers marketing leadership, go-to-market, operations and technology ventures, across Web2 and Web3.
-                      </div>
-                    </>
-                  )}
-                </span>
-              </div>
-              <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                Portugal-based executive and entrepreneur, working across marketing leadership, go-to-market, operations and technology ventures, from Web2 to Web3.
-              </p>
-              <p className="mt-2">
+              <p className="text-[13px] font-medium leading-relaxed text-zinc-600 dark:text-zinc-400">
+                Portugal-based executive and entrepreneur, working across marketing leadership, go-to-market, operations and technology ventures, from Web2 to Web3.{" "}
                 <Link
                   href="/about"
-                  className="text-sm font-medium text-green-700 underline decoration-green-400 underline-offset-2 hover:text-green-800 dark:text-green-400"
+                  className="whitespace-nowrap text-green-700 underline decoration-green-400 underline-offset-2 hover:text-green-800 dark:text-green-400"
                 >
-                  Professional profile
+                  Professional profile →
                 </Link>
               </p>
             </section>

@@ -28,7 +28,7 @@ const ITEMS: Array<{ slug?: string; title: string }> = [
   ...PLACEHOLDER_TITLES.map((title) => ({ title })),
 ];
 
-const ITEMS_PER_PAGE = 6;
+const ITEMS_PER_PAGE = 5;
 
 export function FeaturedArticlesSection() {
   const [startIndex, setStartIndex] = React.useState(0);
