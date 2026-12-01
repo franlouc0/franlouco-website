@@ -102,7 +102,7 @@ Orphan note: `building-web3-marketing-strategies` (Polkastarter) and `strategic-
 
 ## Analytics
 
-Google Analytics 4 is already loaded in the root layout (`G-VSBRK1TQDG`). Do not add a second tag. Search Console, Bing Webmaster Tools, and AI-referral reporting are not configured in this repository. Set those up in the respective accounts. There is no on-site event for "AI citation".
+Google Analytics 4 is already loaded in the root layout (`G-VSBRK1TQDG`). Do not add a second tag. Google Search Console and Bing Webmaster Tools are configured in the owner's accounts, not in this repository. On 1 December 2026 both processed `https://franlou.co/sitemap.xml` and each reported 14 URLs found. That is sitemap discovery, not an indexed-page count. There is no on-site event for "AI citation".
 
 ## Publication checklist
 
@@ -230,25 +230,26 @@ Proposed, not claimed as existing coverage: a current LinkedIn headline aligned 
 
 GA4 is already loaded once, as `G-VSBRK1TQDG`, in the root layout. Do not add another tag.
 
-Nothing in the repository can sign in to Google Search Console or Bing Webmaster Tools. The owner does that in the accounts that control franlou.co.
+Nothing in the repository can sign in to Google Search Console or Bing Webmaster Tools. The owner confirmed the account results below on 1 December 2026.
 
-| Check | Where it happens |
+| Check | State |
 | --- | --- |
-| Verify the domain in Google Search Console | Search Console, DNS or HTML file, not this repo |
-| Submit `https://franlou.co/sitemap.xml` | Search Console, Sitemaps |
-| Inspect `/`, `/about`, and one case study | Search Console, URL inspection |
-| Watch index coverage, including the two noindex URLs | Search Console, Pages |
-| Verify the site in Bing Webmaster Tools | Bing account |
-| Submit the same sitemap to Bing | Bing Webmaster Tools |
+| Google Search Console configured | Owner-confirmed |
+| `https://franlou.co/sitemap.xml` processed by Google | 14 URLs found. Submitted and last read 1 December 2026 |
+| Bing configured through import | Owner-confirmed |
+| Same sitemap processed by Bing | 14 URLs found, 0 errors, 0 warnings. Last crawl 1 December 2026 |
+| Indexed page counts, property-wide | Not reported. Do not reuse 14 |
+| URL inspection, 1 December 2026 | Homepage indexed in Google and Bing. `/about` and Useless Ads are awaiting indexing. Eleven sitemap URLs unverified. Next review 8 December 2026 |
+| Bing Backlinks | "No data available". Not available, not 0 |
+| Bing AI Performance | Not inspected |
 | AI referral traffic | GA4, after real referrals exist. There is no on-site "AI citation" event |
-| Bing citation reporting | Bing Webmaster Tools, where the product exposes it |
 | Contact conversions | The existing contact form. Confirm in GA4 that form submissions are visible before adding any new event |
 
 ## Production checklist
 
 1. Confirm the employment rows flagged above.
 2. Deploy only after `npx tsc --noEmit`, `npm run lint`, and `npm run build` pass, and after the owner asks for a deploy.
-3. In Search Console, submit the sitemap and inspect `/about`.
+3. Sitemap submission is done. `/about` was inspected on 1 December 2026 and was not indexed. Recheck it on 8 December 2026. A request is not indexing.
 4. Confirm the two placeholder URLs are excluded, and that their HTML still says `noindex`.
 5. Do not announce rankings, citations, or AI recommendations that a test has not recorded.
 
@@ -256,4 +257,4 @@ Nothing in the repository can sign in to Google Search Console or Bing Webmaster
 
 An earlier HTTP pass the same day found `https://franlou.co/` returning 307 to `https://www.franlou.co/`. After the Vercel domain change, a second live pass confirmed the apex is the serving host. `https://franlou.co` and `https://franlou.co/` both return 200. `https://www.franlou.co/` returns 308 to `https://franlou.co/`. HTTP requests return 308 to the HTTPS apex. The homepage canonical and `og:url` are `https://franlou.co`. The Person `@id` remains `https://franlou.co/#person`. The sitemap lists 14 URLs on that host, and each returned 200 with `index, follow`. Do not retarget canonicals to `www`.
 
-Search Console, Bing, and the AI benchmark are still not executed. The operating record is `docs/project-authority/`. The benchmark file stays `docs/ai-visibility-benchmark.csv`. Rows remain `no test run` until a real platform is queried.
+Owner-confirmed the same day: Google Search Console and Bing Webmaster Tools are configured. Bing was imported. Both processed `https://franlou.co/sitemap.xml` and each reported 14 URLs found. Google's submission and last read were 1 December 2026. Bing reported 0 errors, 0 warnings, and last crawl 1 December 2026. Bing Backlinks displayed "No data available", which is not a count of zero. URL inspection confirmed the homepage indexed in both products. Google reported `/about` and the Useless Ads case study as not indexed, and indexing was requested. Bing knows those two URLs, had not crawled them, first recorded them that day, and indexing was requested. A request is not indexing. "Not yet crawled" is not a confirmed defect. The other 11 sitemap URLs were not inspected. The next indexing review is 8 December 2026. AI Performance was not inspected. No independent AI benchmark test has been executed. The operating record is `docs/project-authority/`. The benchmark file stays `docs/ai-visibility-benchmark.csv`. Rows remain `no test run` until a real platform is queried.

@@ -8,16 +8,16 @@ Start with [status.md](status.md).
 
 | File | What it holds |
 | --- | --- |
-| [status.md](status.md) | Seven phases and tasks PA-001 to PA-012 |
-| [deployment-readiness.md](deployment-readiness.md) | What was on the public site on 1 December 2026 |
+| [status.md](status.md) | Seven phases and tasks PA-001 to PA-015 |
+| [deployment-readiness.md](deployment-readiness.md) | Live host checks, plus owner-confirmed sitemap processing |
 | [public-visibility-audit.md](public-visibility-audit.md) | Searches that were actually run |
 | [professional-entity-audit.md](professional-entity-audit.md) | Where public profiles disagree |
 | [authority-gap-analysis.md](authority-gap-analysis.md) | The six pillars, scored only where evidence exists |
 | [external-authority-roadmap.md](external-authority-roadmap.md) | Actions that follow from sources already found |
 | [measurement-framework.md](measurement-framework.md) | Metric definitions |
-| [search-console-checklist.md](search-console-checklist.md) | Manual Search Console and Bing steps |
+| [search-console-checklist.md](search-console-checklist.md) | What Search Console and Bing have confirmed, and what is still unopened |
 | [monthly-review-template.md](monthly-review-template.md) | Blank monthly review |
 | [../seo-geo-aeo.md](../seo-geo-aeo.md) | Implementation rules from Phases 1 and 2 |
 | [../ai-visibility-benchmark.csv](../ai-visibility-benchmark.csv) | AI tests. Every row is still untested |
 
-`data/` holds inventories from the 1 December 2026 audit. Do not fill a blank cell with zero.
+`data/` holds inventories from the 1 December 2026 audit, including `indexing-baseline.csv`. Do not fill a blank cell with zero. Do not treat an uninspected URL as not indexed. The next indexing review is 8 December 2026.

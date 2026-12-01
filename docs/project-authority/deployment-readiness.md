@@ -47,6 +47,18 @@ Mobile layout was not re-checked in a phone viewport during this pass.
 
 ## Readiness
 
-The canonical host is ready for sitemap submission. Search Console and Bing are still not verified, so Phase 3 stays in progress. Submit `https://franlou.co/sitemap.xml` after the domain property is verified.
+PA-013 is complete. All 15 live checks passed, and `https://franlou.co` is the canonical serving host.
 
-No deploy was triggered by this check. PA-013 is complete.
+Owner-confirmed the same day: Google Search Console processed `https://franlou.co/sitemap.xml` and reported 14 URLs found, with submission and last read on 1 December 2026. Bing, imported from Search Console, processed the same sitemap and reported 14 URLs found, 0 errors, and 0 warnings, with last crawl on 1 December 2026. Bing Backlinks displayed "No data available". That is Not available, not zero backlinks.
+
+URL inspection the same day covered three priority URLs in each product. The property-wide indexed total was not reported.
+
+| URL | Google | Bing |
+| --- | --- | --- |
+| `https://franlou.co/` | Indexed. HTTPS confirmed. | Indexed. URL Inspection found no SEO or GEO issues and detected JSON-LD. That finding is for this URL only. |
+| `https://franlou.co/about` | Not indexed. Indexing requested. | Known, not yet crawled. First recorded 1 December 2026. Indexing requested. |
+| `https://franlou.co/work/i-built-an-advertising-platform-that-promises-nothing` | Not indexed. Indexing requested. | Known, not yet crawled. First recorded 1 December 2026. Indexing requested. |
+
+A request is not indexing. Bing "not yet crawled" is not a confirmed technical defect. The other 11 sitemap URLs were not inspected, so they are unverified rather than non-indexed. Confirmed indexed URLs are at least one per engine. Next indexing review: 8 December 2026. Technical deployment and search activation are complete. PA-015 stays in progress, so Phase 3 stays in progress.
+
+No deploy was triggered by this check.

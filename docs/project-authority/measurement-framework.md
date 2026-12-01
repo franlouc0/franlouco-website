@@ -4,7 +4,7 @@ A metric is reportable only after the underlying records exist. Untested and mis
 
 ## Search performance
 
-Source: Google Search Console and Bing Webmaster Tools, after the owner verifies the properties. Not available on 1 December 2026.
+Source: Google Search Console and Bing Webmaster Tools. Both were configured by 1 December 2026, and both processed `https://franlou.co/sitemap.xml`. Impressions, clicks, and the property-wide indexed total were not in the owner report. They stay Not available. URL inspection did confirm the homepage.
 
 | Metric | Definition |
 | --- | --- |
@@ -12,7 +12,12 @@ Source: Google Search Console and Bing Webmaster Tools, after the owner verifies
 | Organic clicks | Clicks in that property. |
 | Branded impressions | Impressions for queries containing Lourenço, Lourenco, franlou, or franlouco. |
 | Non-branded impressions | All other impressions. |
-| Indexed pages | URLs the product reports as indexed. Compare with the 14 sitemap URLs. Do not count the two noindex work URLs as failures if they stay out. |
+| Sitemap URLs found | URLs a product reports after reading the sitemap. On 1 December 2026 Google reported 14 and Bing reported 14, with Bing errors 0 and warnings 0. This is not the indexed-page count. |
+| Indexed pages | URLs the product reports as indexed for the property. Not reported on 1 December 2026. Do not copy 14, and do not copy the inspection sample, into this cell. |
+| Confirmed indexed URLs | URLs whose inspection verdict is indexed. On 1 December 2026 that is at least the homepage in Google and the homepage in Bing. |
+| Awaiting indexing | Inspected URLs that are not indexed. Google: `/about` and the Useless Ads case study. Bing: the same two URLs, known but not yet crawled, first recorded 1 December 2026. An indexing request is recorded separately and is not success. Bing "not yet crawled" is not a confirmed defect. |
+| Unverified indexing | Sitemap URLs that were not inspected. Eleven on 1 December 2026. Unverified is not non-indexed. |
+| Backlinks | URLs the product lists as linking to the site. Bing Backlinks displayed "No data available" on 1 December 2026. Record that as Not available, not 0. |
 | By content group | Home, about, work, articles. |
 | By pillar | Assign a URL to one primary pillar using the table in `docs/seo-geo-aeo.md`. A URL without a pillar is "unassigned", not forced into Web3. |
 
@@ -36,7 +41,7 @@ Count a reference only when it is in `data/third-party-reference-inventory.csv` 
 - Verified independent references: class `independent editorial`.
 - Verified organisational references: class `organizational`.
 - New mentions: first seen during the month.
-- Interviews, conferences, podcasts, backlinks: only with a public URL.
+- Interviews, conferences, podcasts, backlinks: only with a public URL. A product screen that says "No data available" is Not available. It is not a count of zero backlinks.
 
 On 1 December 2026 the independent editorial count from this audit is 1 (Astronaut Capital / Medium, 14 April 2021).
 

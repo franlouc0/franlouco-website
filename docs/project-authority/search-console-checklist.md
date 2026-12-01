@@ -1,42 +1,54 @@
 # Search Console and Bing checklist
 
-Nothing in the repository proves that Search Console or Bing Webmaster Tools is verified. GA4 `G-VSBRK1TQDG` is not ownership. No verification meta tag was on the public homepage on 1 December 2026. Do not paste a guessed token into the site.
+Owner-confirmed on 1 December 2026. This repository still cannot open either account. The figures below are the owner's report, not a screenshot stored here. GA4 `G-VSBRK1TQDG` is not what proved ownership.
 
-Do this after the host decision in [deployment-readiness.md](deployment-readiness.md). If `www` is still the serving host, a Domain property is safer than a URL-prefix property because it includes both hosts. Official reference: [Add a property](https://support.google.com/webmasters/answer/34592).
+## Confirmed
+
+| Item | Google Search Console | Bing Webmaster Tools |
+| --- | --- | --- |
+| Property | Configured | Configured through import |
+| Sitemap | `https://franlou.co/sitemap.xml` processed | Same sitemap processed |
+| URLs found | 14 | 14 |
+| Errors | Not stated | 0 |
+| Warnings | Not stated | 0 |
+| Date | Submitted and last read 1 December 2026 | Last crawl 1 December 2026 |
+| Backlinks | Not stated | "No data available". Record as Not available, not 0 |
+| AI performance | Not inspected | Not inspected |
+| Indexed pages, property-wide | Not reported | Not reported |
+| Homepage inspection | Indexed. HTTPS confirmed. | Indexed. No SEO or GEO issues found. JSON-LD detected. |
+| `/about` inspection | Not indexed. Indexing requested. | Known, not yet crawled. First recorded 1 December 2026. Indexing requested. |
+| Useless Ads inspection | Not indexed. Indexing requested. | Known, not yet crawled. First recorded 1 December 2026. Indexing requested. |
+| Other sitemap URLs | 11 unverified | 11 unverified |
+
+14 is the number of URLs each product found in the sitemap. It is not an indexed-page count. Confirmed indexed URLs are at least one per engine, the homepage. A request is not indexing. The 11 uninspected URLs are not non-indexed. Bing "not yet crawled" is not a confirmed defect. Next review: 8 December 2026. PA-015 stays in progress.
+
+The canonical host is `https://franlou.co`. Official reference for a domain property: [Add a property](https://support.google.com/webmasters/answer/34592).
 
 ## Google Search Console
 
-1. Open Search Console with the Google account that should own franlou.co.
-2. Add a Domain property: `franlou.co`. Do not type `www` or `https`.
-3. Verify by the DNS TXT record Google shows. Copy that record from the screen. Do not invent one.
-4. After verification, open Sitemaps and submit `https://franlou.co/sitemap.xml`.
-5. Use URL inspection on these URLs, after they return 200 without a host redirect:
-   - `https://franlou.co/`
-   - `https://franlou.co/about`
-   - `https://franlou.co/work/how-we-raised-715k-ido`
-   - `https://franlou.co/work/i-built-an-advertising-platform-that-promises-nothing`
-   - `https://franlou.co/articles/product-led-growth-for-web3-teams`
-6. Record the inspection verdict. Do not write "indexed" in the project tracker until the tool says so.
-7. In Pages, confirm the two placeholder work URLs are not treated as errors merely because they are `noindex`. They should stay out of the sitemap.
-8. Open crawl stats only if the report has data. A new property often has none.
-9. Open Core Web Vitals only if the report has data. Do not copy a lab score into the monthly review and call it field data.
-10. Set the performance baseline from the first month that has impressions. The first month is the baseline, not a growth rate.
+Setup and sitemap submission are done. Homepage, `/about`, and Useless Ads were inspected on 1 December 2026. Recheck those three on 8 December 2026. The other sitemap URLs, including the raise case study and the product-led growth article, are still unverified:
+
+1. Inspect a URL before recording it as indexed or not indexed.
+2. In Pages, confirm the two placeholder work URLs are not treated as errors merely because they are `noindex`. They should stay out of the sitemap.
+3. Open crawl stats only if the report has data. A new property often has none.
+4. Open Core Web Vitals only if the report has data. Do not copy a lab score into the monthly review and call it field data.
+5. Set the performance baseline from the first month that has impressions. The first month is the baseline, not a growth rate.
 
 ## Bing Webmaster Tools
 
 Official add-and-verify guide: [Add and verify a site](https://www2.bing.com/webmasters/help/add-and-verify-site-12184f8b).
 
-1. Prefer Import from Google Search Console after step 3 above. Bing can import verified sites and sitemaps.
-2. If importing is unavailable, add `https://franlou.co` and verify by DNS.
-3. Submit `https://franlou.co/sitemap.xml` if the import did not.
-4. Inspect the same five URLs.
-5. Use Bing's citation or AI report only if the account shows that report. Do not assume the report exists.
+Import, sitemap processing, the 14 discovered URLs, zero errors, and zero warnings are done. Homepage, `/about`, and Useless Ads were inspected on 1 December 2026. Recheck those three on 8 December 2026. Still open:
+
+1. Inspect the remaining sitemap URLs before recording an indexed count. Do not reuse 14, and do not treat "not yet crawled" as a defect.
+2. AI Performance was not inspected. Use Bing's citation or AI report only if the account shows that report. Do not assume the report exists.
+3. Backlinks displayed "No data available". Leave that as Not available until the report shows links.
 
 ## IndexNow
 
 IndexNow tells participating engines that a URL changed. It does not make them index it. Documentation: [Get started](https://www2.bing.com/indexnow/getstarted).
 
-This site publishes occasionally and already exposes a sitemap. IndexNow is not worth a new key file, dependency, or deploy hook until Bing is verified and pages are changing often. It was not implemented.
+Bing is now configured, and it has already read the sitemap. This site publishes occasionally. IndexNow is not worth a new key file, dependency, or deploy hook. It was not implemented.
 
 ## Crawler policy, left unchanged
 
