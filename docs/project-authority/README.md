@@ -8,7 +8,7 @@ Start with [status.md](status.md).
 
 | File | What it holds |
 | --- | --- |
-| [status.md](status.md) | Seven phases and tasks PA-001 to PA-015 |
+| [status.md](status.md) | Seven phases and tasks PA-001 to PA-016 |
 | [deployment-readiness.md](deployment-readiness.md) | Live host checks, plus owner-confirmed sitemap processing |
 | [public-visibility-audit.md](public-visibility-audit.md) | Searches that were actually run |
 | [professional-entity-audit.md](professional-entity-audit.md) | Where public profiles disagree |
@@ -18,6 +18,6 @@ Start with [status.md](status.md).
 | [search-console-checklist.md](search-console-checklist.md) | What Search Console and Bing have confirmed, and what is still unopened |
 | [monthly-review-template.md](monthly-review-template.md) | Blank monthly review |
 | [../seo-geo-aeo.md](../seo-geo-aeo.md) | Implementation rules from Phases 1 and 2 |
-| [../ai-visibility-benchmark.csv](../ai-visibility-benchmark.csv) | AI tests. Every row is still untested |
+| [../ai-visibility-benchmark.csv](../ai-visibility-benchmark.csv) | AI tests. AV-001 to AV-030 are untested. WEB-01 has five owner-supplied observations. |
 
 `data/` holds inventories from the 1 December 2026 audit, including `indexing-baseline.csv`. Do not fill a blank cell with zero. Do not treat an uninspected URL as not indexed. The next indexing review is 8 December 2026.

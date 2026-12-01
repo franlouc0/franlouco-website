@@ -23,7 +23,7 @@ Source: Google Search Console and Bing Webmaster Tools. Both were configured by 
 
 ## AI visibility
 
-Source: completed rows in `docs/ai-visibility-benchmark.csv` where `test_status` is not `Not tested`. On 1 December 2026 the denominator is zero. Do not publish a rate.
+Source: completed rows in `docs/ai-visibility-benchmark.csv` where `test_status` is not `Not tested`. On 1 December 2026 the only completed rows are the five WEB-01 observations. Their unprompted mention rate is 1/5 and their website citation rate is 1/5. Those rates are for that query. They are not the rate for AV-001 to AV-030, which remain `Not tested`. Do not publish a programme-wide rate.
 
 | Metric | Definition |
 | --- | --- |

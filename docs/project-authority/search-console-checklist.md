@@ -13,7 +13,7 @@ Owner-confirmed on 1 December 2026. This repository still cannot open either acc
 | Warnings | Not stated | 0 |
 | Date | Submitted and last read 1 December 2026 | Last crawl 1 December 2026 |
 | Backlinks | Not stated | "No data available". Record as Not available, not 0 |
-| AI performance | Not inspected | Not inspected |
+| AI performance | Not inspected | Initial baseline captured. Three-month window. Citations 0. Average cited pages 0. Grounding queries: No data available. Completeness unknown. |
 | Indexed pages, property-wide | Not reported | Not reported |
 | Homepage inspection | Indexed. HTTPS confirmed. | Indexed. No SEO or GEO issues found. JSON-LD detected. |
 | `/about` inspection | Not indexed. Indexing requested. | Known, not yet crawled. First recorded 1 December 2026. Indexing requested. |
@@ -41,7 +41,7 @@ Official add-and-verify guide: [Add and verify a site](https://www2.bing.com/web
 Import, sitemap processing, the 14 discovered URLs, zero errors, and zero warnings are done. Homepage, `/about`, and Useless Ads were inspected on 1 December 2026. Recheck those three on 8 December 2026. Still open:
 
 1. Inspect the remaining sitemap URLs before recording an indexed count. Do not reuse 14, and do not treat "not yet crawled" as a defect.
-2. AI Performance was not inspected. Use Bing's citation or AI report only if the account shows that report. Do not assume the report exists.
+2. AI Performance now has an initial baseline: 0 citations and 0 average cited pages. Grounding queries showed no data. Keep monitoring. Do not treat the zeros as all historical citations. The account was configured on 1 December 2026.
 3. Backlinks displayed "No data available". Leave that as Not available until the report shows links.
 
 ## IndexNow
