@@ -49,7 +49,7 @@ export default function AboutPage() {
 
   return (
     <main className="flex min-h-screen flex-col bg-zinc-50 text-zinc-950 dark:bg-zinc-950 dark:text-zinc-50 lg:h-screen lg:flex-row lg:overflow-hidden">
-      <article className="order-1 min-w-0 flex-1 overflow-y-auto px-6 py-8 lg:order-2 lg:px-12 lg:py-10">
+      <article className="order-1 min-w-0 flex-1 overflow-y-auto px-6 pb-6 pt-6 lg:order-2 lg:p-8">
         <div className="flex items-center gap-2">
           <Link href="/" className={chromeButton}>
             <ArrowLeft className="h-3 w-3" />
@@ -77,7 +77,7 @@ export default function AboutPage() {
 
         <header className="mt-8 lg:mt-10">
           <div className="grid items-start gap-8 lg:grid-cols-[minmax(220px,0.82fr)_minmax(0,1.18fr)] lg:gap-10">
-            <div className="relative order-2 aspect-[3/4] w-full max-w-sm overflow-hidden lg:order-1 lg:max-w-none">
+            <div className="relative order-2 aspect-[3/4] w-full max-w-sm overflow-hidden rounded-md lg:order-1 lg:max-w-none">
               <Image
                 src="/francisco-lourenco.jpg"
                 alt="Francisco Lourenço"
@@ -157,7 +157,7 @@ export default function AboutPage() {
           </div>
         </header>
 
-        <section className="mt-10 max-w-2xl" aria-labelledby="selected-work">
+        <section className="mt-10" aria-labelledby="selected-work">
           <h2 id="selected-work" className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">
             Selected work
           </h2>
