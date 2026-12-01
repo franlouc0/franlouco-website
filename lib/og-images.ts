@@ -19,6 +19,7 @@ const ARTICLE_GRID_IMAGES: Record<string, string> = {
   "building-community-before-the-token": "/grid/grid-community-before-token.png",
   "what-a-startup-actually-needs-from-a-cmo": "/grid/grid-startup-cmo.png",
   "why-most-startup-growth-strategies-fail-at-execution": "/grid/grid-growth-execution.png",
+  "go-to-market-is-an-operating-system-not-a-presentation": "/grid/grid-gtm-os.png",
 };
 
 /** Base URL for dynamic OG image (grid + logo overlay). */

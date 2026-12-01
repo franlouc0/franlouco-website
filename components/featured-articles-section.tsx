@@ -14,6 +14,7 @@ const PLACEHOLDER_TITLES = [
 
 // Real articles first; remaining titles are placeholders
 const FEATURED_ARTICLE_IDS = [
+  "go-to-market-is-an-operating-system-not-a-presentation",
   "why-most-startup-growth-strategies-fail-at-execution",
   "what-a-startup-actually-needs-from-a-cmo",
   "product-led-growth-for-web3-teams",

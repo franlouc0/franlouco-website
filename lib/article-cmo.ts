@@ -29,9 +29,7 @@ export const startupCmoArticle: Article = {
   content: `
 :::lead A founder and COO's perspective on how startups should define marketing leadership, connect growth with business outcomes and recruit for the problems they actually need to solve.
 
-One of the most consequential mistakes a startup can make when hiring a Chief Marketing Officer is defining the role before understanding the problem it needs to solve.
-
-A founder struggling to generate revenue may assume the business needs better marketing. An investor concerned about growth may recommend hiring a senior executive. A product team preparing for launch may want someone to take responsibility for positioning, communication and customer acquisition.
+One of the most consequential mistakes a startup can make when hiring a Chief Marketing Officer is defining the role before understanding the problem it needs to solve. A founder struggling to generate revenue may assume the business needs better marketing. An investor concerned about growth may recommend hiring a senior executive. A product team preparing for launch may want someone to take responsibility for positioning, communication and customer acquisition.
 
 These are legitimate needs. They are not necessarily the same job.
 
@@ -41,9 +39,7 @@ A capable CMO can struggle in a business that has not established who its custom
 
 ## The CMO is a business executive, not a marketing department manager
 
-A Chief Marketing Officer is the executive responsible for connecting market understanding, customer demand, positioning and marketing investment with the strategic and commercial objectives of the business.
-
-The useful scope depends on the model. A consumer technology company may need the role to concentrate on acquisition, conversion, retention, brand preference and customer behaviour. A B2B software company may need positioning, product marketing, a qualified pipeline, customer education, sales enablement and account development. A marketplace may need attention on both sides of the market, on participation, on successful interactions, on retention and on the economics of those interactions.
+A Chief Marketing Officer is the executive responsible for connecting market understanding, customer demand, positioning and marketing investment with the strategic and commercial objectives of the business. The useful scope depends on the model. A consumer technology company may need the role to concentrate on acquisition, conversion, retention, brand preference and customer behaviour. A B2B software company may need positioning, product marketing, a qualified pipeline, customer education, sales enablement and account development. A marketplace may need attention on both sides of the market, on participation, on successful interactions, on retention and on the economics of those interactions.
 
 Startups often give a senior marketing leader a wide brief. Breadth is not the problem. The problem is breadth without decision authority, resources, organisational agreement, a product that can support the promise, or a defined outcome.
 
@@ -55,9 +51,7 @@ Research on the design of the role points the same way. Kimberly Whitler, Lopo R
 
 ## The first question is not who to hire, but what needs to change
 
-Before a founder recruits a marketing executive, the more useful question is which constraint is actually stopping the business.
-
-The constraint might be unclear demand, weak differentiation, poor activation, thin distribution, weak conversion, a sales process that does not hold, poor retention, acquisition economics that consume cash, or an organisation that cannot carry out a plan it has already agreed. Each of those asks for a different response. Unclear positioning needs customer research. Proven demand with weak distribution needs acquisition skill. Customers who arrive and do not convert may need changes in the product, the onboarding, the price or the commercial conversation. A strategy that nobody can execute needs operating leadership.
+Before a founder recruits a marketing executive, the more useful question is which constraint is actually stopping the business. The constraint might be unclear demand, weak differentiation, poor activation, thin distribution, weak conversion, a sales process that does not hold, poor retention, acquisition economics that consume cash, or an organisation that cannot carry out a plan it has already agreed. Each of those asks for a different response. Unclear positioning needs customer research. Proven demand with weak distribution needs acquisition skill. Customers who arrive and do not convert may need changes in the product, the onboarding, the price or the commercial conversation. A strategy that nobody can execute needs operating leadership.
 
 :::quote One of the most valuable contributions a senior marketing professional can make is identifying when marketing is not the primary problem.
 
@@ -125,7 +119,7 @@ From August 2025 to July 2026 I was Web3 Marketing & Growth Manager at IBC Group
 
 I developed and presented an internal method under the title From Slides to Systems - Turning GTM Strategy Into Productized Execution Pages. The sequence was plain. Gather the client requirements and the research. Use a language model to structure that material. Write an implementation specification. Build the execution page in Cursor. Review it when the priorities move. It was applied to LitVM, SIXR Cricket and REalloys, among other work. The point was not another tool. It was to put priorities, responsibilities, dependencies, timelines and measurement criteria where the people doing the work could see them. I am not claiming an organisation-wide adoption rate, a productivity gain, or a campaign result from that method. The public account is [From strategy to systems: driving growth at IBC Group](/work/driving-growth-web3-blockchain), and the showcase is [From Slides to Systems](https://ibc-growth-system-framework.vercel.app/).
 
-A CMO's version of the same discipline is shorter than a software tour. A strategy that can be executed names the business objective, the outcome, the owner, the resources, the dependencies, the timing, the measure and the review. Go-to-market as a full operating system is a subject for another essay. Why a growth plan stalls when nobody owns the work is in [Why Most Startup Growth Strategies Fail at Execution](/articles/why-most-startup-growth-strategies-fail-at-execution). This one only needs the hiring implication: a marketing leader who cannot say who owns the work will produce documents, not progress.
+A CMO's version of the same discipline is shorter than a software tour. A strategy that can be executed names the business objective, the outcome, the owner, the resources, the dependencies, the timing, the measure and the review. Go-to-market as a full operating system is in [Go-to-Market Is an Operating System, Not a Presentation](/articles/go-to-market-is-an-operating-system-not-a-presentation). Why a growth plan stalls when nobody owns the work is in [Why Most Startup Growth Strategies Fail at Execution](/articles/why-most-startup-growth-strategies-fail-at-execution). This one only needs the hiring implication: a marketing leader who cannot say who owns the work will produce documents, not progress.
 
 ## The CMO and COO should understand each other's responsibilities
 
@@ -157,11 +151,9 @@ Cutting acquisition cost is a poor victory if the customers leave. More leads ar
 
 ## Accountability requires authority
 
-Founders and marketing leaders should agree the decision rights before they agree the targets.
-
 :::quote A business cannot reasonably expect someone to take accountability for growth while preventing them from influencing the conditions that determine it.
 
-That is not an argument for a CMO who directs engineering, finance and the company operating plan. Three grades of involvement are enough to make the agreement specific.
+Founders and marketing leaders should agree the decision rights before they agree the targets. That is not an argument for a CMO who directs engineering, finance and the company operating plan. Three grades of involvement are enough to make the agreement specific.
 
 Some decisions sit inside the marketing mandate: priorities, channel strategy, how the marketing team is organised, the execution of an agreed position, and the allocation of a budget that has already been agreed. Some decisions have to be made together: product positioning, commercial objectives, sales enablement, the size of the growth investment, and improvements to the customer experience. Some areas are influence without the final call: engineering priorities, financial strategy, company-wide operating decisions, and product roadmap items outside the agreed mandate. The lists are illustrations. The company decides the actual line.
 
@@ -201,9 +193,7 @@ Channel familiarity is not the test. The capabilities that change the quality of
 
 I would rather hear a candidate describe a stopped initiative than a list of channels. What did they decide to end, what constraint forced the choice, what did the evidence say, and what did they change afterwards? A large previous budget and a famous employer are context. They are not the fit.
 
-Seven questions are enough to see whether the candidate is hiring themselves into the thesis of this essay.
-
-What would you need to understand about this business before recommending more marketing spend? How would you tell whether weak growth is mainly acquisition, product, positioning or retention? How would you split a limited budget between near-term revenue and longer-term market development? What would make you stop an initiative that looked successful on its own dashboard? What authority would you need in order to be accountable for the outcome we say we want? How would you work with product, sales, finance and operations? What would you do in the first 90 days, and what would you refuse to do?
+Seven questions are enough to see whether the candidate is hiring themselves into the thesis of this essay. What would you need to understand about this business before recommending more marketing spend? How would you tell whether weak growth is mainly acquisition, product, positioning or retention? How would you split a limited budget between near-term revenue and longer-term market development? What would make you stop an initiative that looked successful on its own dashboard? What authority would you need in order to be accountable for the outcome we say we want? How would you work with product, sales, finance and operations? What would you do in the first 90 days, and what would you refuse to do?
 
 The person who fits is not automatically the one with the largest past budget. It is the person whose judgement matches the constraint the company actually has.
 
@@ -213,9 +203,7 @@ Established companies, a company I co-founded, commercial roles, client growth w
 
 Some startups need a specialist who can make one acquisition path repeatable. Some need a leader who can build a team, sharpen a category, or put a commercial operating rhythm in place. Some need a CMO. Some are not ready for one. Telling those situations apart is the job before the search.
 
-The executive in the role should understand the product without replacing the product function, understand commercial outcomes without claiming to own all revenue, understand operations without gathering every decision, and understand technology without confusing the ability to build with evidence that anyone needs what was built.
-
-The work asks for creativity, analysis, commercial judgement and the ability to work with people whose jobs are not marketing. It also asks for the confidence to say when the company is asking marketing to solve a problem that starts somewhere else.
+The executive in the role should understand the product without replacing the product function, understand commercial outcomes without claiming to own all revenue, understand operations without gathering every decision, and understand technology without confusing the ability to build with evidence that anyone needs what was built. The work asks for creativity, analysis, commercial judgement and the ability to work with people whose jobs are not marketing. It also asks for the confidence to say when the company is asking marketing to solve a problem that starts somewhere else.
 
 The useful question for a founder is not whether the company needs someone to run marketing. It is whether it needs someone who can help the business understand its market, make better growth decisions, and put the conditions in place to act on them. That is a harder job. It is also the reason marketing leadership is worth having.
 

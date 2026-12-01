@@ -214,6 +214,11 @@ export default function AboutPage() {
           </h2>
           <ul className="mt-4 space-y-2 text-sm">
             <li>
+              <Link href="/articles/go-to-market-is-an-operating-system-not-a-presentation" className={linkClass}>
+                Go-to-Market Is an Operating System, Not a Presentation
+              </Link>
+            </li>
+            <li>
               <Link href="/articles/why-most-startup-growth-strategies-fail-at-execution" className={linkClass}>
                 Why Most Startup Growth Strategies Fail at Execution
               </Link>

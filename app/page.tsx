@@ -29,6 +29,14 @@ const projects = [
     href: "/articles/imagining-ai-powered-fundraising-nonprofits"
   },
   {
+    id: 15,
+    title: "Go-to-Market Is an Operating System, Not a Presentation",
+    description: "How technology businesses can turn market strategy into a continuous system of decisions, execution and learning.",
+    image: "/grid/grid-gtm-os.png",
+    span: "row-span-1",
+    href: "/articles/go-to-market-is-an-operating-system-not-a-presentation"
+  },
+  {
     id: 14,
     title: "Why Most Startup Growth Strategies Fail at Execution",
     description: "Why ownership, prioritisation and operational discipline matter more than another growth plan.",
@@ -328,7 +336,7 @@ export default function Home() {
                           <ProjectBadge src={PROJECT_BADGES[project.id].src} label={PROJECT_BADGES[project.id].label} />
                         )}
                         <div className="absolute top-3 right-3 z-10">
-                          {project.id === 2 || project.id === 10 || project.id === 11 || project.id === 13 || project.id === 14 ? (
+                          {project.id === 2 || project.id === 10 || project.id === 11 || project.id === 13 || project.id === 14 || project.id === 15 ? (
                             <span className="inline-flex items-center rounded-md border border-violet-400 bg-violet-400 px-2 py-1 text-[10px] font-semibold text-white dark:border-violet-400 dark:bg-violet-400 dark:text-white">
                               Featured Article
                             </span>

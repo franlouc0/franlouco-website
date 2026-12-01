@@ -1,6 +1,13 @@
 import type { ReactNode } from "react";
 import { ExecutionProgressTable, OperatingRhythmTable } from "./article-execution-tables";
 import {
+  GtmChangeTable,
+  GtmLaunchTable,
+  GtmModelsTable,
+  GtmPageTable,
+  GtmSaasTable,
+} from "./article-gtm-tables";
+import {
   CmoAccountabilityFigure,
   CmoDiagnosticFigure,
   CmoMaturityFigure,
@@ -417,6 +424,16 @@ export function ArticleDirective({ kind }: { kind: string }) {
       return <ExecutionProgressTable />;
     case "table operating-rhythm":
       return <OperatingRhythmTable />;
+    case "table gtm-launch":
+      return <GtmLaunchTable />;
+    case "table gtm-page":
+      return <GtmPageTable />;
+    case "table gtm-saas":
+      return <GtmSaasTable />;
+    case "table gtm-models":
+      return <GtmModelsTable />;
+    case "table gtm-change":
+      return <GtmChangeTable />;
     default:
       if (kind.startsWith("quote ")) {
         return <ArticlePullQuote quote={kind.slice(6)} />;

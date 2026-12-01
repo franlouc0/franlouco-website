@@ -26,680 +26,158 @@ export const growthExecutionArticle: Article = {
     "COO",
   ],
   content: `
-There is a particular moment in the life of a startup that I have encountered in different forms throughout my career.
+There is a particular moment in the life of a startup that I have encountered in different forms throughout my career. The strategy has been discussed, the presentation has been approved, the team understands the ambition and the founder is optimistic about what comes next. Several weeks later the business is still largely where it was. Some initiatives have started and others are waiting for decisions. Product development has introduced new dependencies. Marketing is working on campaigns that were not the original priorities. Meetings are happening, reports are being produced and people are working hard, yet the distance between the business and its objectives has barely changed.
 
-The strategy has been discussed. The presentation has been approved. The team understands the ambition. The founder is optimistic about what comes next.
-
-Several weeks later, the business is still largely where it was.
-
-Some initiatives have started. Others are waiting for decisions. Product development has introduced new dependencies. Marketing is working on campaigns that were not originally considered priorities. Meetings are taking place, reports are being produced and people are working hard.
-
-Yet the distance between the business and its objectives has barely changed.
-
-The natural reaction is often to revisit the strategy. Develop another plan. Introduce new initiatives. Change the messaging. Increase marketing activity.
-
-Sometimes that is exactly what the business needs.
-
-But in many cases, the problem is not the absence of a strategy. It is the absence of the operational conditions required to execute it.
-
-Throughout my experience across established international businesses, founder-led startups, blockchain infrastructure, SaaS, client growth management and executive operations, I have become increasingly interested in this distinction.
-
-Developing a growth strategy and building an organisation capable of delivering it are two different responsibilities.
-
-The second is frequently underestimated.
+The natural reaction is to revisit the strategy: another plan, new initiatives, different messaging, more marketing activity. Sometimes that is exactly what the business needs. In many cases the problem is not the absence of a strategy. It is the absence of the conditions required to carry one out. Across established companies, founder-led startups, blockchain infrastructure, SaaS, client growth work and executive operations, that distinction has become the part of the work I trust most. Developing a growth strategy and building an organisation capable of delivering it are two different responsibilities, and the second is the one that gets underestimated.
 
 ## Strategy is a decision, not a document
 
-A growth strategy should establish how a business intends to create sustainable commercial progress.
+A growth strategy should say how a business intends to make sustainable commercial progress. It should identify the opportunity, the customers, the value, the mechanisms of growth and the resources the business is prepared to spend. Just as important, it should say what the business has decided not to pursue. A startup cannot treat every segment, channel, partnership, feature and commercial opportunity as an immediate priority. Strategy is a set of choices. A presentation can communicate those choices. It cannot make them operational.
 
-It should identify the market opportunity, the customers the business intends to serve, the value it delivers, the mechanisms through which it expects to grow and the resources it is prepared to allocate.
-
-Equally important, it should establish what the business has decided not to pursue.
-
-A startup cannot realistically treat every potential customer segment, acquisition channel, partnership, product feature and commercial opportunity as an immediate priority.
-
-Strategy requires choices.
-
-A presentation can communicate those choices, but it cannot make them operational by itself.
-
-For a strategy to become executable, the organisation needs to translate its decisions into specific initiatives, assign responsibilities, establish dependencies, allocate resources and define how progress will be evaluated.
-
-Without those conditions, a growth strategy can become little more than a collection of ambitions.
-
-Management research has long identified decision rights and information flow as important factors in successful strategy execution. The ability of people across an organisation to understand their responsibilities and act on relevant information matters considerably more than the appearance of alignment.
-
-This becomes particularly important in startups, where organisational structures are often informal and responsibilities frequently overlap.
-
-The problem is not that startups lack the structure of larger businesses.
-
-It is that they sometimes lack the minimum structure required to make their own decisions actionable.
+For a strategy to become executable, the organisation has to turn the decisions into initiatives, name the owners, set the dependencies, allocate the resources and define how progress will be judged. Without that, the strategy is a collection of ambitions. Management research has long treated decision rights and information flow as part of whether a strategy gets carried out: people across an organisation need to understand their responsibilities and act on the information that is relevant to them, and that matters more than the appearance of alignment. The point is sharper in startups, where structure is informal and responsibilities overlap. The problem is not that a startup lacks the machinery of a large company. It is that it sometimes lacks the minimum structure required to make its own decisions actionable.
 
 ## Ambition is not a substitute for capacity
 
-Early-stage businesses operate under constraints.
+Early-stage businesses operate under limits on capital, time, technical resources, management attention and access to customers. Those limits are ordinary. They are part of building a company. The difficulty starts when the plan ignores them. A startup may decide, in the same period, to launch a product, redesign the website, open a partnership programme, enter another market, build a content function and improve acquisition. Each initiative can be justified on its own. Together they can exceed what the organisation can actually do. The strategy looks comprehensive while the business becomes fragmented. People move between competing priorities, progress is hard to judge, technical dependencies pile up, and work stays half finished because attention has already moved on. The organisation is busy without becoming more effective.
 
-There are limitations on capital, time, technical resources, management attention and access to customers. These constraints are not unusual. They are part of building a business.
-
-The difficulty emerges when strategic planning ignores them.
-
-A startup may decide to launch a new product, redesign its website, establish a partnership programme, expand into another market, build a content function and improve its acquisition channels within the same period.
-
-Each initiative may be individually justified.
-
-Collectively, they may exceed the organisation's ability to execute.
-
-This creates a situation in which the strategy appears comprehensive while the actual business becomes increasingly fragmented.
-
-Team members move between competing priorities. Progress becomes difficult to evaluate. Technical dependencies accumulate. Initiatives remain partially completed because attention has already shifted elsewhere.
-
-The organisation becomes busy without becoming more effective.
-
-One of the responsibilities of operational leadership is ensuring that strategic ambition remains connected to execution capacity.
-
-That requires more than estimating how many tasks a team can complete.
-
-It requires understanding where the business depends on specialist expertise, where decisions create delays, which initiatives compete for the same resources and which activities must be completed before others can produce value.
-
-A strategy that exceeds the capacity of the organisation is not necessarily ambitious.
-
-It may simply be poorly prioritised.
+Operational leadership has to keep ambition attached to capacity. That is more than estimating how many tasks a team can finish. It means knowing where the business depends on specialist skill, where decisions create delay, which initiatives compete for the same people, and which work has to be finished before anything else can produce value. A strategy that exceeds the organisation is not necessarily ambitious. It may simply be poorly prioritised.
 
 ## The execution gap begins with unclear ownership
 
-One of the simplest questions to ask when evaluating a growth initiative is also one of the most revealing.
+The simplest question about a growth initiative is also one of the most revealing: who owns it? Not which department is involved, not who was in the meeting, and not who first suggested the idea. Who is responsible for moving it forward, for resolving what sits inside their authority, and for telling the organisation when a decision or more resource is required?
 
-Who owns it?
-
-Not which department is involved. Not who attended the meeting. Not who originally suggested the idea.
-
-Who is responsible for moving the initiative forward, resolving the issues within their authority and making sure the organisation knows when a decision or additional resource is required?
-
-In small businesses, responsibilities often emerge informally.
-
-A founder may assume that marketing is responsible for a launch. Marketing may assume that the product team is responsible for readiness. Product may assume that the founder has approved the necessary resources. Engineering may be working against a different set of priorities.
-
-Everyone may be contributing.
-
-Nobody may be accountable for the initiative as a whole.
-
-Clear ownership does not mean that one person should perform every activity. It means establishing who coordinates the work, maintains visibility and ensures the initiative remains connected to its intended outcome.
-
-This distinction is particularly important for cross-functional initiatives.
-
-Launching a new SaaS product, for example, can require development, quality assurance, positioning, website updates, onboarding, pricing, payment infrastructure, analytics and customer acquisition.
-
-Assigning the launch to marketing does not resolve those dependencies.
-
-Assigning it to product does not resolve them either.
-
-The business needs someone responsible for coordinating the relationships between those activities.
-
-Without that responsibility, execution becomes dependent on individual initiative rather than organisational design.
+In a small company those responsibilities often appear informally. A founder assumes marketing owns the launch. Marketing assumes the product team owns readiness. Product assumes the founder has approved the resources. Engineering is working to a different list. Everyone may be contributing, and nobody may be accountable for the initiative as a whole. Clear ownership does not mean one person does every task. It means someone coordinates the work, keeps it visible and keeps it tied to the outcome it was meant to produce. That matters most when the work crosses functions. Launching a SaaS product can require development, quality assurance, positioning, website changes, onboarding, pricing, payments, analytics and acquisition. Giving the launch to marketing does not resolve those dependencies, and giving it to product does not either. Someone has to coordinate the relationships between them. Without that, execution depends on whoever happens to push, rather than on how the organisation is designed.
 
 ## What Würth taught me about organisational adoption
 
-My experience in digital marketing and e-business at Würth Portugal provided an early example of the difference between introducing a strategic initiative and creating the conditions required for people to adopt it.
+Digital marketing and e-business at Würth Portugal was an early lesson in the difference between announcing an initiative and creating the conditions for people to adopt it. Digital transformation in an established B2B organisation is more than technology. The business already has customer relationships, commercial processes, sales representatives, routines and expectations about how a transaction should happen. An e-commerce platform adds another way for customers to buy. It does not, by itself, change the behaviour of the people responsible for commercial performance. Representatives need to see how the tool helps their work. Customers need a reason to use it. Internal teams have to make the existing process able to carry the new channel. The strategic objective may be digital growth. The execution problem is organisational adoption.
 
-Digital transformation within an established B2B organisation involves more than technology.
-
-The business already has customer relationships, commercial processes, sales representatives, operational routines and expectations about how transactions should take place.
-
-An e-commerce platform introduces another way for customers to interact with that business. But introducing the platform does not automatically change the behaviour of the people responsible for commercial performance.
-
-Sales representatives need to understand how digital tools support their work. Customers need to understand why they should use them. Internal teams need to ensure that existing commercial and operational processes can accommodate the new channel.
-
-The strategic objective may be digital growth.
-
-The execution challenge is organisational adoption.
-
-This experience influenced how I subsequently approached technology startups.
-
-A new product feature, acquisition channel or operational process does not become valuable simply because leadership has approved it.
-
-People need to understand its purpose, have the ability to use it and recognise how it contributes to their responsibilities.
-
-The organisation needs to support the behaviour it expects.
-
-That principle applies whether the business employs hundreds of sales representatives or consists of five people building a software product.
-
-Execution is not simply the completion of activities. It is the process of translating decisions into behaviour that produces the intended result.
+That shaped how I later approached startups. A feature, a channel or a process does not become valuable because leadership has approved it. People need to understand its purpose, be able to use it and see how it fits their job, and the organisation has to support the behaviour it says it wants. The principle holds whether the company has hundreds of sales representatives or five people building software. Execution is not the completion of activities. It is the translation of a decision into behaviour that produces the result that was intended.
 
 ## Founders experience the cost of competing priorities differently
 
-Co-founding Polkamarkets changed my relationship with strategic decisions.
+Co-founding Polkamarkets changed how I read a strategic decision. Inside an established marketing function, a campaign is judged against its objectives, its budget and its indicators. From a founder's seat, the same campaign is an allocation decision. Every investment competes with other uses of capital. Every commitment creates an expectation. Every new initiative spends some of the organisation's limited attention. Fundraising, product development, positioning, community and launch preparation can all be necessary, and they cannot all move at the same speed. Our work included the product proposition, community, go-to-market activity and the preparation for fundraising and token-related milestones. The case study is [How we raised $715K in an IDO without relying on hype](/work/how-we-raised-715k-ido).
 
-Within an established marketing function, a campaign may be evaluated against its objectives, budget and performance indicators.
-
-From the founder's perspective, the same campaign represents a broader allocation decision.
-
-Every investment competes with other potential uses of capital. Every commitment creates expectations. Every new initiative consumes some of the organisation's limited attention.
-
-Fundraising, product development, market positioning, community growth and launch preparation may all be necessary.
-
-They cannot always advance at the same speed.
-
-Our work at Polkamarkets included developing the product proposition, building community, coordinating go-to-market activity and preparing for fundraising and token-related milestones. The case study is [How we raised $715K in an IDO without relying on hype](/work/how-we-raised-715k-ido).
-
-These activities were connected, but their dependencies were different.
-
-A successful market-facing initiative could increase expectations before the product was ready to meet them. A product development decision could affect the narrative communicated to the community. A fundraising milestone could create new commitments and influence subsequent priorities.
-
-The founder's responsibility is not merely to maximise progress within each area independently.
-
-It is to ensure that progress across those areas contributes to the development of the business as a whole.
-
-This is why prioritisation becomes more consequential at executive level.
-
-The decision is rarely whether an initiative has potential value.
-
-It is whether that initiative represents the most appropriate use of the organisation's resources at that particular moment.
+Those activities were connected, and their dependencies were different. A market-facing initiative can raise expectations before the product can meet them. A product decision can change the story told to the community. A fundraising milestone can create commitments that rearrange what comes next. The founder's job is not to maximise progress in each area separately. It is to make sure progress across them adds up to the development of the business. That is why prioritisation becomes more consequential at executive level. The question is rarely whether an initiative might be valuable. It is whether that initiative is the right use of the organisation's resources at that moment.
 
 ## Growth cannot operate independently of product readiness
 
-During my work across blockchain infrastructure, commercial development and ecosystem growth, I encountered another important execution problem: the assumption that marketing can operate independently of technical readiness.
+Work across blockchain infrastructure, commercial development and ecosystem growth kept producing the same execution error: the assumption that marketing can run independently of technical readiness. For infrastructure, the relationship is hard to miss. A protocol may require developers to read the documentation, test the capabilities, complete an integration and gain confidence in the infrastructure before adoption means anything. Marketing can encourage those steps. It cannot make the technology ready. BEPRO Network made the dependencies concrete. The account is [Scaling protocol adoption through partnerships](/work/scaling-sales-partnerships-blockchain). A partnership announcement is not an operational integration. Developer interest is not adoption. Awareness does not mean the infrastructure is accessible to the people it is for. Those are different milestones.
 
-For infrastructure businesses, the relationship between product development and growth is particularly visible.
-
-A protocol may require developers to understand its documentation, test its capabilities, integrate technical components and establish confidence in the infrastructure before meaningful adoption becomes possible.
-
-Marketing can encourage those activities.
-
-It cannot independently make the underlying technology ready.
-
-My experience at BEPRO Network reinforced the importance of understanding technical and commercial dependencies when developing growth initiatives. The account is [Scaling protocol adoption through partnerships](/work/scaling-sales-partnerships-blockchain).
-
-A partnership announcement does not necessarily mean an integration is operational. Developer interest does not necessarily translate into product adoption. Market awareness does not guarantee that the infrastructure is sufficiently accessible for its intended users.
-
-These are different milestones.
-
-The same challenge appeared in my work supporting blockchain infrastructure projects at IBC Group.
-
-For LitVM, growth and go-to-market planning needed to account for technical milestones, builder participation, ecosystem development and token-related dependencies.
-
-The resulting execution plan was designed to establish a relationship between these workstreams rather than treating them as unrelated marketing activities.
-
-This principle applies beyond blockchain.
-
-A SaaS business can generate demand before its onboarding experience is ready. A marketplace can acquire participants before sufficient opportunities exist. A consumer application can attract attention before it has established meaningful retention. I have written about the gap between attention and continued use in [Product-led growth for Web3 teams](/articles/product-led-growth-for-web3-teams).
-
-Acquisition can sometimes expose these weaknesses usefully.
-
-But increasing acquisition without recognising the underlying constraint can also amplify the problem.
-
-Effective growth execution requires the business to distinguish between what it wants to promote and what it is actually ready to deliver.
+The same constraint showed up in infrastructure work at IBC Group. For LitVM, growth and go-to-market planning had to account for technical milestones, builder participation, ecosystem development and token-related dependencies. The execution plan was there to relate those workstreams, not to treat them as unrelated campaigns. The principle is not limited to blockchain. A SaaS business can generate demand before onboarding is ready. A marketplace can acquire participants before there is anything useful for them to do. A consumer application can attract attention before anyone has a reason to stay. I have written about the gap between attention and continued use in [Product-led growth for Web3 teams](/articles/product-led-growth-for-web3-teams). Acquisition can expose a weakness usefully. Increasing it without recognising the constraint can also make the weakness larger. Effective execution means distinguishing what the business wants to promote from what it is ready to deliver.
 
 ## The difference between activity, output and outcome
 
-One of the reasons growth execution can appear healthier than it actually is comes from the way businesses report progress.
-
-Teams naturally communicate what they have completed.
-
-Campaigns launched. Content published. Partnerships announced. Features released. Meetings held. Emails sent.
-
-These are activities and outputs.
-
-They may be valuable, but they are not automatically business outcomes.
-
-A growth initiative should establish which kind of progress it is actually producing.
+Growth execution often looks healthier than it is because of how progress gets reported. Teams describe what they finished: campaigns launched, content published, partnerships announced, features released, meetings held, emails sent. Those are activities and outputs. They can be valuable, and they are not automatically business outcomes. An initiative should be clear about which kind of progress it is producing.
 
 :::table execution-progress
 
-These categories should not be treated as a universal linear sequence. Some initiatives produce longer-term effects. Others establish useful learning without generating immediate commercial results.
-
-A brand campaign may influence customer consideration over an extended period. Product research may prevent the business from making an expensive mistake. A failed acquisition experiment may provide evidence that improves future resource allocation.
-
-The important consideration is understanding what the initiative was intended to achieve.
-
-A business that measures only activity can reward work that creates little value.
-
-A business that measures only immediate revenue can discourage necessary experimentation and longer-term investment.
-
-Growth leadership requires the ability to connect both execution and learning with the objectives of the business.
+These are not a universal sequence. Some work has a long effect. Some of it is useful because it prevents a mistake or shows that a channel is the wrong one, without producing revenue in the period. A brand campaign may influence consideration over months. Product research may stop an expensive error. A failed acquisition test may be the evidence that improves the next allocation. What matters is what the initiative was intended to achieve. A business that measures only activity can reward work that creates little value. A business that measures only immediate revenue can discourage the experiment and the longer investment it actually needs. Growth leadership is the ability to connect both the work and the learning to the objectives of the business.
 
 ## The execution readiness framework
 
-When evaluating a strategic initiative, I find it useful to examine whether the business has established the minimum conditions required for execution.
-
-Over time, my approach has developed around six questions.
+When I look at a strategic initiative, I want to know whether the business has the minimum conditions required to carry it out. Over time that has settled into six questions. Together they are what I would call an execution readiness framework. They do not guarantee success. They say whether an initiative is defined well enough to justify the organisation's commitment. The initiative can still fail because the assumption was wrong, the market moved or a constraint appeared that nobody expected. When the six conditions are missing, it becomes much harder to know why it failed.
 
 ### 1. Objective
 
-What business outcome is the initiative intended to support?
-
-The answer should be sufficiently specific to distinguish it from other priorities.
-
-"Increase growth" is an ambition. Improving activation among a defined customer segment or establishing a qualified commercial pipeline represents a more actionable objective.
+What business outcome is the initiative meant to support? The answer has to be specific enough to separate it from the other priorities. "Increase growth" is an ambition. Improving activation in a defined segment, or building a qualified commercial pipeline, is an objective someone can act on.
 
 ### 2. Ownership
 
-Who is responsible for coordinating the initiative?
-
-Ownership should include responsibility for progress, communication, identifying constraints and requesting decisions where necessary.
+Who coordinates the initiative? Ownership includes progress, communication, naming the constraints and asking for a decision when one is required.
 
 ### 3. Capacity
 
-What people, time, budget and capabilities are available?
-
-An initiative that requires resources the business has not committed should not be presented as ready for execution.
+What people, time, budget and capability are actually available? An initiative that needs resources the business has not committed should not be described as ready.
 
 ### 4. Dependencies
 
-What needs to happen before the initiative can achieve its intended outcome?
-
-Dependencies may involve product development, engineering, legal review, commercial agreements, customer research, technical integration or another team's work.
+What has to happen before the initiative can produce its outcome? That may be product work, engineering, a legal review, a commercial agreement, customer research, a technical integration or another team's schedule.
 
 ### 5. Measurement
 
-What evidence will help the business understand whether the initiative is working?
-
-The appropriate measurement may be commercial, behavioural, operational or qualitative.
-
-Not every initiative needs an immediate revenue target, but every meaningful initiative should have a reasoned method of evaluation.
+What evidence will show whether the initiative is working? The measure may be commercial, behavioural, operational or qualitative. Not every initiative needs a revenue target this month. Every serious one needs a reasoned way of being judged.
 
 ### 6. Decision criteria
 
-Under what conditions will the business continue, adjust, expand or stop the initiative?
-
-Without decision criteria, unsuccessful initiatives can continue simply because they have already consumed resources.
-
-Together, these six conditions form what I consider an execution readiness framework.
-
-They do not guarantee success.
-
-They establish whether an initiative has been sufficiently defined to justify the organisation's commitment.
-
-An initiative may still fail because its assumptions are incorrect, market conditions change or the business encounters unexpected constraints.
-
-But when these six conditions are absent, it becomes considerably harder to understand why the initiative failed.
+Under what conditions will the business continue, adjust, expand or stop? Without that, an unsuccessful initiative continues because money and time have already been spent on it.
 
 ## From slides to systems
 
-During my time at IBC Group as Web3 Marketing & Growth Manager between August 2025 and July 2026, I worked across growth, marketing and product-related initiatives for businesses with substantially different requirements.
+As Web3 Marketing & Growth Manager at IBC Group, from August 2025 to July 2026, I worked across growth, marketing and product-related initiatives for businesses with quite different requirements: blockchain infrastructure, gaming, B2B SaaS and competitive intelligence. One problem became more interesting than the campaigns themselves. A presentation could communicate a strategy well, and the information required to operate that strategy then had to live somewhere else. Workstreams, owners, dependencies, timelines, success criteria and later changes ended up spread across documents and conversations.
 
-The work included blockchain infrastructure, gaming, B2B SaaS and competitive market intelligence.
+I developed an internal initiative called "From Slides to Systems - Turning GTM Strategy Into Productized Execution Pages". It combined client research, AI-assisted synthesis, a structured implementation specification and development in Cursor, and it was applied to deliverables for LitVM, SIXR Cricket and REalloys. The presentation was not treated as the final object. The question was how the information inside it could become a resource people could use. For LitVM that meant connecting ecosystem priorities with technical and market dependencies. For SIXR Cricket it was a phased approach in which engagement had to justify the next step. For REalloys, competitive research was organised around digital positioning and channel recommendations. The businesses were different. The operating principle was the same: strategy should be in a form that tells people what happens next.
 
-One of the challenges that became particularly interesting to me was how strategic information was communicated and subsequently translated into execution.
-
-Traditional presentations could communicate a strategy effectively.
-
-The difficulty was that the information required to operate that strategy often needed to exist elsewhere.
-
-Workstreams, responsibilities, dependencies, timelines, success criteria and strategic changes could become distributed across multiple documents and conversations.
-
-I developed an internal initiative called "From Slides to Systems - Turning GTM Strategy Into Productized Execution Pages".
-
-The approach combined client research, AI-assisted synthesis, structured implementation specifications and development in Cursor.
-
-It was applied to strategic deliverables for LitVM, SIXR Cricket and REalloys.
-
-Instead of treating the strategic presentation as the final deliverable, the approach considered how the information within it could become a more useful, structured execution resource.
-
-For LitVM, this involved connecting ecosystem growth priorities with technical and market dependencies.
-
-For SIXR Cricket, the work focused on a phased approach to engagement validation and subsequent growth.
-
-For REalloys, competitive research was structured around digital positioning and channel recommendations.
-
-The businesses were different. The underlying operating principle remained consistent.
-
-Strategy should be represented in a format that helps people understand what needs to happen next.
-
-I later presented the methodology internally through a webinar. I am not claiming an organisation-wide adoption rate, a productivity gain or a campaign result from that method. The public account is [From strategy to systems: driving growth at IBC Group](/work/driving-growth-web3-blockchain), and the showcase is [From Slides to Systems](https://ibc-growth-system-framework.vercel.app/).
-
-The experience reinforced my view that improving the way strategic information is structured can be as valuable as improving the strategy itself.
-
-This does not mean every business needs a custom execution dashboard.
-
-The tool matters less than the operating principle behind it.
-
-The organisation needs a shared understanding of its priorities and a practical way to act on them.
+I later presented the method internally. I am not claiming an organisation-wide adoption rate, a productivity gain or a campaign result from it. The public account is [From strategy to systems: driving growth at IBC Group](/work/driving-growth-web3-blockchain), and the showcase is [From Slides to Systems](https://ibc-growth-system-framework.vercel.app/). The wider operating model is in [Go-to-Market Is an Operating System, Not a Presentation](/articles/go-to-market-is-an-operating-system-not-a-presentation). Structuring the information can be as valuable as improving the strategy, and that does not mean every business needs a custom dashboard. The tool matters less than the principle. The organisation needs a shared view of its priorities and a practical way to act on them.
 
 ## The hidden cost of changing priorities
 
-Startups need to adapt.
+Startups need to adapt. Customer feedback, the market, competitors, funding and product development all force changes to the original plan, and the ability to respond is one of the advantages of a smaller organisation. Adaptability is not the same thing as an uncontrolled change of direction. Every significant change has an execution cost. Existing work has to be reconsidered, people have to understand the new requirement, technical decisions may have to be revised, dependencies move and resources that were already allocated may no longer fit. Sometimes that cost is justified. The trouble starts when priorities change without anyone saying what has been displaced. A new priority enters and no existing priority leaves. The organisation accumulates commitments. Tasks stay open, initiatives stay half finished, and people are expected to maintain work that no longer receives attention.
 
-Customer feedback, market conditions, competitive activity, funding decisions and product development frequently require changes to the original plan.
-
-The ability to respond to new information is one of the advantages of operating within a smaller organisation.
-
-But adaptability should not be confused with uncontrolled changes in direction.
-
-Every significant change introduces an execution cost.
-
-Existing work may need to be reconsidered. Team members must understand new requirements. Technical decisions may need to be revised. Dependencies may change. Previously allocated resources may no longer be appropriate.
-
-Sometimes these costs are justified.
-
-The difficulty arises when organisations repeatedly change priorities without explicitly acknowledging what has been displaced.
-
-A new priority enters the business, but no existing priority leaves it.
-
-Over time, the organisation accumulates commitments.
-
-Tasks remain open. Initiatives become partially completed. Team members are expected to maintain progress across work that no longer receives sufficient attention.
-
-This creates a form of operational debt.
-
-I use the term to describe the accumulation of unresolved commitments, unclear decisions, incomplete processes and coordination problems that gradually increase the cost of executing subsequent initiatives.
-
-Operational debt is not necessarily visible in a financial statement.
-
-Its effects become visible through delays, repeated conversations, duplicated work, unclear responsibilities and the growing difficulty of introducing new priorities.
-
-Not every incomplete initiative represents operational debt. Some work is deliberately paused because circumstances have changed.
-
-The problem is work that remains organisationally active without a clear decision about its future.
-
-Every new priority should therefore create a corresponding conversation about existing commitments.
-
-What will continue? What will be delayed? What will stop? Which resources need to move? Who needs to understand the change?
-
-Adaptability requires the ability to make those decisions explicitly.
+I use the term operational debt for that accumulation: unresolved commitments, unclear decisions, incomplete processes and coordination problems that raise the cost of the next initiative. It does not appear as a line in the accounts. It shows up as delay, repeated conversations, duplicated work, unclear ownership and a growing difficulty in introducing anything new. Not every unfinished initiative is debt. Some work is paused on purpose because the circumstances changed. The problem is work that stays organisationally active without a decision about its future. Every new priority should force a conversation about the existing ones. What continues, what waits, what stops, which resources move, and who needs to understand the change? Adaptability is the ability to make those decisions explicitly.
 
 ## Operations should increase execution capacity, not create bureaucracy
 
-There is a legitimate concern among founders that introducing operational processes too early can slow down a startup.
+Founders are right to worry that process, introduced too early, slows a startup down. Excess reporting, unnecessary approvals and a complicated management structure consume time that would be better spent on the product or with customers. I share that concern. The purpose of operations is not to make a small company behave like a large one. It is to reduce the effort required to coordinate the work. A useful process answers questions that would otherwise be asked again and again: who owns this, what the priorities are, which dependency is blocking progress, what decision is required, and what has changed since the last review. When that information is missing, the organisation still does the coordination. It just does it less efficiently, through more meetings, more messages and more clarification. The absence of a formal process is not the absence of an operational cost.
 
-Excessive reporting, unnecessary approval mechanisms and complicated management structures can consume time that would be better spent developing the product or speaking with customers.
-
-I share that concern.
-
-The purpose of operations should not be to make a small business behave like a large corporation.
-
-It should be to reduce the effort required for the business to coordinate its work.
-
-An effective operating process should answer questions that would otherwise need to be repeatedly discussed.
-
-Who owns this initiative? What are the current priorities? Which dependencies are preventing progress? What decisions are required? What has changed since the previous review?
-
-When that information is unavailable, the organisation still performs coordination work.
-
-It simply performs it less efficiently through additional meetings, messages and repeated clarification.
-
-The absence of a formal process does not mean the absence of operational cost.
-
-During my work as COO and CMO at Amplear, the relevant question has been the relationship between product delivery, growth priorities, commercial planning and organisational coordination. I will not use that role to discuss internal finances, unreleased plans, shareholder conversations or disagreements.
-
-The business required collaboration across people with different technical and non-technical responsibilities.
-
-The objective was not to introduce process for its own sake.
-
-It was to establish sufficient clarity for those functions to work towards shared priorities.
-
-For early-stage businesses, I believe the most useful operating model is often the simplest one that reliably supports decision-making and execution.
-
-Processes should earn their place by improving how the organisation works.
-
-When they stop doing that, they should be reconsidered.
+Working as COO and CMO at Amplear has made the relevant question the relationship between product delivery, growth priorities, commercial planning and coordination. I will not use that role to discuss internal finances, unreleased plans, shareholder conversations or disagreements. The work required people with different technical and non-technical responsibilities to collaborate, and the objective was not process for its own sake. It was enough clarity for those functions to aim at the same priorities. For an early-stage business, the most useful operating model is often the simplest one that reliably supports a decision and the work that follows. Processes should earn their place by improving how the organisation works. When they stop doing that, they should be reconsidered.
 
 ## What a useful growth operating rhythm looks like
 
-A startup does not necessarily need an elaborate management framework to establish operational discipline.
-
-It does need a recurring mechanism through which strategic priorities, execution progress and emerging information are reviewed.
-
-My preferred model connects three levels of decision-making.
-
-The first concerns strategic direction.
-
-What is the business trying to achieve over the coming period? Which constraints are most important? What opportunities justify investment?
-
-The second concerns execution.
-
-Which initiatives are active? Who owns them? What progress has been made? What dependencies or decisions are preventing further work?
-
-The third concerns learning.
-
-What has the business learned from customer behaviour, commercial activity, product usage and completed experiments? Does that evidence justify continuing the existing approach?
-
-These levels operate over different time periods.
-
-A quarterly review may establish the wider strategic priorities. A monthly review may evaluate commercial performance and resource allocation. A weekly review may address execution progress and emerging constraints.
-
-The exact cadence should reflect the size and nature of the business.
+A startup does not need an elaborate management framework to have operational discipline. It does need a recurring way to review priorities, progress and new information. The model I prefer connects three levels of decision. Direction asks what the business is trying to achieve over the coming period, which constraints matter most and which opportunities justify investment. Execution asks which initiatives are active, who owns them, what has moved and what is blocking the next step. Learning asks what customer behaviour, commercial activity, product usage and finished experiments have shown, and whether that evidence supports continuing. These run on different clocks. A quarter can set the priorities and the allocation. A month can test the assumptions and the commercial performance. A week can deal with owners, dependencies and the next actions. The exact cadence should fit the business.
 
 :::table operating-rhythm
 
-The value does not come from holding the meetings.
-
-It comes from the decisions those reviews enable.
-
-A weekly growth review that simply requires everyone to describe what they have been doing can easily become another form of reporting overhead.
-
-A useful review should expose problems, establish ownership and resolve decisions.
-
-Information should be available before the meeting where possible.
-
-Discussion time should be reserved for issues that require judgement, coordination or action.
-
-The operating rhythm should help the business move forward, not merely document how busy it has been.
+The value is not in holding the meetings. It is in the decisions they make possible. A weekly review in which everyone describes what they have been doing becomes another reporting overhead. A useful review exposes a problem, names an owner and resolves a decision. The information should be available before the meeting where that is possible, and the discussion should be reserved for what needs judgement, coordination or action. The rhythm should move the business forward, not document how busy it has been.
 
 ## AI can increase execution capacity without improving execution quality
 
-AI-assisted development and research tools have expanded what individuals and small teams can accomplish.
+AI-assisted tools have expanded what a person or a small team can do. At IBC Group I used them to organise strategic information, write implementation specifications and build structured client-facing deliverables. In independent product work I used the same kind of capability to develop and operate a commercial application. Both experiences argue for the potential and for the limit. AI can reduce the effort of research, documentation, software, reporting and content, and it can make activities possible that previously needed more people or a specialist. Making more activities possible does not improve the quality of the decisions. A poorly defined initiative can be executed faster without becoming more useful. An unclear acquisition strategy can generate more content without reaching more relevant customers. A product team can ship more features without knowing whether those features address a problem customers have.
 
-During my work at IBC Group, I used AI-assisted workflows to organise strategic information, develop implementation specifications and create structured client-facing deliverables.
-
-In my independent product work, I used similar capabilities to develop and operate an actual commercial application.
-
-These experiences have reinforced both the potential and the limitations of AI in business execution.
-
-AI can reduce the effort involved in research, documentation, software development, reporting and content preparation.
-
-It can make activities possible that previously required additional resources or specialist support.
-
-However, making more activities possible does not automatically improve the quality of strategic decisions.
-
-A poorly defined initiative can be executed more quickly without becoming more useful.
-
-An unclear acquisition strategy can generate more content without reaching more relevant customers.
-
-A product team can develop additional features without establishing whether those features address an important customer problem.
-
-This creates a new challenge for growth leaders.
-
-When execution becomes less expensive, the organisation may become more willing to pursue activities that have not been sufficiently justified.
-
-The constraint moves towards judgement, prioritisation and the ability to distinguish useful work from unnecessary work.
-
-For me, the strongest use of AI is not simply increasing the amount of output a team produces.
-
-It is improving the relationship between information, decisions and action.
-
-AI can support that relationship.
-
-It cannot take responsibility for it.
+That is a new problem for growth leaders. When execution gets cheaper, the organisation becomes more willing to pursue work that has not been justified. The constraint moves toward judgement, prioritisation and the ability to tell useful work from unnecessary work. The strongest use I have found is not a larger volume of output. It is a better relationship between information, decisions and action. AI can support that relationship. It cannot take responsibility for it.
 
 ## Sometimes the strategy really is the problem
 
-It would be misleading to suggest that better execution can resolve every growth challenge.
+Better execution does not repair every growth problem. A business can carry out the wrong strategy exceptionally well, and that distinction matters. Useless Ads was a useful example. I built a functioning commercial application with AI-assisted development, including authentication, payments, subscriptions, advertising inventory, product analytics and customer management, and I developed the brand, the positioning and the organic distribution. Within about six weeks of public promotion the project had generated around €140 in total revenue and €15 in monthly recurring revenue. Those euro figures are founder-reported, from a late November 2026 snapshot, and they are not an independent audit. The platform recorded thousands of advertisement views and hundreds of clicks. The write-up is [I built an advertising platform that promises nothing](/work/i-built-an-advertising-platform-that-promises-nothing). The product is at [uselessads.site](https://uselessads.site/).
 
-A business can execute the wrong strategy exceptionally well.
-
-This is an important distinction.
-
-My independent product experiment, Useless Ads, provided a useful example.
-
-I developed a functioning commercial application using AI-assisted software development. The product included authentication, payment processing, subscriptions, advertising inventory, product analytics and customer management.
-
-I also developed its brand, positioning and organic distribution strategy.
-
-Within approximately six weeks of public promotion, the project had generated around €140 in total revenue and €15 in monthly recurring revenue. Those euro figures are founder-reported, from a late November 2026 snapshot, and they are not an independent audit. The platform recorded thousands of advertisement views and hundreds of clicks. The write-up is [I built an advertising platform that promises nothing](/work/i-built-an-advertising-platform-that-promises-nothing). The product is at [uselessads.site](https://uselessads.site/).
-
-The technical execution established that the product could be built and operated. The commercial transactions established initial willingness to pay.
-
-But the experiment did not establish a repeatable acquisition model capable of consistently attracting customers outside my existing network.
-
-This was not a problem that could necessarily be solved by improving the code, adding another feature or creating a more detailed execution plan.
-
-It required examining the assumptions behind the distribution strategy and the commercial proposition itself.
-
-Perhaps the audience was too limited. Perhaps the positioning generated curiosity without sufficient purchase intent. Perhaps other channels would have produced different results.
-
-Those possibilities required further testing rather than confident conclusions.
-
-Good execution should make it easier for a business to identify when its strategy is not working.
-
-It should not make the business more efficient at continuing an approach that lacks supporting evidence.
-
-That is why an effective growth strategy needs decision criteria and feedback mechanisms.
-
-Execution is not simply the process of delivering the original plan.
-
-It is also the process through which the business learns whether the original plan deserves to continue.
+The technical work showed that the product could be built and operated. The transactions showed that some people would pay. They did not show a repeatable way of acquiring customers beyond the network I already had. That was not a problem to be solved by more code, another feature or a more detailed plan. It required looking at the distribution strategy and the proposition themselves. The audience may have been too narrow. The positioning may have produced curiosity without enough intent to pay. Other channels may have produced a different result. Those are possibilities that needed further tests, not confident conclusions. Good execution should make it easier to see when a strategy is not working. It should not make the business more efficient at continuing an approach the evidence does not support. That is why a growth strategy needs decision criteria and a way for information to come back. Execution is not only the delivery of the original plan. It is also how the business learns whether that plan deserves to continue.
 
 ## Knowing when to continue, change or stop
 
-One of the more difficult responsibilities of growth leadership is deciding when an initiative has received sufficient investment.
+One of the harder responsibilities in growth leadership is deciding when an initiative has had enough investment. People become attached to work they have built. A team has spent time on a feature, marketing has prepared a campaign, a founder has said the direction in public, a commercial team has invested in a partnership. Stopping can feel like admitting the previous investment was wasted. Continuing only because the resources have already been spent creates a different problem: future resources get consumed on the basis of a past decision rather than current evidence.
 
-People naturally become attached to work they have developed.
-
-Teams have spent time building a feature. Marketing has prepared a campaign. A founder has publicly communicated a strategic direction. A commercial team has invested effort in a partnership.
-
-Stopping the initiative can feel like admitting that the previous investment was wasted.
-
-But continuing an initiative solely because resources have already been committed creates a different problem.
-
-It consumes future resources based on past decisions rather than current evidence.
-
-I prefer to consider four possible responses when reviewing an initiative.
-
-Continue when the available evidence supports the current approach, but further observation is required.
-
-Expand when the initiative has demonstrated sufficient value and the business understands the conditions under which additional investment is justified.
-
-Adjust when the underlying objective remains relevant but the current approach needs to change.
-
-Stop when the evidence no longer supports continued investment or another opportunity represents a more appropriate use of resources.
-
-The decision should consider the quality of the available evidence.
-
-A long enterprise sales cycle should not be evaluated using the same timeframe as a consumer acquisition campaign. A product improvement may require customer usage data that does not become available immediately.
-
-Stopping too early can prevent the business from learning.
-
-Continuing indefinitely can prevent it from acting on what it has already learned.
-
-The responsibility of leadership is recognising the difference.
+When I review an initiative I look at four responses. Continue when the evidence supports the approach and more observation is still required. Expand when the initiative has shown enough value and the business understands the conditions that would justify more investment. Adjust when the objective still holds and the approach does not. Stop when the evidence no longer supports the investment, or when another opportunity is a better use of the resources. The quality of the evidence matters. A long enterprise sale should not be judged on the timetable of a consumer campaign, and a product change may need usage data that is not available immediately. Stopping too early prevents learning. Continuing indefinitely prevents the business from acting on what it has already learned. Leadership is the ability to tell those apart.
 
 ## A practical framework for recovering a stalled growth strategy
 
-When a business is struggling to execute its growth strategy, I would avoid beginning with a complete strategic rewrite.
-
-The first objective should be understanding where the existing strategy has become disconnected from reality.
-
-A practical recovery process can take place over four weeks.
+When a growth strategy is stalling, I would not start by rewriting it. The first job is to see where the existing strategy has come away from reality. A practical recovery can take four weeks. Some businesses will need much longer to resolve the underlying constraint. The organisation should still leave the process knowing what it is trying to do, who is responsible and what happens next. The four weeks are not a promise of a commercial turnaround. They are a way of establishing better conditions for the execution that follows.
 
 ### Week 1: Establish what is actually happening
 
-Review the existing strategy and every significant active initiative.
-
-Identify which work is progressing, which work has stalled, which responsibilities are unclear and which assumptions have changed.
-
-Speak with the people responsible for execution.
-
-Understand where the reported status differs from the operational reality.
-
-The objective is to establish a shared view of the current situation.
+Review the strategy and every significant initiative that is supposed to be active. Separate the work that is moving from the work that has stalled, name the responsibilities that are unclear and the assumptions that have changed, and talk to the people doing the work. The aim is a shared view of the situation, including where the reported status and the operational reality do not match.
 
 ### Week 2: Re-establish priorities and ownership
 
-Review the relationship between active initiatives and the company's immediate business objectives.
-
-Identify work that should continue, be adjusted, be delayed or be stopped.
-
-Establish a clear owner for each remaining initiative.
-
-Review the resources and dependencies associated with it.
-
-The objective is to reduce competing commitments and establish realistic execution conditions.
+Set the active initiatives against the company's immediate objectives. Decide what continues, what changes, what waits and what stops. Give each remaining initiative an owner, and look again at the resources and the dependencies attached to it. The aim is fewer competing commitments and conditions the organisation can actually meet.
 
 ### Week 3: Resolve the most consequential constraints
 
-Focus on the issues preventing progress across multiple initiatives or directly affecting the company's most important objectives.
-
-This may involve product readiness, decision authority, resource allocation, commercial coordination, measurement or technical dependencies.
-
-Avoid introducing several new initiatives simply to create a sense of momentum.
-
-The objective is to improve the organisation's ability to execute the work it has already prioritised.
+Work on the issues that block several initiatives, or that sit directly on the company's most important objectives. That may be product readiness, decision authority, resources, commercial coordination, measurement or a technical dependency. Resist the urge to open new initiatives in order to feel momentum. The aim is to improve the organisation's ability to carry out the work it has already chosen.
 
 ### Week 4: Establish the operating rhythm
 
-Introduce or improve a recurring mechanism for reviewing priorities, execution progress, customer evidence and commercial outcomes.
-
-Establish decision criteria for continuing, changing or stopping initiatives.
-
-Document the responsibilities and information required to maintain visibility.
-
-The objective is not to guarantee a commercial turnaround within four weeks.
-
-It is to establish better conditions for subsequent strategic execution.
-
-Some businesses will require substantially longer to resolve their underlying constraints.
-
-But the organisation should leave the process with a clearer understanding of what it is trying to accomplish, who is responsible and what needs to happen next.
+Put in place, or improve, a recurring review of priorities, progress, customer evidence and commercial outcomes. Set the criteria for continuing, changing or stopping, and write down the responsibilities and the information required to keep the work visible.
 
 ## Growth is a cross-functional business responsibility
 
-A recurring theme throughout my career has been the relationship between functions that businesses frequently treat as separate.
+A recurring theme in the work has been the relationship between functions that companies prefer to treat as separate. Marketing produces market insight and demand. Product builds the experience through which customers receive value. Commercial teams turn opportunities into relationships. Operations creates the conditions for the work to happen consistently. Finance makes the resource constraint and the economics visible. Engineering builds and maintains the technical capability. Leadership sets priorities and resolves the conflicts between them. These functions do not all need to be in every initiative. They do need to understand how their responsibilities affect one another. Marketing should recognise when an acquisition plan depends on technical readiness. Product should understand how customer feedback relates to commercial performance. An operator should recognise when an execution problem is really an unclear priority. What a startup should expect from the marketing executive inside that system is in [What a Startup Actually Needs From a CMO](/articles/what-a-startup-actually-needs-from-a-cmo).
 
-Marketing generates market insight and demand.
-
-Product develops the experience through which customers receive value.
-
-Commercial teams convert opportunities into business relationships.
-
-Operations coordinates the conditions required for consistent execution.
-
-Finance provides visibility into resource constraints and the economics of business decisions.
-
-Engineering develops and maintains the technical capabilities that support the product.
-
-Leadership establishes priorities and resolves competing objectives.
-
-These functions do not need to be equally involved in every growth initiative.
-
-But they need to understand how their responsibilities affect one another.
-
-A marketing team should recognise when an acquisition initiative depends on technical readiness. A product team should understand how customer feedback relates to commercial performance. An operational leader should recognise when an execution problem is caused by unclear strategic priorities. What a startup should expect from the marketing executive inside that system is in [What a Startup Actually Needs From a CMO](/articles/what-a-startup-actually-needs-from-a-cmo).
-
-In smaller organisations, the same individual may perform several of these responsibilities.
-
-That makes clarity more important, not less.
-
-Growth becomes difficult to sustain when each function optimises its own activities without considering the wider system.
-
-The objective is not to remove functional specialisation.
-
-It is to ensure that specialist work contributes to shared business outcomes.
+In a smaller organisation the same person may hold several of these responsibilities, which makes the clarity more important, not less. Growth is hard to sustain when each function optimises its own activity without reference to the system around it. The objective is not to abolish specialisation. It is to make specialist work contribute to a shared outcome.
 
 ## The strategy is only the beginning
 
-Developing a growth strategy is an intellectually rewarding part of building a business.
+Developing a growth strategy is one of the more intellectually satisfying parts of building a business. It requires an understanding of markets, customers, products, competition and commercial opportunity. Carrying the strategy out is a different set of responsibilities: choices about resources, ownership, coordination, dependencies, new information, and the recognition that an assumption is no longer supported. Across established businesses, founder-led startups, technical products, client work and executive operations, I have become convinced that the quality of those responsibilities decides how much value a strategy can create.
 
-It requires understanding markets, customers, products, competition and commercial opportunities.
-
-Executing that strategy introduces a different set of responsibilities.
-
-It requires making difficult choices about resources. Establishing ownership. Coordinating people. Resolving dependencies. Responding to new information. Recognising when assumptions are no longer supported.
-
-Throughout my experience across established businesses, founder-led startups, technical products, client growth initiatives and executive operations, I have become increasingly convinced that the quality of these responsibilities determines how much value a strategy can create.
-
-The strongest growth leaders are not simply the people capable of identifying the greatest number of opportunities.
-
-They are the people capable of determining which opportunities deserve attention, creating the conditions required to pursue them and recognising when the business needs to change direction.
-
-Some strategies fail because they are poorly conceived.
-
-Others fail because the business has never established the conditions required to test them properly.
-
-Understanding that distinction is one of the most important responsibilities of growth and operational leadership.
-
-A strategy describes where the business wants to go.
-
-Execution determines whether it has the ability to get there.
-
-And learning determines whether it should still be going there in the first place.
+The strongest growth leaders are not the people who can name the largest number of opportunities. They are the people who can decide which opportunities deserve attention, create the conditions required to pursue them, and recognise when the business needs to change direction. Some strategies fail because they were poorly conceived. Others fail because the business never established the conditions required to test them. Telling those apart is one of the more important jobs in growth and operational leadership. A strategy describes where the business wants to go. Execution determines whether it can get there. Learning determines whether it should still be going there.
 `.trim(),
 };

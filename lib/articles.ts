@@ -2,6 +2,7 @@ import { communityBeforeTokenArticle } from "./article-community";
 import { productLedGrowthArticle } from "./article-plg";
 import { startupCmoArticle } from "./article-cmo";
 import { growthExecutionArticle } from "./article-execution";
+import { gtmOperatingSystemArticle } from "./article-gtm";
 
 export interface Article {
   id: string;
@@ -20,6 +21,7 @@ export interface Article {
 }
 
 export const articles: Record<string, Article> = {
+  "go-to-market-is-an-operating-system-not-a-presentation": gtmOperatingSystemArticle,
   "why-most-startup-growth-strategies-fail-at-execution": growthExecutionArticle,
   "what-a-startup-actually-needs-from-a-cmo": startupCmoArticle,
   "product-led-growth-for-web3-teams": productLedGrowthArticle,
