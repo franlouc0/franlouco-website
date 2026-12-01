@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { flushSync } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
 import { ChevronDown } from "lucide-react";
+import { IconArrowsShuffle, IconBriefcase, IconNews } from "@tabler/icons-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { ExperienceSection } from "@/components/experience-section";
 import { FeaturedArticlesSection } from "@/components/featured-articles-section";
@@ -125,6 +127,43 @@ const projects = [
   },
 ];
 
+type Project = (typeof projects)[number];
+type ProjectKind = "article" | "work" | "soon";
+type SortMode = "default" | "work" | "article";
+
+const FEATURED_ARTICLE_IDS = new Set([2, 10, 11, 13, 14, 15]);
+
+const ORIGINAL_INDEX = new Map(projects.map((project, index) => [project.id, index]));
+
+function projectKind(project: Project): ProjectKind {
+  if (FEATURED_ARTICLE_IDS.has(project.id)) return "article";
+  if (project.href) return "work";
+  return "soon";
+}
+
+function orderProjects(mode: "work" | "article") {
+  const rank: Record<ProjectKind, number> =
+    mode === "work"
+      ? { work: 0, article: 1, soon: 2 }
+      : { article: 0, work: 1, soon: 2 };
+  return [...projects].sort((a, b) => {
+    const byKind = rank[projectKind(a)] - rank[projectKind(b)];
+    if (byKind !== 0) return byKind;
+    return (ORIGINAL_INDEX.get(a.id) ?? 0) - (ORIGINAL_INDEX.get(b.id) ?? 0);
+  });
+}
+
+function shuffleProjects() {
+  const next = [...projects];
+  for (let i = next.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const current = next[i];
+    next[i] = next[j];
+    next[j] = current;
+  }
+  return next;
+}
+
 const PROJECT_BADGES: Record<number, { src: string; label: string }> = {
   1: { src: "/polkamarkets.jpg", label: "Polkamarkets" },
   4: { src: "/coompass.jpg", label: "Coompass" },
@@ -152,8 +191,76 @@ function ProjectBadge({ src, label }: { src: string; label: string }) {
   );
 }
 
+function OrganiserButton({
+  label,
+  pressed,
+  onClick,
+  icon: Icon,
+}: {
+  label: string;
+  pressed?: boolean;
+  onClick: () => void;
+  icon: typeof IconBriefcase;
+}) {
+  return (
+    <div className="group relative">
+      <button
+        type="button"
+        onClick={onClick}
+        aria-label={label}
+        aria-pressed={pressed}
+        className={`flex h-8 w-8 items-center justify-center rounded-md border transition-colors ${
+          pressed
+            ? "border-zinc-900 bg-zinc-900 text-white dark:border-zinc-50 dark:bg-zinc-50 dark:text-zinc-900"
+            : "border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-100"
+        }`}
+      >
+        <Icon size={16} stroke={1.75} aria-hidden="true" />
+      </button>
+      <span
+        role="tooltip"
+        aria-hidden="true"
+        className="pointer-events-none absolute right-0 top-full z-50 mt-2 hidden whitespace-nowrap rounded-md border border-zinc-200 bg-white px-2 py-1 text-[11px] font-semibold text-zinc-700 opacity-0 shadow-lg transition-opacity group-hover:opacity-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 lg:block"
+      >
+        {label}
+      </span>
+    </div>
+  );
+}
+
+function sameOrder(current: Project[], next: Project[]) {
+  return current.every((project, index) => project.id === next[index]?.id);
+}
+
 export default function Home() {
   const [isContactOpen, setIsContactOpen] = useState(false);
+  const [orderedProjects, setOrderedProjects] = useState(projects);
+  const [sortMode, setSortMode] = useState<SortMode>("default");
+
+  function applyOrder(next: Project[], mode: SortMode) {
+    if (sameOrder(orderedProjects, next)) {
+      setSortMode(mode);
+      return;
+    }
+    const reduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const viewDocument = document as Document & {
+      startViewTransition?: (callback: () => void) => void;
+    };
+    if (!reduced && typeof viewDocument.startViewTransition === "function") {
+      viewDocument.startViewTransition(() => {
+        flushSync(() => {
+          setOrderedProjects(next);
+          setSortMode(mode);
+        });
+      });
+      return;
+    }
+    setOrderedProjects(next);
+    setSortMode(mode);
+  }
+
   return (
     <main className="flex flex-col h-auto min-h-screen bg-zinc-50 dark:bg-zinc-950 text-zinc-950 dark:text-zinc-50 lg:flex-row lg:h-screen lg:overflow-hidden">
       {/* Sidebar */}
@@ -310,17 +417,57 @@ export default function Home() {
       {/* Main Content Area */}
       <div className="relative flex flex-1 flex-col overflow-hidden w-full">
           <section
-            className="flex-1 overflow-y-auto px-6 pt-10 pb-6 lg:p-8"
+            className="flex flex-1 flex-col overflow-y-auto"
             aria-label="Projects gallery"
           >
+            <div className="sticky top-0 z-20 bg-zinc-50/85 px-6 pb-4 pt-6 backdrop-blur-md dark:bg-zinc-950/85 lg:px-8 lg:pt-8">
+              <div
+                className="flex flex-wrap items-center justify-end gap-2"
+                role="group"
+                aria-label="Organise the grid"
+              >
+                {(
+                  [
+                    ["work", "Featured work first", IconBriefcase],
+                    ["article", "Featured article first", IconNews],
+                  ] as const
+                ).map(([mode, label, icon]) => (
+                  <OrganiserButton
+                    key={mode}
+                    label={label}
+                    icon={icon}
+                    pressed={sortMode === mode}
+                    onClick={() => applyOrder(orderProjects(mode), mode)}
+                  />
+                ))}
+                <OrganiserButton
+                  label="Randomizer"
+                  icon={IconArrowsShuffle}
+                  onClick={() => applyOrder(shuffleProjects(), "default")}
+                />
+                <button
+                  type="button"
+                  onClick={() => setIsContactOpen(true)}
+                  className="flex h-8 items-center gap-2 rounded-md border border-green-400 bg-green-400 px-3 text-[11px] font-semibold text-zinc-900 transition-colors hover:border-green-500 hover:bg-green-500 dark:border-green-400 dark:bg-green-400 dark:text-zinc-900 dark:hover:border-green-500 dark:hover:bg-green-500"
+                  aria-label="Open contact form to work together"
+                >
+                  <span className="relative flex h-2 w-2" aria-hidden="true">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-zinc-900 opacity-75"></span>
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-zinc-900"></span>
+                  </span>
+                  Let&apos;s work together
+                </button>
+              </div>
+            </div>
             {/* Projects Gallery - Masonry Grid */}
-            <div className="grid auto-rows-[200px] grid-cols-1 gap-4 pb-20 sm:grid-cols-2 lg:grid-cols-3 lg:pb-24">
-              {projects.map((project) => (
+            <div className="grid auto-rows-[200px] grid-cols-1 gap-4 px-6 pb-8 sm:grid-cols-2 lg:grid-cols-3 lg:px-8 lg:pb-8">
+              {orderedProjects.map((project) => (
                 project.href ? (
                   <Link 
                   key={project.id}
                     href={project.href}
                     className={`block ${project.span}`}
+                    style={{ viewTransitionName: `project-${project.id}` }}
                   >
                     <article className="group relative h-full w-full overflow-hidden rounded-lg border border-zinc-200 bg-zinc-200 dark:border-zinc-800 dark:bg-zinc-800">
                       <Image
@@ -336,7 +483,7 @@ export default function Home() {
                           <ProjectBadge src={PROJECT_BADGES[project.id].src} label={PROJECT_BADGES[project.id].label} />
                         )}
                         <div className="absolute top-3 right-3 z-10">
-                          {project.id === 2 || project.id === 10 || project.id === 11 || project.id === 13 || project.id === 14 || project.id === 15 ? (
+                          {FEATURED_ARTICLE_IDS.has(project.id) ? (
                             <span className="inline-flex items-center rounded-md border border-violet-400 bg-violet-400 px-2 py-1 text-[10px] font-semibold text-white dark:border-violet-400 dark:bg-violet-400 dark:text-white">
                               Featured Article
                             </span>
@@ -358,7 +505,11 @@ export default function Home() {
                     </article>
                   </Link>
                 ) : (
-                  <div key={project.id} className={project.span}>
+                  <div
+                    key={project.id}
+                    className={project.span}
+                    style={{ viewTransitionName: `project-${project.id}` }}
+                  >
                     <article className="group relative h-full w-full overflow-hidden rounded-lg border border-zinc-200 bg-zinc-200 dark:border-zinc-800 dark:bg-zinc-800">
                   <Image
                     src={project.image}
@@ -390,21 +541,6 @@ export default function Home() {
             </div>
           </section>
 
-        {/* Fixed CTA Button - positioned inside main padding area, desktop only */}
-          <div className="pointer-events-none absolute inset-x-6 bottom-6 hidden justify-center lg:flex lg:inset-x-8 lg:bottom-8">
-          <button
-            type="button"
-            onClick={() => setIsContactOpen(true)}
-            className="pointer-events-auto flex h-12 items-center gap-2 rounded-md border border-green-400 bg-green-400 px-6 text-sm font-semibold text-zinc-900 transition-all hover:border-green-500 hover:bg-green-500 dark:border-green-400 dark:bg-green-400 dark:text-zinc-900 dark:hover:border-green-500 dark:hover:bg-green-500"
-            aria-label="Open contact form to work together"
-          >
-            <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-zinc-900 opacity-75"></span>
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-zinc-900"></span>
-            </span>
-            Let&apos;s work together
-          </button>
-        </div>
       </div>
 
       {/* Mobile Footer - visible only on mobile, after grid */}
