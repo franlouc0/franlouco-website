@@ -57,3 +57,9 @@ Baselines are recorded only where a record already exists. A missing baseline is
 ## Not in this plan
 
 Secondary research names from the original brief stay queued behind the primary seven. Control-test appearances stay out of the original coverage counts. PA-009 detailed verification is still open, including the partial Gustavo Silva audit and the Hugo Macedo identity reconciliation.
+
+## After the 2 December profile sprint
+
+The priority LinkedIn and GitHub implementation is owner-confirmed. It is not a commitment that the 30-day profile row above has been publicly re-verified. Skills optimisation, the historical GitHub account, the www repository website field, and the X IBC badge stay deferred. Contra is out of scope.
+
+The next sequence, still without outreach, is PA-008, then EA-014, then EA-019. PA-015 and PA-017 remain the 8 December 2026 review. PA-010 stays a proposal. Profile improvements are not inferred to have changed the benchmark rates in the table above.

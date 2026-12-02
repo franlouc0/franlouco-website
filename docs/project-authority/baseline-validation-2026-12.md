@@ -66,3 +66,7 @@ Confidence in personal-website visibility is not higher. All three controls name
 Confidence in cross-platform visibility is unchanged. The other four platforms were not repeated. Confidence that a particular external source caused the answers remains low, because those sources were not inspected. The visual label on CTRL-01 and the AMPLEAR founder-table wording on CTRL-03 are open attribution questions, not settled facts.
 
 These results remain a limited sample. They are not stable platform scores.
+
+## Classification note, 2 December 2026
+
+The baseline report is still v1.0. Its sentence that the 14 April 2021 Astronaut Capital article is the verified independent editorial reference was not rewritten. On 2 December 2026 that article was reclassified as investor-authored analysis, not independent journalism. The current class is in [measurement-framework.md](measurement-framework.md) and in R-007. The historical report stays as filed.

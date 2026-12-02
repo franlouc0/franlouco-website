@@ -17,4 +17,17 @@ Compared on 1 December 2026. The site is the intended public description: Market
 | X `@franagl` | Incomplete professional context | Bio, via a Nitter mirror: Ops, Growth & Marketing at Amplear, advisor at Coompass and Superstables, ex BEPRO and Polkamarkets, Lisbon, franlou.co. | Consistent on the companies. Adds Lisbon, which the site deliberately does not. |
 | Medium, Astronaut Capital, 14 April 2021 | Investor-authored analysis | Names Francisco Lourenço as CMO, previously digital marketing at Würth. Accurate for that date. Reclassified on 2 December 2026. Not independent journalism. | Historical. Do not "correct" it into the 2026 title. |
 
-No external profile was edited.
+No external profile was edited from this repository. The table above is the retrieved state from 1 December 2026, and from the early 2 December short-bio re-read. It is not rewritten into the later after state.
+
+## Profile sprint, 2 December 2026
+
+The owner edited LinkedIn and GitHub outside this repository. Those edits are recorded in [professional-entity-consistency-audit-v1.md](professional-entity-consistency-audit-v1.md) and [profile-implementation-log-2026-12-02.md](profile-implementation-log-2026-12-02.md). They were not independently re-fetched after the screenshots.
+
+What changed, on owner evidence:
+
+- LinkedIn headline, banner, About, named experience descriptions, Projects, Contact, and five Featured links. "15+ years" became "over a decade of experience". Pharoll in the updated profile copy became AMPLEAR. IBC Group moved to historical tense. Skills were not reorganised.
+- The GitHub profile README was retrieved during the audit and contained "COO/CMO & Co-Founder @ AMPLEAR". The owner then removed the Co-Founder attribution. The role line now reads "COO, Growth & Marketing". The updated README was not fetched again. The short bio and the website repository description were confirmed by screenshot. The repository website field was still on the www domain.
+- X was audited from screenshots. The Useless Ads bio, banner, pinned post, photograph, username, and website link stay. An executive replacement was not implemented. The IBC Group affiliation badge was not removed.
+- Contra is out of scope. The historical rows above stay. No new Contra activity is proposed.
+
+The site experience list still says "COO & CMO" at Amplear. The GitHub README now says "COO, Growth & Marketing". Those strings are not the same. The on-site Coompass case study still prints "CMO & Co-Founder". Neither line was edited in this sprint. CTRL-03 still does not prove that Francisco founded AMPLEAR. The indexed Pharoll sentence is not recorded as the cause of any AI answer.

@@ -24,6 +24,8 @@ Owner-confirmed on 1 December 2026. This repository still cannot open either acc
 
 On 2 December 2026 a direct retrieval of https://franlou.co/ through ChatGPT's web research tool returned an accessibility error. This is one audit-specific failure. It sits outside the original six-query benchmark, so the benchmark failure count stays at three. The one portfolio evidence limitation and the three Temporary Chat retrievals marked Unknown are unchanged. The 1 December HTTP 200 results for the declared user-agent strings still stand. Root cause is unknown. The 8 December review includes this incident. Crawler policy, DNS, firewall settings, and application code were not changed.
 
+The same review includes three LinkedIn Featured previews from 2 December 2026. The homepage, the growth-strategy article, and the Useless Ads case study each displayed distinct artwork and metadata. These are positive social-sharing observations. They do not establish a fresh HTTP retrieval by LinkedIn, Google indexing, Bing indexing, or a successful AI crawler retrieval. Confirmed successful AI website retrievals remain 0.
+
 The canonical host is `https://franlou.co`. Official reference for a domain property: [Add a property](https://support.google.com/webmasters/answer/34592).
 
 ## Google Search Console

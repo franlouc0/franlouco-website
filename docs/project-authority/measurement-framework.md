@@ -55,6 +55,8 @@ Count a reference only when it is in `data/third-party-reference-inventory.csv` 
 
 On 1 December 2026 the independent editorial count from this audit was recorded as 1 (Astronaut Capital / Medium, 14 April 2021). That sentence remains in the baseline report. On 2 December 2026 the same article was reclassified as investor or commercial partner coverage. It is not independent journalism. The current independent editorial count in `data/third-party-reference-inventory.csv` is 0. The inventory has 15 rows, R-001 to R-015. Row count is not a quality score.
 
+The 2 December LinkedIn, GitHub, and X profile sprint is not a new external publication and is not a change to these baselines. Three LinkedIn Featured previews, for the homepage, the growth-strategy article, and the Useless Ads case study, are positive social-sharing observations. They are not a LinkedIn post series, not a fresh HTTP retrieval, and not indexing or AI retrieval. Featured links do not turn the LinkedIn editorial baseline into a rate.
+
 ## Proposed authority KPIs
 
 Definitions for the 90-day proposal. A baseline is stated only where the record exists. Not established is not zero. Proposals are not commitments.

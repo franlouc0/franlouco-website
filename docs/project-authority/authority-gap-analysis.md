@@ -98,3 +98,9 @@ The seven-profile source pass is filed in `competitive-visibility-audit-v1.md`. 
 - Cross-platform professional visibility. The baseline already separates platforms. This source pass did not rerun the six queries.
 
 Qualitative groupings, not ranks: institutional authority for Luís Rocha and Fernando Amaral; professional network authority for Hugo H. Macedo; editorial and media authority for Joeri Billast and Madalena Rugeroni; portfolio and practitioner authority for Sofia de Mello-Barreto and Gustavo Silva. Gustavo's audit is partial. No independent editorial source was opened for the seven. The Jornal PT50 piece is partner content.
+
+## Profile sprint note, 2 December 2026
+
+Later the same day, after the source pass, the GitHub profile README was retrieved and contained "COO/CMO & Co-Founder @ AMPLEAR". The owner then updated LinkedIn and that README. X was reviewed from screenshots and the Useless Ads strategy was kept. Contra was excluded. The record is [professional-entity-consistency-audit-v1.md](professional-entity-consistency-audit-v1.md).
+
+These later changes do not revise the pillar scores or the category-coverage counts above. They are not added to the AI benchmark. They are not evidence that search or AI visibility has changed. The LinkedIn headline alignment asked for under Marketing is owner-confirmed, not independently re-fetched. Skills optimisation remains deferred by owner decision.
