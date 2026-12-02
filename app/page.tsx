@@ -5,7 +5,7 @@ import { flushSync } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
 import { ChevronDown } from "lucide-react";
-import { IconArrowsShuffle, IconBriefcase, IconNews } from "@tabler/icons-react";
+import { IconArrowsShuffle, IconBrandGithub, IconBrandLinkedin, IconBriefcase, IconNews } from "@tabler/icons-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { ExperienceSection } from "@/components/experience-section";
 import { FeaturedArticlesSection } from "@/components/featured-articles-section";
@@ -207,6 +207,23 @@ function ProjectBadge({ src, label }: { src: string; label: string }) {
   );
 }
 
+const iconButtonClass =
+  "flex h-8 w-8 items-center justify-center rounded-md border transition-colors border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-100";
+
+function IconTooltip({ label, align }: { label: string; align: "left" | "right" }) {
+  return (
+    <span
+      role="tooltip"
+      aria-hidden="true"
+      className={`pointer-events-none absolute top-full z-50 mt-2 hidden whitespace-nowrap rounded-md border border-zinc-200 bg-white px-2 py-1 text-[11px] font-semibold text-zinc-700 opacity-0 shadow-lg transition-opacity group-hover:opacity-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 lg:block ${
+        align === "left" ? "left-0" : "right-0"
+      }`}
+    >
+      {label}
+    </span>
+  );
+}
+
 function OrganiserButton({
   label,
   pressed,
@@ -233,13 +250,40 @@ function OrganiserButton({
       >
         <Icon size={16} stroke={1.75} aria-hidden="true" />
       </button>
-      <span
-        role="tooltip"
-        aria-hidden="true"
-        className="pointer-events-none absolute right-0 top-full z-50 mt-2 hidden whitespace-nowrap rounded-md border border-zinc-200 bg-white px-2 py-1 text-[11px] font-semibold text-zinc-700 opacity-0 shadow-lg transition-opacity group-hover:opacity-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 lg:block"
+      <IconTooltip label={label} align="right" />
+    </div>
+  );
+}
+
+function GridIconLink({
+  label,
+  href,
+  external,
+  icon: Icon,
+  badge,
+}: {
+  label: string;
+  href: string;
+  external?: boolean;
+  icon: typeof IconBriefcase;
+  badge?: string;
+}) {
+  return (
+    <div className="group relative">
+      <Link
+        href={href}
+        aria-label={badge ? `${label}, ${badge} projects` : label}
+        className={`relative ${iconButtonClass}`}
+        {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       >
-        {label}
-      </span>
+        <Icon size={16} stroke={1.75} aria-hidden="true" />
+        {badge ? (
+          <span className="absolute -right-1.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full border border-zinc-950 bg-green-400 px-1 text-[8px] font-bold leading-none text-zinc-900">
+            {badge}
+          </span>
+        ) : null}
+      </Link>
+      <IconTooltip label={label} align="left" />
     </div>
   );
 }
@@ -352,69 +396,6 @@ export default function Home() {
           <ExperienceSection />
         </header>
         </div>
-
-        {/* Navigation Links - Desktop only */}
-        <nav
-          className="hidden mt-auto items-center gap-2 border-t border-zinc-200 pt-8 mt-6 dark:border-zinc-800 lg:flex"
-          aria-label="Social links and navigation"
-        >
-          <Link
-            href="https://github.com/franlouc0"
-            className="relative inline-block text-xs text-zinc-600 transition-colors hover:text-zinc-900 hover:underline dark:text-zinc-400 dark:hover:text-zinc-200"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Francisco Lourenço on GitHub"
-          >
-            GitHub
-            <span className="absolute -top-0.5 left-[calc(100%-1px)] text-[8px] font-bold text-green-400 leading-none">
-              28
-            </span>
-          </Link>
-          <span
-            className="text-[8px] text-zinc-300 dark:text-zinc-800"
-            aria-hidden="true"
-          >
-            |
-          </span>
-          <Link
-            href="https://www.linkedin.com/in/franlouco/"
-            className="text-xs text-zinc-600 transition-colors hover:text-zinc-900 hover:underline dark:text-zinc-400 dark:hover:text-zinc-200"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Francisco Lourenço on LinkedIn"
-          >
-            LinkedIn
-          </Link>
-          <span
-            className="text-[8px] text-zinc-300 dark:text-zinc-800"
-            aria-hidden="true"
-          >
-            |
-          </span>
-          <Link
-            href="/about"
-            className="text-xs text-zinc-600 transition-colors hover:text-zinc-900 hover:underline dark:text-zinc-400 dark:hover:text-zinc-200"
-          >
-            Profile
-          </Link>
-          <span
-            className="text-[8px] text-zinc-300 dark:text-zinc-800"
-            aria-hidden="true"
-          >
-            |
-          </span>
-          <button
-            type="button"
-            onClick={() => setIsContactOpen(true)}
-            className="text-xs text-zinc-600 transition-colors hover:text-zinc-900 hover:underline dark:text-zinc-400 dark:hover:text-zinc-200"
-            aria-label="Open contact form"
-          >
-            Contact
-          </button>
-          <div className="ml-auto">
-            <ThemeToggle />
-          </div>
-        </nav>
       </aside>
 
       {/* Mobile Scroll Indicator - between experience and grid (scroll target for Featured Work links) */}
@@ -437,8 +418,34 @@ export default function Home() {
             aria-label="Projects gallery"
           >
             <div className="sticky top-0 z-20 bg-zinc-50/85 px-6 pb-4 pt-6 backdrop-blur-md dark:bg-zinc-950/85 lg:px-8 lg:pt-8">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+              <nav
+                className="flex items-center gap-2"
+                aria-label="Social links and navigation"
+              >
+                <GridIconLink
+                  label="GitHub"
+                  href="https://github.com/franlouc0"
+                  external
+                  icon={IconBrandGithub}
+                  badge="28"
+                />
+                <GridIconLink
+                  label="LinkedIn"
+                  href="https://www.linkedin.com/in/franlouco/"
+                  external
+                  icon={IconBrandLinkedin}
+                />
+                <Link
+                  href="/about"
+                  className="flex h-8 items-center rounded-md border border-zinc-200 bg-white px-3 text-[11px] font-semibold text-zinc-600 transition-colors hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-100"
+                >
+                  About me
+                </Link>
+                <ThemeToggle />
+              </nav>
               <div
-                className="flex flex-wrap items-center justify-end gap-2"
+                className="ml-auto flex flex-wrap items-center justify-end gap-2"
                 role="group"
                 aria-label="Organise the grid"
               >
@@ -473,6 +480,7 @@ export default function Home() {
                   </span>
                   Let&apos;s work together
                 </button>
+              </div>
               </div>
             </div>
             {/* Projects Gallery - Masonry Grid */}
@@ -558,69 +566,6 @@ export default function Home() {
           </section>
 
       </div>
-
-      {/* Mobile Footer - visible only on mobile, after grid */}
-      <nav
-        className="flex items-center gap-2 border-t border-zinc-200 bg-zinc-50 p-6 dark:border-zinc-800 dark:bg-zinc-950 lg:hidden"
-        aria-label="Social links and navigation"
-      >
-        <Link
-          href="https://github.com/franlouc0"
-          className="relative inline-block text-xs text-zinc-600 transition-colors hover:text-zinc-900 hover:underline dark:text-zinc-400 dark:hover:text-zinc-200"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Francisco Lourenço on GitHub"
-        >
-          GitHub
-          <span className="absolute -top-0.5 left-[calc(100%-1px)] text-[8px] font-bold text-green-400 leading-none">
-            28
-          </span>
-        </Link>
-        <span
-          className="text-[8px] text-zinc-300 dark:text-zinc-800"
-          aria-hidden="true"
-        >
-          |
-        </span>
-        <Link
-          href="https://www.linkedin.com/in/franlouco/"
-          className="text-xs text-zinc-600 transition-colors hover:text-zinc-900 hover:underline dark:text-zinc-400 dark:hover:text-zinc-200"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Francisco Lourenço on LinkedIn"
-        >
-          LinkedIn
-        </Link>
-        <span
-          className="text-[8px] text-zinc-300 dark:text-zinc-800"
-          aria-hidden="true"
-        >
-          |
-        </span>
-        <Link
-          href="/about"
-          className="text-xs text-zinc-600 transition-colors hover:text-zinc-900 hover:underline dark:text-zinc-400 dark:hover:text-zinc-200"
-        >
-          Profile
-        </Link>
-        <span
-          className="text-[8px] text-zinc-300 dark:text-zinc-800"
-          aria-hidden="true"
-        >
-          |
-        </span>
-        <button
-          type="button"
-          onClick={() => setIsContactOpen(true)}
-          className="text-xs text-zinc-600 transition-colors hover:text-zinc-900 hover:underline dark:text-zinc-400 dark:hover:text-zinc-200"
-          aria-label="Open contact form"
-        >
-          Contact
-        </button>
-        <div className="ml-auto">
-          <ThemeToggle />
-        </div>
-      </nav>
 
       {/* Contact Modal */}
       <ContactModal
