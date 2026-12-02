@@ -84,3 +84,17 @@ Dimensions, each 0–2 where used:
 - Model version, personalization, and memory were not documented. The answers show signs of web retrieval. The retrieval conditions are not assumed to match.
 - Evidence quality 2. External validation 2 for 2021, 0 for a current Web3 executive identity. Observed AI visibility for this one query is 1 of 5. The other benchmark rows remain untested. The site correctly refuses to make Web3 the whole identity.
 - Next: do not publish "best Web3 CMO" pages. Verify the claimed Coinbase and GAINS references before citing them. Audit the public profiles of Joeri Billast, Anthony Day, Pedro Verdades, and Jack Haldorsson. The gap is current third-party description, not another on-site keyword.
+
+## Preliminary gaps, 2 December 2026
+
+The seven-profile source pass is filed in `competitive-visibility-audit-v1.md`. These are preliminary gaps. A dimension that was not tested is not recorded as absent. The pillar scores and category-coverage counts above are unchanged. Hugo Macedo and Hugo H. Macedo remain separate benchmark rows. Probable identity equivalence is pending final reconciliation.
+
+- Recently published external references beyond Web3. The expanded inventory is still concentrated on 2020–2021 Polkamarkets material, plus a current team page that does not list Francisco. A broader set of recent external references was not established by this pass.
+- Professional profile consistency. LinkedIn conflicts remain open. The indexed GitHub sentence "COO/CMO & Co-Founder @ Pharoll" was not in the live short bio on 2 December 2026. The profile repository was not opened.
+- Verifiable cross-functional executive career evidence. Comparable people have employer pages, appointment announcements, and institutional selections. Francisco's public cross-functional record is still carried mainly by the site and by historical Web3 references.
+- External editorial distribution. Comparable podcast, speaker, partner-content, and LinkedIn distribution was observed for other people. No equivalent Francisco byline or appearance was opened in this pass. That is not a finding that none exists.
+- Speaking and mentoring participation. GrowthMentor, Umbrex, a council profile, and a speaker page were observed for other people. Francisco's participation was not tested.
+- AI website retrieval. Benchmark failures remain three. One further ChatGPT web-research accessibility error on 2 December 2026 is recorded under PA-017 and is outside the benchmark. Root cause is unknown.
+- Cross-platform professional visibility. The baseline already separates platforms. This source pass did not rerun the six queries.
+
+Qualitative groupings, not ranks: institutional authority for Luís Rocha and Fernando Amaral; professional network authority for Hugo H. Macedo; editorial and media authority for Joeri Billast and Madalena Rugeroni; portfolio and practitioner authority for Sofia de Mello-Barreto and Gustavo Silva. Gustavo's audit is partial. No independent editorial source was opened for the seven. The Jornal PT50 piece is partner content.

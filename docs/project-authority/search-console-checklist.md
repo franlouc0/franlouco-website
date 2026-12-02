@@ -22,6 +22,8 @@ Owner-confirmed on 1 December 2026. This repository still cannot open either acc
 
 14 is the number of URLs each product found in the sitemap. It is not an indexed-page count. Confirmed indexed URLs are at least one per engine, the homepage. A request is not indexing. The 11 uninspected URLs are not non-indexed. Bing "not yet crawled" is not a confirmed defect. Next review: 8 December 2026. PA-015 stays in progress. On that date, also recheck Google and Bing indexing, review Vercel firewall and bot protection if the dashboard is available, review crawler logs if they exist, and test direct website retrieval in a fresh AI session. PA-017 stays open. Declared user-agent tests are not proof of crawler access, and the three ChatGPT retrieval reports, on GTM-01, GRO-01, and ENT-02, are not a confirmed application defect. That check now has higher priority inside the same 8 December review.
 
+On 2 December 2026 a direct retrieval of https://franlou.co/ through ChatGPT's web research tool returned an accessibility error. This is one audit-specific failure. It sits outside the original six-query benchmark, so the benchmark failure count stays at three. The one portfolio evidence limitation and the three Temporary Chat retrievals marked Unknown are unchanged. The 1 December HTTP 200 results for the declared user-agent strings still stand. Root cause is unknown. The 8 December review includes this incident. Crawler policy, DNS, firewall settings, and application code were not changed.
+
 The canonical host is `https://franlou.co`. Official reference for a domain property: [Add a property](https://support.google.com/webmasters/answer/34592).
 
 ## Google Search Console

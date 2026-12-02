@@ -27,7 +27,7 @@ The headline source is rows in `docs/ai-visibility-benchmark.csv` whose `sample`
 
 CTRL-01, CTRL-02, and CTRL-03 are `sample` `control`. They repeat WEB-01, OPS-02, and ENT-02 in ChatGPT Temporary Chat. Francisco was mentioned in 3 of 3, and franlou.co was directly linked in 0 of 3. That 100% figure belongs to those three repeats only. It is not combined with the 20% baseline rate. Temporary Chat is a stronger control against saved memory and conversation history. It is not proof that custom instructions and every other influence were removed. Model version and the exact web-search setting were unknown.
 
-`site_cited` means the personal website URL appeared in the answer. It does not mean the platform retrieved the page. WEB-01 and OPS-02 stay `website_retrieval` Unknown. MKT-02 ChatGPT also stays Unknown: it limited verification of recent portfolio and results, which is `evidence_verification_limitation` Yes, not a retrieval failure. GTM-01, GRO-01, and ENT-02 ChatGPT are `Explicit failure`. ENT-02 also linked https://uselessads.site/ and a TrustMRR product listing. Those are product references, kept separate from the personal-website link, and they are not confirmed retrieval of franlou.co. Absence of an explicit failure is not successful retrieval. Confirmed successful retrievals in the baseline: 0. Explicit failures in the baseline: 3. Evidence verification limitations in the baseline: 1. The baseline unknown count of 3 is the three linked baseline answers. The three control rows are also Unknown, and they stay in the control sample. They are not added to that baseline count of 3, and they add no explicit failure.
+`site_cited` means the personal website URL appeared in the answer. It does not mean the platform retrieved the page. WEB-01 and OPS-02 stay `website_retrieval` Unknown. MKT-02 ChatGPT also stays Unknown: it limited verification of recent portfolio and results, which is `evidence_verification_limitation` Yes, not a retrieval failure. GTM-01, GRO-01, and ENT-02 ChatGPT are `Explicit failure`. ENT-02 also linked https://uselessads.site/ and a TrustMRR product listing. Those are product references, kept separate from the personal-website link, and they are not confirmed retrieval of franlou.co. Absence of an explicit failure is not successful retrieval. Confirmed successful retrievals in the baseline: 0. Explicit failures in the baseline: 3. Evidence verification limitations in the baseline: 1. The baseline unknown count of 3 is the three linked baseline answers. The three control rows are also Unknown, and they stay in the control sample. They are not added to that baseline count of 3, and they add no explicit failure. On 2 December 2026 ChatGPT's web research tool returned an accessibility error for https://franlou.co/. That audit-specific failure is outside the six-query benchmark. It does not change the baseline 3, the control Unknown count of 3, or the one evidence limitation. Root cause is unknown.
 
 | Metric | Definition |
 | --- | --- |
@@ -53,7 +53,24 @@ Count a reference only when it is in `data/third-party-reference-inventory.csv` 
 - New mentions: first seen during the month.
 - Interviews, conferences, podcasts, backlinks: only with a public URL. A product screen that says "No data available" is Not available. It is not a count of zero backlinks.
 
-On 1 December 2026 the independent editorial count from this audit is 1 (Astronaut Capital / Medium, 14 April 2021).
+On 1 December 2026 the independent editorial count from this audit was recorded as 1 (Astronaut Capital / Medium, 14 April 2021). That sentence remains in the baseline report. On 2 December 2026 the same article was reclassified as investor or commercial partner coverage. It is not independent journalism. The current independent editorial count in `data/third-party-reference-inventory.csv` is 0. The inventory has 15 rows, R-001 to R-015. Row count is not a quality score.
+
+## Proposed authority KPIs
+
+Definitions for the 90-day proposal. A baseline is stated only where the record exists. Not established is not zero. Proposals are not commitments.
+
+| KPI | Baseline | Boundary |
+| --- | --- | --- |
+| Verified external source inventory | 15 rows on 2 December 2026. Independent editorial: 0 after the reclassification. Investor or commercial partner: 1. | Add a row only with a URL, a class, and a verification date. |
+| New external publications | Not established as a monthly series. | A pitch is not a publication. |
+| Podcast appearances | Not established. No verified appearance URL. | Publisher-reported counts from other people are not this baseline. |
+| Speaking and mentoring engagements | Not established. | A directory profile is not an engagement. |
+| Professional recommendations | Not established. | Do not count recommendations that were not opened. |
+| LinkedIn editorial activity | Not established as a series. R-002 is one launch post on 6 February 2026. | Do not turn one post into a rate. |
+| Original six-query AI mention rate | 20%, 6 of 30 baseline observations. | Do not combine the control sample. Do not use the untested template rows. |
+| AI platform coverage | All 6 baseline mentions were ChatGPT. The other four platforms in that sample did not mention him. | Report platforms separately. |
+| Successful website retrieval | Confirmed successful in the baseline: 0. Explicit baseline failures: 3. Audit-specific failure on 2 December 2026: 1, outside the baseline. Control retrieval Unknown: 3. Portfolio evidence limitation: 1. | Do not add the audit failure to the baseline 3. |
+| Qualified inbound executive opportunities | Not available. | Do not infer this from sessions. |
 
 ## Business outcomes
 

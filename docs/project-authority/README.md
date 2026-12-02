@@ -9,6 +9,8 @@ Start with [status.md](status.md).
 | File | What it holds |
 | --- | --- |
 | [status.md](status.md) | Seven phases and tasks PA-001 to PA-017 |
+| [competitive-visibility-audit-v1.md](competitive-visibility-audit-v1.md) | PA-009 source pass for seven people, 2 December 2026. Not a ranking. |
+| [authority-execution-plan-90-days.md](authority-execution-plan-90-days.md) | Proposed 30, 60 and 90 day activity. Not a commitment. |
 | [deployment-readiness.md](deployment-readiness.md) | Live host checks, plus owner-confirmed sitemap processing |
 | [public-visibility-audit.md](public-visibility-audit.md) | Searches that were actually run |
 | [professional-entity-audit.md](professional-entity-audit.md) | Where public profiles disagree |
@@ -22,4 +24,4 @@ Start with [status.md](status.md).
 | [../seo-geo-aeo.md](../seo-geo-aeo.md) | Implementation rules from Phases 1 and 2 |
 | [../ai-visibility-benchmark.csv](../ai-visibility-benchmark.csv) | AI tests. 63 rows and 36 unique query texts. AV-001 to AV-030 are untested. The baseline has 30 observations. CTRL-01, CTRL-02, and CTRL-03 are separate. |
 
-`data/` holds inventories from the 1 December 2026 audit, including `indexing-baseline.csv`. Do not fill a blank cell with zero. Do not treat an uninspected URL as not indexed. The next indexing review is 8 December 2026.
+`data/` holds inventories from the 1 December 2026 audit, including `indexing-baseline.csv`, plus the 2 December 2026 competitive source inventory. Do not fill a blank cell with zero. Do not treat an uninspected URL as not indexed. The next indexing review is 8 December 2026. The baseline reports are unchanged. An audit retrieval failure on 2 December 2026 is outside the six-query benchmark.

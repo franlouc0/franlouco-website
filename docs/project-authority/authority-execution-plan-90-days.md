@@ -1,0 +1,59 @@
+# Authority execution plan, 90 days
+
+Proposed on 2 December 2026. PA-010 is ready for planning. This file is a proposal. It is not a commitment, a forecast, or an instruction to send outreach.
+
+No accounts, membership applications, or messages follow from this page. Buying links and mass directory submissions stay out of scope.
+
+The source evidence is `competitive-visibility-audit-v1.md`. Original baseline rates stay in `baseline-report-2026-12.md`. They are not targets.
+
+## First 30 days
+
+| Proposal | Existing record | Boundary |
+| --- | --- | --- |
+| Professional profile consistency | PA-007, PA-014, EA-001, EA-002, EA-003, EA-008 | Confirm the live LinkedIn list and the GitHub facts before any edit. Do not rewrite a role from an AI answer. |
+| Website retrieval investigation | PA-017, PA-015 | Include the 2 December audit retrieval failure in the 8 December review. Do not change crawler policy, DNS, firewall settings, or application code from this plan. |
+| Executive media kit | EA-014 | A factual kit of dated roles and links. No new claims. |
+| Historical reference verification | EA-018, PA-008 | Check the pages already listed. Keep historical titles dated. |
+| Ten relevant external contacts | New activity, not yet a named list | A research list only. Sending the ten is not authorised by this file. |
+| Four LinkedIn editorial posts | EA-019 | Drafts only until the owner chooses to publish. |
+
+## First 60 days
+
+| Proposal | Existing record | Boundary |
+| --- | --- | --- |
+| Two relevant professional events | EA-012 | Farol GTM is a comparison, not a booking. |
+| Three podcast proposals | EA-015, EA-010 | Web3 CMO Stories is a comparable programme. A proposal is not an appearance. |
+| One mentoring network assessment | EA-012 | GrowthMentor, Umbrex and Founder Institute stay research candidates. No application. |
+| Two guest article pitches | EA-010 | No publication has accepted a pitch. |
+| Three authentic professional recommendations | None in the inventory | Ask only people who already worked with him. Do not invent a recommender. |
+
+## First 90 days
+
+Aims, not predicted outcomes:
+
+- Two external publications.
+- One podcast appearance.
+- One speaking or mentoring engagement.
+- Three monthly benchmark reviews, using `monthly-review-template.md`.
+- A qualified inbound opportunity assessment. An empty contact log is not zero demand for all time.
+
+## Proposed KPIs
+
+Baselines are recorded only where a record already exists. A missing baseline is Not established. It is not zero.
+
+| KPI | Baseline on 2 December 2026 | Proposal |
+| --- | --- | --- |
+| Verified external source inventory | 15 rows in `data/third-party-reference-inventory.csv`, R-001 to R-015. Inventory size is not a quality score. | Keep adding a row only after the URL is opened and classified. |
+| New external publications | Not established as a monthly series. | Aim, inside 90 days: two. |
+| Podcast appearances | Not established. No verified appearance URL. | Aim: one. Three proposals sit in the 60-day block. |
+| Speaking and mentoring engagements | Not established. | Aim: one. |
+| Professional recommendations | Not established. | Three authentic requests are proposed. A request is not a published recommendation. |
+| LinkedIn editorial activity | Not established as a series. R-002 is one launch post on 6 February 2026, not a rate. | Four posts are proposed in the first 30 days. |
+| Original six-query AI mention rate | 20%, 6 mentions in 30 baseline observations. | Repeat the same six queries. Do not mix in the control sample or the 30 untested template rows. |
+| AI platform coverage | In that baseline, all 6 mentions were ChatGPT. The other four platforms did not mention him. | Report platforms separately. Do not collapse them into a new percentage. |
+| Successful website retrieval | Baseline confirmed successful retrievals: 0. Baseline explicit failures: 3, GTM-01, GRO-01 and ENT-02. One audit-specific failure on 2 December 2026 sits outside that count. | The 8 December review. Do not add the audit failure to the baseline 3. |
+| Qualified inbound executive opportunities | Not available. The contact form is not in the measurement extract. | Assess whatever the owner actually received. Do not infer demand from pageviews. |
+
+## Not in this plan
+
+Secondary research names from the original brief stay queued behind the primary seven. Control-test appearances stay out of the original coverage counts. PA-009 detailed verification is still open, including the partial Gustavo Silva audit and the Hugo Macedo identity reconciliation.
