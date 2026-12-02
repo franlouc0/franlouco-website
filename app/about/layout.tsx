@@ -25,7 +25,7 @@ export default function AboutLayout({ children }: { children: React.ReactNode })
     name: "Francisco Lourenço",
     description: SITE_DESCRIPTION,
     inLanguage: "en",
-    dateModified: "2026-11-30",
+    dateModified: "2026-11-30T00:00:00Z",
     mainEntity: { "@id": PERSON_ID },
   };
 
