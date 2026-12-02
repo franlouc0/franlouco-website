@@ -376,7 +376,7 @@ export default function ArticlePage({ params }: ArticlePageProps) {
                 "align-items 0.1s ease-out, padding-top 0.1s ease-out",
             }}
           >
-            <div className="w-3/4 min-w-0 lg:w-full lg:max-w-[calc(100%-16rem)]">
+            <div className="w-full min-w-0 max-w-full lg:max-w-[calc(100%-16rem)]">
               <h1
                 className="text-left text-3xl font-extrabold leading-tight tracking-tight text-white drop-shadow-2xl transition-[font-size] duration-100 ease-out sm:text-4xl lg:text-5xl"
                 style={
@@ -449,6 +449,8 @@ export default function ArticlePage({ params }: ArticlePageProps) {
                                 ? "Deciding whether a feature deserves to be owned, or only looks easy to build? Let's work together."
                                 : article.id === "ai-made-building-easier-distribution-is-still-hard"
                                   ? "Deciding whether the next investment should go into the product or into reaching customers? Let's work together."
+                                  : article.id === "how-ai-is-changing-the-operating-model-of-growth-teams"
+                                    ? "Looking at how AI should change the way a growth team decides and works, rather than only how much it produces? Let's work together."
                       : "If you'd like to explore how design, technology, and purpose can work together - or turn ideas like these into reality - I'd be happy to connect."}
               </p>
             </div>

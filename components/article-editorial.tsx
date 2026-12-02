@@ -32,6 +32,21 @@ import {
 
 import { DistributionAssessment } from "./article-distribution-assessment";
 import {
+  AdoptionModesFigure,
+  AdoptionModesTable,
+  CapabilityMaturityFigure,
+  GrowthCompressionFigure,
+  GrowthContextFigure,
+  GrowthMeasuresTable,
+  GrowthOperatingFigure,
+  NetCapacityFigure,
+  NinetyDayFigure as GrowthNinetyDayFigure,
+  ResponsibilityMatrixFigure,
+  ResponsibilityTable,
+  SlidesToSystemsFigure,
+} from "./article-growth-ops-figures";
+import { GrowthCapabilityAssessment, NetCapacityCalculator } from "./article-growth-ops-tools";
+import {
   FounderDependencyFigure,
   OperatorAgreementTable,
   OperatorCapabilityFigure,
@@ -581,6 +596,34 @@ export function ArticleDirective({ kind }: { kind: string }) {
       return <DistributionValidationFigure />;
     case "distribution-assessment":
       return <DistributionAssessment />;
+    case "figure growth-compression":
+      return <GrowthCompressionFigure />;
+    case "figure slides-systems":
+      return <SlidesToSystemsFigure />;
+    case "table adoption-modes":
+      return <AdoptionModesTable />;
+    case "figure adoption-modes":
+      return <AdoptionModesFigure />;
+    case "figure growth-operating":
+      return <GrowthOperatingFigure />;
+    case "figure growth-context":
+      return <GrowthContextFigure />;
+    case "table responsibility-modes":
+      return <ResponsibilityTable />;
+    case "figure responsibility-matrix":
+      return <ResponsibilityMatrixFigure />;
+    case "figure capability-maturity":
+      return <CapabilityMaturityFigure />;
+    case "table growth-measures":
+      return <GrowthMeasuresTable />;
+    case "growth-assessment":
+      return <GrowthCapabilityAssessment />;
+    case "figure net-capacity":
+      return <NetCapacityFigure />;
+    case "growth-calculator":
+      return <NetCapacityCalculator />;
+    case "figure ninety-day":
+      return <GrowthNinetyDayFigure />;
     default:
       if (kind.startsWith("quote ")) {
         return <ArticlePullQuote quote={kind.slice(6)} />;

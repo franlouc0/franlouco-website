@@ -31,6 +31,14 @@ const projects = [
     href: "/articles/imagining-ai-powered-fundraising-nonprofits"
   },
   {
+    id: 20,
+    title: "How AI Is Changing the Operating Model of Growth Teams",
+    description: "How AI is changing the way growth teams organise information, make decisions, coordinate execution and develop organisational capabilities.",
+    image: "/grid/grid-ai-growth.png",
+    span: "row-span-1",
+    href: "/articles/how-ai-is-changing-the-operating-model-of-growth-teams"
+  },
+  {
     id: 19,
     title: "AI Made Building Easier. Distribution Is Still Hard.",
     description: "Why AI-assisted development changes what founders can build, but not the commercial challenge of finding customers.",
@@ -163,7 +171,7 @@ type Project = (typeof projects)[number];
 type ProjectKind = "article" | "work" | "soon";
 type SortMode = "default" | "work" | "article";
 
-const FEATURED_ARTICLE_IDS = new Set([2, 10, 11, 13, 14, 15, 16, 17, 18, 19]);
+const FEATURED_ARTICLE_IDS = new Set([2, 10, 11, 13, 14, 15, 16, 17, 18, 19, 20]);
 
 const ORIGINAL_INDEX = new Map(projects.map((project, index) => [project.id, index]));
 

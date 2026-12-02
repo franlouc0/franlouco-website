@@ -24,6 +24,7 @@ const ARTICLE_GRID_IMAGES: Record<string, string> = {
   "why-founders-need-operators-not-just-strategists": "/grid/grid-founder-operator.png",
   "the-hidden-cost-of-building-features-nobody-needs": "/grid/grid-feature-cost.png",
   "ai-made-building-easier-distribution-is-still-hard": "/grid/grid-distribution.png",
+  "how-ai-is-changing-the-operating-model-of-growth-teams": "/grid/grid-ai-growth.png",
 };
 
 /** Base URL for dynamic OG image (grid + logo overlay). */
