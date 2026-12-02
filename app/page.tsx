@@ -31,6 +31,14 @@ const projects = [
     href: "/articles/imagining-ai-powered-fundraising-nonprofits"
   },
   {
+    id: 22,
+    title: "From CMO to COO: Connecting Strategy With Business Execution",
+    description: "What changes when marketing leadership expands into operational responsibility, and how broader executive judgement connects strategy with business execution.",
+    image: "/grid/grid-cmo-coo.png",
+    span: "row-span-1",
+    href: "/articles/from-cmo-to-coo-connecting-strategy-with-business-execution"
+  },
+  {
     id: 21,
     title: "The Intersection of Marketing and Operations in Early-Stage Startups",
     description: "Why creating demand is only part of growth, and how startups can connect commercial opportunities with their ability to deliver.",
@@ -179,7 +187,7 @@ type Project = (typeof projects)[number];
 type ProjectKind = "article" | "work" | "soon";
 type SortMode = "default" | "work" | "article";
 
-const FEATURED_ARTICLE_IDS = new Set([2, 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21]);
+const FEATURED_ARTICLE_IDS = new Set([2, 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]);
 
 const ORIGINAL_INDEX = new Map(projects.map((project, index) => [project.id, index]));
 

@@ -9,6 +9,7 @@ import { featureCostArticle } from "./article-features";
 import { distributionArticle } from "./article-distribution";
 import { growthOpsArticle } from "./article-growth-ops";
 import { intersectionArticle } from "./article-intersection";
+import { cmoToCooArticle } from "./article-cmo-coo";
 
 export interface Article {
   id: string;
@@ -28,6 +29,7 @@ export interface Article {
 }
 
 export const articles: Record<string, Article> = {
+  "from-cmo-to-coo-connecting-strategy-with-business-execution": cmoToCooArticle,
   "the-intersection-of-marketing-and-operations-in-early-stage-startups": intersectionArticle,
   "how-ai-is-changing-the-operating-model-of-growth-teams": growthOpsArticle,
   "ai-made-building-easier-distribution-is-still-hard": distributionArticle,

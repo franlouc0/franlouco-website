@@ -129,7 +129,7 @@ A simplified model is enough, and it is not a reporting chart. The CEO holds dir
 
 :::figure cmo-operating
 
-Marketing should not promise a feature that product and engineering cannot deliver. Sales should not set a customer expectation the operation cannot meet. Product should not rank the roadmap without the customer and the commercial context. The aim is shared accountability with clear ownership. Not everyone is responsible for everything. Everyone should be able to see how their responsibility meets the rest of the business.
+Marketing should not promise a feature that product and engineering cannot deliver. Sales should not set a customer expectation the operation cannot meet. Product should not rank the roadmap without the customer and the commercial context. The aim is shared accountability with clear ownership. Not everyone is responsible for everything. Everyone should be able to see how their responsibility meets the rest of the business. What changes when that responsibility widens, from a marketing mandate into operating accountability, is [From CMO to COO: Connecting Strategy With Business Execution](/articles/from-cmo-to-coo-connecting-strategy-with-business-execution).
 
 ## AI has changed what a startup marketing leader can execute
 

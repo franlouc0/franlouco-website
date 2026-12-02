@@ -64,6 +64,20 @@ import {
 } from "./article-intersection-figures";
 import { GrowthAbsorptionCalculator, ReadinessAssessment, SegmentEconomicsCalculator } from "./article-intersection-tools";
 import {
+  CommitmentChainFigure,
+  ContributionFigure,
+  DecisionRadiusFigure,
+  DisplacementFigure,
+  InvolvementFigure,
+  PerspectiveFigure,
+  PrioritisationTable,
+  ProfessionalDevelopmentFigure,
+  ResponsibilityExpansionFigure,
+  TimeHorizonsFigure,
+  TradeoffFigure,
+} from "./article-cmo-coo-figures";
+import { ExecutiveDecisionReview } from "./article-cmo-coo-tools";
+import {
   FounderDependencyFigure,
   OperatorAgreementTable,
   OperatorCapabilityFigure,
@@ -675,6 +689,30 @@ export function ArticleDirective({ kind }: { kind: string }) {
       return <ReviewTable />;
     case "table measure-areas":
       return <MeasureTable />;
+    case "figure professional-development":
+      return <ProfessionalDevelopmentFigure />;
+    case "figure responsibility-expansion":
+      return <ResponsibilityExpansionFigure />;
+    case "figure decision-radius":
+      return <DecisionRadiusFigure />;
+    case "figure commitment-chain":
+      return <CommitmentChainFigure />;
+    case "figure tradeoff":
+      return <TradeoffFigure />;
+    case "table prioritisation":
+      return <PrioritisationTable />;
+    case "figure displacement":
+      return <DisplacementFigure />;
+    case "figure perspective":
+      return <PerspectiveFigure />;
+    case "figure involvement":
+      return <InvolvementFigure />;
+    case "figure time-horizons":
+      return <TimeHorizonsFigure />;
+    case "figure contribution":
+      return <ContributionFigure />;
+    case "decision-review":
+      return <ExecutiveDecisionReview />;
     default:
       if (kind.startsWith("quote ")) {
         return <ArticlePullQuote quote={kind.slice(6)} />;

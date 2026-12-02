@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="cmoTitle cmoDesc">
+  <title id="cmoTitle">Functional expertise remaining at the centre of a wider executive system</title>
+  <desc id="cmoDesc">A compact green module on the left connects through fine lines to a larger system on the right. Concentric rings keep a small green centre, with steel-blue relationships and one orange unresolved link.</desc>
+  <rect width="1600" height="900" fill="#09090b"/>
+  <g stroke="#27272a" stroke-width="1" fill="none">
+    <path d="M0 150H1600M0 300H1600M0 450H1600M0 600H1600M0 750H1600M160 0V900M320 0V900M480 0V900M640 0V900M800 0V900M960 0V900M1120 0V900M1280 0V900M1440 0V900"/>
+  </g>
+  <g fill="#18181b" stroke="#4ade80" stroke-width="2">
+    <rect x="180" y="330" width="220" height="220" rx="16"/>
+  </g>
+  <g fill="none" stroke="#4ade80" stroke-width="1.5">
+    <rect x="214" y="372" width="120" height="18" rx="3"/>
+    <rect x="214" y="408" width="88" height="12" rx="3"/>
+    <rect x="214" y="436" width="140" height="12" rx="3"/>
+    <rect x="214" y="464" width="70" height="12" rx="3"/>
+  </g>
+  <g fill="none" stroke="#3f3f46" stroke-width="1.25">
+    <path d="M400 390H760M400 450H820M400 510H780"/>
+  </g>
+  <g fill="#4ade80">
+    <circle cx="560" cy="390" r="4"/>
+    <circle cx="680" cy="450" r="4"/>
+    <circle cx="600" cy="510" r="4"/>
+  </g>
+  <g fill="none" stroke="#38bdf8" stroke-width="10">
+    <circle cx="1120" cy="450" r="250"/>
+    <circle cx="1120" cy="450" r="190" opacity="0.8"/>
+    <circle cx="1120" cy="450" r="130" opacity="0.6"/>
+  </g>
+  <g fill="none" stroke="#fb923c" stroke-width="8">
+    <circle cx="1120" cy="450" r="78"/>
+  </g>
+  <g fill="#18181b" stroke="#4ade80" stroke-width="2">
+    <rect x="1048" y="386" width="144" height="128" rx="12"/>
+  </g>
+  <g fill="none" stroke="#4ade80" stroke-width="1.4">
+    <rect x="1070" y="412" width="78" height="12" rx="2"/>
+    <rect x="1070" y="436" width="58" height="8" rx="2"/>
+    <rect x="1070" y="456" width="92" height="8" rx="2"/>
+  </g>
+  <g fill="none" stroke="#38bdf8" stroke-width="1.25">
+    <path d="M980 280H1260M980 620H1260M900 450H980M1260 450H1360"/>
+  </g>
+  <g fill="#18181b" stroke="#38bdf8" stroke-width="1.5">
+    <rect x="900" y="250" width="70" height="48" rx="8"/>
+    <rect x="1260" y="250" width="70" height="48" rx="8"/>
+    <rect x="900" y="600" width="70" height="48" rx="8"/>
+    <rect x="1260" y="600" width="70" height="48" rx="8"/>
+  </g>
+  <rect x="1336" y="426" width="48" height="48" rx="8" fill="#18181b" stroke="#fb923c" stroke-width="1.5"/>
+</svg>

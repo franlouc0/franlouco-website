@@ -214,6 +214,11 @@ export default function AboutPage() {
           </h2>
           <ul className="mt-4 space-y-2 text-sm">
             <li>
+              <Link href="/articles/from-cmo-to-coo-connecting-strategy-with-business-execution" className={linkClass}>
+                From CMO to COO: Connecting Strategy With Business Execution
+              </Link>
+            </li>
+            <li>
               <Link href="/articles/the-intersection-of-marketing-and-operations-in-early-stage-startups" className={linkClass}>
                 The Intersection of Marketing and Operations in Early-Stage Startups
               </Link>
