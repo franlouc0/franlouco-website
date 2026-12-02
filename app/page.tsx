@@ -386,14 +386,14 @@ export default function Home() {
             </p>
           </section>
 
+          {/* Experience & Achievements */}
+          <ExperienceSection />
+
           {/* Featured Work */}
           <FeaturedWorkSection />
 
           {/* Featured Articles */}
           <FeaturedArticlesSection />
-
-          {/* Experience & Achievements */}
-          <ExperienceSection />
         </header>
         </div>
       </aside>
