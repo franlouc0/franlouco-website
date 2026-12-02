@@ -31,6 +31,14 @@ const projects = [
     href: "/articles/imagining-ai-powered-fundraising-nonprofits"
   },
   {
+    id: 21,
+    title: "The Intersection of Marketing and Operations in Early-Stage Startups",
+    description: "Why creating demand is only part of growth, and how startups can connect commercial opportunities with their ability to deliver.",
+    image: "/grid/grid-marketing-operations.png",
+    span: "row-span-1",
+    href: "/articles/the-intersection-of-marketing-and-operations-in-early-stage-startups"
+  },
+  {
     id: 20,
     title: "How AI Is Changing the Operating Model of Growth Teams",
     description: "How AI is changing the way growth teams organise information, make decisions, coordinate execution and develop organisational capabilities.",
@@ -171,7 +179,7 @@ type Project = (typeof projects)[number];
 type ProjectKind = "article" | "work" | "soon";
 type SortMode = "default" | "work" | "article";
 
-const FEATURED_ARTICLE_IDS = new Set([2, 10, 11, 13, 14, 15, 16, 17, 18, 19, 20]);
+const FEATURED_ARTICLE_IDS = new Set([2, 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21]);
 
 const ORIGINAL_INDEX = new Map(projects.map((project, index) => [project.id, index]));
 

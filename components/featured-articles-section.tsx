@@ -14,6 +14,7 @@ const PLACEHOLDER_TITLES = [
 
 // Real articles first; remaining titles are placeholders
 const FEATURED_ARTICLE_IDS = [
+  "the-intersection-of-marketing-and-operations-in-early-stage-startups",
   "how-ai-is-changing-the-operating-model-of-growth-teams",
   "ai-made-building-easier-distribution-is-still-hard",
   "the-hidden-cost-of-building-features-nobody-needs",

@@ -25,6 +25,7 @@ const ARTICLE_GRID_IMAGES: Record<string, string> = {
   "the-hidden-cost-of-building-features-nobody-needs": "/grid/grid-feature-cost.png",
   "ai-made-building-easier-distribution-is-still-hard": "/grid/grid-distribution.png",
   "how-ai-is-changing-the-operating-model-of-growth-teams": "/grid/grid-ai-growth.png",
+  "the-intersection-of-marketing-and-operations-in-early-stage-startups": "/grid/grid-marketing-operations.png",
 };
 
 /** Base URL for dynamic OG image (grid + logo overlay). */

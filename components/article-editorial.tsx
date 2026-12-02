@@ -47,6 +47,23 @@ import {
 } from "./article-growth-ops-figures";
 import { GrowthCapabilityAssessment, NetCapacityCalculator } from "./article-growth-ops-tools";
 import {
+  AbsorptionTable,
+  AlignmentFigure,
+  CommitmentTable,
+  DemandCapacityFigure,
+  DependencyMapFigure,
+  DependencyTable,
+  GrowthAbsorptionFigure,
+  MeasureTable,
+  PromiseGapFigure,
+  PromiseResponsesTable,
+  ReviewTable,
+  SegmentEconomicsTable,
+  ValueChainFigure,
+  ValueChainTable,
+} from "./article-intersection-figures";
+import { GrowthAbsorptionCalculator, ReadinessAssessment, SegmentEconomicsCalculator } from "./article-intersection-tools";
+import {
   FounderDependencyFigure,
   OperatorAgreementTable,
   OperatorCapabilityFigure,
@@ -624,6 +641,40 @@ export function ArticleDirective({ kind }: { kind: string }) {
       return <NetCapacityCalculator />;
     case "figure ninety-day":
       return <GrowthNinetyDayFigure />;
+    case "table promise-responses":
+      return <PromiseResponsesTable />;
+    case "figure promise-gap":
+      return <PromiseGapFigure />;
+    case "table absorption-capacities":
+      return <AbsorptionTable />;
+    case "figure growth-absorption":
+      return <GrowthAbsorptionFigure />;
+    case "growth-absorption-calculator":
+      return <GrowthAbsorptionCalculator />;
+    case "figure demand-capacity":
+      return <DemandCapacityFigure />;
+    case "readiness-assessment":
+      return <ReadinessAssessment />;
+    case "figure alignment":
+      return <AlignmentFigure />;
+    case "table dependency-example":
+      return <DependencyTable />;
+    case "figure dependency-map":
+      return <DependencyMapFigure />;
+    case "table segment-economics":
+      return <SegmentEconomicsTable />;
+    case "segment-calculator":
+      return <SegmentEconomicsCalculator />;
+    case "table value-chain":
+      return <ValueChainTable />;
+    case "figure value-chain":
+      return <ValueChainFigure />;
+    case "table commitment-levels":
+      return <CommitmentTable />;
+    case "table review-assessment":
+      return <ReviewTable />;
+    case "table measure-areas":
+      return <MeasureTable />;
     default:
       if (kind.startsWith("quote ")) {
         return <ArticlePullQuote quote={kind.slice(6)} />;

@@ -214,6 +214,11 @@ export default function AboutPage() {
           </h2>
           <ul className="mt-4 space-y-2 text-sm">
             <li>
+              <Link href="/articles/the-intersection-of-marketing-and-operations-in-early-stage-startups" className={linkClass}>
+                The Intersection of Marketing and Operations in Early-Stage Startups
+              </Link>
+            </li>
+            <li>
               <Link href="/articles/how-ai-is-changing-the-operating-model-of-growth-teams" className={linkClass}>
                 How AI Is Changing the Operating Model of Growth Teams
               </Link>

@@ -451,6 +451,8 @@ export default function ArticlePage({ params }: ArticlePageProps) {
                                   ? "Deciding whether the next investment should go into the product or into reaching customers? Let's work together."
                                   : article.id === "how-ai-is-changing-the-operating-model-of-growth-teams"
                                     ? "Looking at how AI should change the way a growth team decides and works, rather than only how much it produces? Let's work together."
+                                    : article.id === "the-intersection-of-marketing-and-operations-in-early-stage-startups"
+                                      ? "Trying to connect customer acquisition with the organisation's ability to deliver? Let's work together."
                       : "If you'd like to explore how design, technology, and purpose can work together - or turn ideas like these into reality - I'd be happy to connect."}
               </p>
             </div>
