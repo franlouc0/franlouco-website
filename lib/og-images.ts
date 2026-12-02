@@ -20,6 +20,8 @@ const ARTICLE_GRID_IMAGES: Record<string, string> = {
   "what-a-startup-actually-needs-from-a-cmo": "/grid/grid-startup-cmo.png",
   "why-most-startup-growth-strategies-fail-at-execution": "/grid/grid-growth-execution.png",
   "go-to-market-is-an-operating-system-not-a-presentation": "/grid/grid-gtm-os.png",
+  "what-i-look-for-when-auditing-an-early-stage-technology-business": "/grid/grid-business-audit.png",
+  "why-founders-need-operators-not-just-strategists": "/grid/grid-founder-operator.png",
 };
 
 /** Base URL for dynamic OG image (grid + logo overlay). */

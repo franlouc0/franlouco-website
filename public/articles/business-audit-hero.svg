@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="auditHeroTitle auditHeroDesc">
+  <title id="auditHeroTitle">Examining the internal condition of a business</title>
+  <desc id="auditHeroDesc">Neutral business modules on a dark grid, a green diagnostic frame around a connected cluster, and one orange module marking a potential constraint.</desc>
+  <rect width="1600" height="900" fill="#09090b"/>
+  <g stroke="#27272a" stroke-width="1" fill="none">
+    <path d="M0 150H1600M0 300H1600M0 450H1600M0 600H1600M0 750H1600M160 0V900M320 0V900M480 0V900M640 0V900M800 0V900M960 0V900M1120 0V900M1280 0V900M1440 0V900"/>
+  </g>
+  <g fill="#18181b" stroke="#3f3f46" stroke-width="1.5">
+    <rect x="140" y="160" width="180" height="90" rx="10"/>
+    <rect x="180" y="640" width="200" height="90" rx="10"/>
+    <rect x="1240" y="150" width="180" height="90" rx="10"/>
+    <rect x="1280" y="650" width="170" height="90" rx="10"/>
+    <rect x="470" y="120" width="160" height="80" rx="10"/>
+    <rect x="980" y="700" width="170" height="80" rx="10"/>
+  </g>
+  <g stroke="#3f3f46" stroke-width="1.25" fill="none">
+    <path d="M320 205H470M230 250V640M1420 240V650M630 160V300M1150 740V560"/>
+  </g>
+  <rect x="520" y="250" width="560" height="400" rx="28" fill="none" stroke="#4ade80" stroke-width="1.75"/>
+  <g fill="#18181b" stroke="#4ade80" stroke-width="1.5">
+    <rect x="600" y="330" width="170" height="88" rx="10"/>
+    <rect x="830" y="330" width="170" height="88" rx="10"/>
+    <rect x="715" y="470" width="170" height="88" rx="10"/>
+  </g>
+  <g stroke="#4ade80" stroke-width="1.5" fill="none">
+    <path d="M770 374H830M915 418V470M800 470V418"/>
+  </g>
+  <g fill="#18181b" stroke="#fb923c" stroke-width="2">
+    <rect x="980" y="300" width="150" height="80" rx="10"/>
+  </g>
+  <circle cx="1040" cy="340" r="6" fill="#fb923c"/>
+  <path d="M1000 374H980" stroke="#fb923c" stroke-width="1.5" fill="none"/>
+</svg>

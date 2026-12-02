@@ -450,6 +450,10 @@ export default function ArticlePage({ params }: ArticlePageProps) {
                         ? "Trying to turn a growth strategy into work the organisation can actually carry out? Let's work together."
                         : article.id === "go-to-market-is-an-operating-system-not-a-presentation"
                           ? "Building a go-to-market approach that has to keep working after the presentation? Let's work together."
+                          : article.id === "what-i-look-for-when-auditing-an-early-stage-technology-business"
+                            ? "Assessing a technology business and trying to decide what deserves attention first? Let's work together."
+                            : article.id === "why-founders-need-operators-not-just-strategists"
+                              ? "Building a company that has a direction but needs someone who will own what happens next? Let's work together."
                       : "If you'd like to explore how design, technology, and purpose can work together - or turn ideas like these into reality - I'd be happy to connect."}
               </p>
             </div>

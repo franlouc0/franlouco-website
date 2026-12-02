@@ -30,6 +30,7 @@ export async function generateMetadata({
   const socialDescription = article.ogDescription ?? description;
   const ogImage = getArticleOgImage(article.id);
   const title = article.seoTitle ?? article.title;
+  const socialTitle = article.ogTitle ?? title;
   const ogHeight = ogImage.includes("/og/articles/") ? 630 : 800;
 
   return {
@@ -38,7 +39,7 @@ export async function generateMetadata({
     keywords: article.tags,
     authors: [{ name: AUTHOR_NAME }],
     openGraph: {
-      title,
+      title: socialTitle,
       description: socialDescription,
       type: "article",
       publishedTime: article.date,
@@ -51,7 +52,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: socialTitle,
       description: socialDescription,
       images: [ogImage],
     },

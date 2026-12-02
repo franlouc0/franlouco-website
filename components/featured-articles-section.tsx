@@ -14,6 +14,8 @@ const PLACEHOLDER_TITLES = [
 
 // Real articles first; remaining titles are placeholders
 const FEATURED_ARTICLE_IDS = [
+  "why-founders-need-operators-not-just-strategists",
+  "what-i-look-for-when-auditing-an-early-stage-technology-business",
   "go-to-market-is-an-operating-system-not-a-presentation",
   "why-most-startup-growth-strategies-fail-at-execution",
   "what-a-startup-actually-needs-from-a-cmo",

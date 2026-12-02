@@ -1,5 +1,31 @@
 import type { ReactNode } from "react";
 import { ExecutionProgressTable, OperatingRhythmTable } from "./article-execution-tables";
+import { AuditAssessment } from "./article-audit-assessment";
+import { OperatorAssessment } from "./article-operator-assessment";
+import {
+  FounderDependencyFigure,
+  OperatorAgreementTable,
+  OperatorCapabilityFigure,
+  OperatorCompareFigure,
+  OperatorCompareTable,
+  OperatorDecisionFigure,
+  OperatorHireTable,
+  OperatorMeasureTable,
+  OperatorModesFigure,
+} from "./article-operator-figures";
+import {
+  AuditConditionsFigure,
+  AuditConditionsTable,
+  AuditConstraintFigure,
+  AuditConstraintTable,
+  AuditEvidenceTable,
+  AuditFrameworkFigure,
+  AuditPriorityFigure,
+  AuditSaasTable,
+  AuditSymptomsFigure,
+  AuditTimelineFigure,
+  AuditTriangulationFigure,
+} from "./article-audit-figures";
 import {
   GtmChangeTable,
   GtmLaunchTable,
@@ -434,6 +460,50 @@ export function ArticleDirective({ kind }: { kind: string }) {
       return <GtmModelsTable />;
     case "table gtm-change":
       return <GtmChangeTable />;
+    case "figure audit-symptoms":
+      return <AuditSymptomsFigure />;
+    case "figure audit-conditions":
+      return <AuditConditionsFigure />;
+    case "table audit-conditions":
+      return <AuditConditionsTable />;
+    case "figure audit-framework":
+      return <AuditFrameworkFigure />;
+    case "table audit-evidence":
+      return <AuditEvidenceTable />;
+    case "figure audit-triangulation":
+      return <AuditTriangulationFigure />;
+    case "table audit-constraints":
+      return <AuditConstraintTable />;
+    case "figure audit-constraint":
+      return <AuditConstraintFigure />;
+    case "figure audit-priority":
+      return <AuditPriorityFigure />;
+    case "table audit-saas":
+      return <AuditSaasTable />;
+    case "figure audit-timeline":
+      return <AuditTimelineFigure />;
+    case "audit-assessment":
+      return <AuditAssessment />;
+    case "table operator-compare":
+      return <OperatorCompareTable />;
+    case "figure operator-compare":
+      return <OperatorCompareFigure />;
+    case "figure operator-founder":
+      return <FounderDependencyFigure />;
+    case "figure operator-modes":
+      return <OperatorModesFigure />;
+    case "table operator-agreement":
+      return <OperatorAgreementTable />;
+    case "figure operator-decision":
+      return <OperatorDecisionFigure />;
+    case "operator-assessment":
+      return <OperatorAssessment />;
+    case "table operator-hire":
+      return <OperatorHireTable />;
+    case "table operator-measure":
+      return <OperatorMeasureTable />;
+    case "figure operator-capability":
+      return <OperatorCapabilityFigure />;
     default:
       if (kind.startsWith("quote ")) {
         return <ArticlePullQuote quote={kind.slice(6)} />;

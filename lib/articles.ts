@@ -3,6 +3,8 @@ import { productLedGrowthArticle } from "./article-plg";
 import { startupCmoArticle } from "./article-cmo";
 import { growthExecutionArticle } from "./article-execution";
 import { gtmOperatingSystemArticle } from "./article-gtm";
+import { businessAuditArticle } from "./article-audit";
+import { founderOperatorArticle } from "./article-operator";
 
 export interface Article {
   id: string;
@@ -14,6 +16,7 @@ export interface Article {
   description?: string;
   ogDescription?: string;
   seoTitle?: string;
+  ogTitle?: string;
   subtitle?: string;
   category?: string;
   updated?: string;
@@ -21,6 +24,8 @@ export interface Article {
 }
 
 export const articles: Record<string, Article> = {
+  "why-founders-need-operators-not-just-strategists": founderOperatorArticle,
+  "what-i-look-for-when-auditing-an-early-stage-technology-business": businessAuditArticle,
   "go-to-market-is-an-operating-system-not-a-presentation": gtmOperatingSystemArticle,
   "why-most-startup-growth-strategies-fail-at-execution": growthExecutionArticle,
   "what-a-startup-actually-needs-from-a-cmo": startupCmoArticle,

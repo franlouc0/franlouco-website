@@ -31,6 +31,22 @@ const projects = [
     href: "/articles/imagining-ai-powered-fundraising-nonprofits"
   },
   {
+    id: 17,
+    title: "Why Founders Need Operators, Not Just Strategists",
+    description: "Why founders need leaders who connect strategic thinking with executive ownership, commercial judgement and organisational capability.",
+    image: "/grid/grid-founder-operator.png",
+    span: "row-span-1",
+    href: "/articles/why-founders-need-operators-not-just-strategists"
+  },
+  {
+    id: 16,
+    title: "What I Look for When Auditing an Early-Stage Technology Business",
+    description: "An executive's approach to assessing technology businesses, identifying their principal constraints and deciding what deserves attention first.",
+    image: "/grid/grid-business-audit.png",
+    span: "row-span-1",
+    href: "/articles/what-i-look-for-when-auditing-an-early-stage-technology-business"
+  },
+  {
     id: 15,
     title: "Go-to-Market Is an Operating System, Not a Presentation",
     description: "How technology businesses can turn market strategy into a continuous system of decisions, execution and learning.",
@@ -131,7 +147,7 @@ type Project = (typeof projects)[number];
 type ProjectKind = "article" | "work" | "soon";
 type SortMode = "default" | "work" | "article";
 
-const FEATURED_ARTICLE_IDS = new Set([2, 10, 11, 13, 14, 15]);
+const FEATURED_ARTICLE_IDS = new Set([2, 10, 11, 13, 14, 15, 16, 17]);
 
 const ORIGINAL_INDEX = new Map(projects.map((project, index) => [project.id, index]));
 

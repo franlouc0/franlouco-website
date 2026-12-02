@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="operatorHeroTitle operatorHeroDesc">
+  <title id="operatorHeroTitle">From concentrated leadership to distributed organisational capability</title>
+  <desc id="operatorHeroDesc">A subdued central node with dependent functions on the left, a directional bridge through the centre, and connected green nodes sharing a direction on the right.</desc>
+  <rect width="1600" height="900" fill="#09090b"/>
+  <g stroke="#27272a" stroke-width="1" fill="none">
+    <path d="M0 150H1600M0 300H1600M0 450H1600M0 600H1600M0 750H1600M160 0V900M320 0V900M480 0V900M640 0V900M800 0V900M960 0V900M1120 0V900M1280 0V900M1440 0V900"/>
+  </g>
+  <g stroke="#3f3f46" stroke-width="1.25" fill="none">
+    <path d="M250 450H140M250 450H180M250 450H210M250 450H300"/>
+    <path d="M250 450L140 280M250 450L160 620M250 450L360 250M250 450L370 650"/>
+  </g>
+  <g fill="#18181b" stroke="#52525b" stroke-width="1.5">
+    <rect x="80" y="240" width="120" height="72" rx="8"/>
+    <rect x="100" y="584" width="120" height="72" rx="8"/>
+    <rect x="300" y="210" width="120" height="72" rx="8"/>
+    <rect x="310" y="614" width="120" height="72" rx="8"/>
+  </g>
+  <circle cx="250" cy="450" r="28" fill="#18181b" stroke="#fb923c" stroke-width="2"/>
+  <circle cx="250" cy="450" r="6" fill="#fb923c"/>
+  <g stroke="#3f3f46" stroke-width="1.5" fill="none">
+    <path d="M520 450H760"/>
+    <path d="M560 420H700M600 390H680"/>
+  </g>
+  <g fill="#18181b" stroke="#52525b">
+    <circle cx="560" cy="450" r="7" stroke-width="1.5"/>
+    <circle cx="640" cy="450" r="8" stroke="#4ade80" stroke-width="1.5"/>
+    <circle cx="720" cy="450" r="9" stroke="#4ade80" stroke-width="1.75"/>
+  </g>
+  <path d="M760 450H900" stroke="#4ade80" stroke-width="1.5" fill="none"/>
+  <g stroke="#4ade80" stroke-width="1.5" fill="none">
+    <path d="M1040 360H1180M1180 360H1320M1040 540H1180M1180 540H1320M1040 360V540M1320 360V540M1180 360V540"/>
+    <path d="M900 450H1040M900 450H1180"/>
+  </g>
+  <rect x="900" y="400" width="280" height="8" rx="4" fill="#14532d"/>
+  <g fill="#18181b" stroke="#4ade80" stroke-width="1.75">
+    <rect x="980" y="300" width="120" height="72" rx="8"/>
+    <rect x="1120" y="300" width="120" height="72" rx="8"/>
+    <rect x="1260" y="300" width="120" height="72" rx="8"/>
+    <rect x="980" y="520" width="120" height="72" rx="8"/>
+    <rect x="1120" y="520" width="120" height="72" rx="8"/>
+    <rect x="1260" y="520" width="120" height="72" rx="8"/>
+  </g>
+  <g fill="#4ade80">
+    <circle cx="1040" cy="336" r="4"/>
+    <circle cx="1180" cy="336" r="4"/>
+    <circle cx="1320" cy="336" r="4"/>
+    <circle cx="1040" cy="556" r="4"/>
+    <circle cx="1180" cy="556" r="4"/>
+    <circle cx="1320" cy="556" r="4"/>
+  </g>
+</svg>
