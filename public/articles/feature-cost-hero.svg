@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="featureHeroTitle featureHeroDesc">
+  <title id="featureHeroTitle">A focused product accumulating further commitments</title>
+  <desc id="featureHeroDesc">A small green product module on the left, a connecting expansion through the centre, and a denser system on the right in which the original module remains visible among additional obligations.</desc>
+  <rect width="1600" height="900" fill="#09090b"/>
+  <g stroke="#27272a" stroke-width="1" fill="none">
+    <path d="M0 150H1600M0 300H1600M0 450H1600M0 600H1600M0 750H1600M160 0V900M320 0V900M480 0V900M640 0V900M800 0V900M960 0V900M1120 0V900M1280 0V900M1440 0V900"/>
+  </g>
+  <g fill="#18181b" stroke="#4ade80" stroke-width="1.75">
+    <rect x="150" y="340" width="220" height="140" rx="12"/>
+    <rect x="190" y="380" width="140" height="28" rx="4"/>
+    <rect x="190" y="422" width="90" height="18" rx="4"/>
+  </g>
+  <g stroke="#3f3f46" stroke-width="1.5" fill="none">
+    <path d="M370 410H560"/>
+    <path d="M430 390H520M460 370H500"/>
+  </g>
+  <g fill="#18181b" stroke="#52525b">
+    <rect x="560" y="380" width="70" height="44" rx="6" stroke-width="1.5"/>
+    <rect x="650" y="372" width="80" height="52" rx="6" stroke="#4ade80" stroke-width="1.5"/>
+  </g>
+  <path d="M730 400H860" stroke="#4ade80" stroke-width="1.5" fill="none"/>
+  <g fill="#18181b" stroke="#3f3f46" stroke-width="1.5">
+    <rect x="980" y="180" width="120" height="70" rx="8"/>
+    <rect x="1180" y="160" width="130" height="70" rx="8"/>
+    <rect x="1360" y="220" width="110" height="64" rx="8"/>
+    <rect x="1000" y="620" width="130" height="70" rx="8"/>
+    <rect x="1220" y="640" width="120" height="68" rx="8"/>
+    <rect x="1380" y="560" width="110" height="64" rx="8"/>
+  </g>
+  <g fill="#18181b" stroke="#fb923c" stroke-width="1.5">
+    <rect x="1140" y="300" width="100" height="56" rx="8"/>
+    <rect x="1320" y="400" width="110" height="56" rx="8"/>
+    <rect x="1080" y="500" width="100" height="56" rx="8"/>
+  </g>
+  <g fill="#18181b" stroke="#4ade80" stroke-width="2">
+    <rect x="1120" y="390" width="160" height="100" rx="10"/>
+  </g>
+  <g stroke="#3f3f46" stroke-width="1.25" fill="none">
+    <path d="M1040 250H1180M1310 230H1360M1065 620V500M1280 640V456M1200 356V390M1430 456V284M1180 556H1220"/>
+  </g>
+  <g stroke="#fb923c" stroke-width="1.25" fill="none">
+    <path d="M1190 356V390M1375 400V490M1130 500V490"/>
+  </g>
+</svg>

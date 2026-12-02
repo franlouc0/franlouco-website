@@ -5,7 +5,7 @@ import { flushSync } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
 import { ChevronDown } from "lucide-react";
-import { IconArrowsShuffle, IconBrandGithub, IconBrandLinkedin, IconBriefcase, IconNews } from "@tabler/icons-react";
+import { IconArrowsShuffle, IconBrandGithub, IconBrandLinkedin, IconBrandX, IconBriefcase, IconNews } from "@tabler/icons-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { ExperienceSection } from "@/components/experience-section";
 import { FeaturedArticlesSection } from "@/components/featured-articles-section";
@@ -29,6 +29,14 @@ const projects = [
     image: "/grid/grid-redcross.png", 
     span: "row-span-1",
     href: "/articles/imagining-ai-powered-fundraising-nonprofits"
+  },
+  {
+    id: 18,
+    title: "The Hidden Cost of Building Features Nobody Needs",
+    description: "Why building a feature is only the beginning of its cost, and how product leaders can make better development decisions.",
+    image: "/grid/grid-feature-cost.png",
+    span: "row-span-1",
+    href: "/articles/the-hidden-cost-of-building-features-nobody-needs"
   },
   {
     id: 17,
@@ -147,7 +155,7 @@ type Project = (typeof projects)[number];
 type ProjectKind = "article" | "work" | "soon";
 type SortMode = "default" | "work" | "article";
 
-const FEATURED_ARTICLE_IDS = new Set([2, 10, 11, 13, 14, 15, 16, 17]);
+const FEATURED_ARTICLE_IDS = new Set([2, 10, 11, 13, 14, 15, 16, 17, 18]);
 
 const ORIGINAL_INDEX = new Map(projects.map((project, index) => [project.id, index]));
 
@@ -435,6 +443,12 @@ export default function Home() {
                   href="https://www.linkedin.com/in/franlouco/"
                   external
                   icon={IconBrandLinkedin}
+                />
+                <GridIconLink
+                  label="X"
+                  href="https://x.com/franagl"
+                  external
+                  icon={IconBrandX}
                 />
                 <Link
                   href="/about"

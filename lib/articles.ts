@@ -5,6 +5,7 @@ import { growthExecutionArticle } from "./article-execution";
 import { gtmOperatingSystemArticle } from "./article-gtm";
 import { businessAuditArticle } from "./article-audit";
 import { founderOperatorArticle } from "./article-operator";
+import { featureCostArticle } from "./article-features";
 
 export interface Article {
   id: string;
@@ -24,6 +25,7 @@ export interface Article {
 }
 
 export const articles: Record<string, Article> = {
+  "the-hidden-cost-of-building-features-nobody-needs": featureCostArticle,
   "why-founders-need-operators-not-just-strategists": founderOperatorArticle,
   "what-i-look-for-when-auditing-an-early-stage-technology-business": businessAuditArticle,
   "go-to-market-is-an-operating-system-not-a-presentation": gtmOperatingSystemArticle,

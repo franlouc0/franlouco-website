@@ -454,6 +454,8 @@ export default function ArticlePage({ params }: ArticlePageProps) {
                             ? "Assessing a technology business and trying to decide what deserves attention first? Let's work together."
                             : article.id === "why-founders-need-operators-not-just-strategists"
                               ? "Building a company that has a direction but needs someone who will own what happens next? Let's work together."
+                              : article.id === "the-hidden-cost-of-building-features-nobody-needs"
+                                ? "Deciding whether a feature deserves to be owned, or only looks easy to build? Let's work together."
                       : "If you'd like to explore how design, technology, and purpose can work together - or turn ideas like these into reality - I'd be happy to connect."}
               </p>
             </div>

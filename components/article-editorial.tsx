@@ -2,6 +2,24 @@ import type { ReactNode } from "react";
 import { ExecutionProgressTable, OperatingRhythmTable } from "./article-execution-tables";
 import { AuditAssessment } from "./article-audit-assessment";
 import { OperatorAssessment } from "./article-operator-assessment";
+import { FeatureAssessment } from "./article-feature-assessment";
+import {
+  FeatureAnalyticsTable,
+  FeatureCommitmentFigure,
+  FeatureCostTable,
+  FeatureDebtFigure,
+  FeatureDebtTable,
+  FeatureEnvironmentFigure,
+  FeatureEvidenceTable,
+  FeatureExampleTable,
+  FeatureFrameworkFigure,
+  FeatureMatrixFigure,
+  FeatureRecordTable,
+  FeatureRequestFigure,
+  FeatureRoadmapFigure,
+  FeatureSnapshotTable,
+  FeatureUselessFigure,
+} from "./article-feature-figures";
 import {
   FounderDependencyFigure,
   OperatorAgreementTable,
@@ -504,6 +522,38 @@ export function ArticleDirective({ kind }: { kind: string }) {
       return <OperatorMeasureTable />;
     case "figure operator-capability":
       return <OperatorCapabilityFigure />;
+    case "table feature-costs":
+      return <FeatureCostTable />;
+    case "figure feature-commitment":
+      return <FeatureCommitmentFigure />;
+    case "table feature-snapshot":
+      return <FeatureSnapshotTable />;
+    case "figure feature-useless":
+      return <FeatureUselessFigure />;
+    case "figure feature-request":
+      return <FeatureRequestFigure />;
+    case "table feature-debt":
+      return <FeatureDebtTable />;
+    case "figure feature-debt":
+      return <FeatureDebtFigure />;
+    case "figure feature-framework":
+      return <FeatureFrameworkFigure />;
+    case "feature-assessment":
+      return <FeatureAssessment />;
+    case "table feature-evidence":
+      return <FeatureEvidenceTable />;
+    case "figure feature-matrix":
+      return <FeatureMatrixFigure />;
+    case "figure feature-roadmap":
+      return <FeatureRoadmapFigure />;
+    case "table feature-analytics":
+      return <FeatureAnalyticsTable />;
+    case "table feature-example":
+      return <FeatureExampleTable />;
+    case "table feature-record":
+      return <FeatureRecordTable />;
+    case "figure feature-environments":
+      return <FeatureEnvironmentFigure />;
     default:
       if (kind.startsWith("quote ")) {
         return <ArticlePullQuote quote={kind.slice(6)} />;

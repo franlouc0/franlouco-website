@@ -14,6 +14,7 @@ const PLACEHOLDER_TITLES = [
 
 // Real articles first; remaining titles are placeholders
 const FEATURED_ARTICLE_IDS = [
+  "the-hidden-cost-of-building-features-nobody-needs",
   "why-founders-need-operators-not-just-strategists",
   "what-i-look-for-when-auditing-an-early-stage-technology-business",
   "go-to-market-is-an-operating-system-not-a-presentation",
