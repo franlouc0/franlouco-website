@@ -214,6 +214,11 @@ export default function AboutPage() {
           </h2>
           <ul className="mt-4 space-y-2 text-sm">
             <li>
+              <Link href="/articles/ai-made-building-easier-distribution-is-still-hard" className={linkClass}>
+                AI Made Building Easier. Distribution Is Still Hard.
+              </Link>
+            </li>
+            <li>
               <Link href="/articles/the-hidden-cost-of-building-features-nobody-needs" className={linkClass}>
                 The Hidden Cost of Building Features Nobody Needs
               </Link>

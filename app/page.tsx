@@ -31,6 +31,14 @@ const projects = [
     href: "/articles/imagining-ai-powered-fundraising-nonprofits"
   },
   {
+    id: 19,
+    title: "AI Made Building Easier. Distribution Is Still Hard.",
+    description: "Why AI-assisted development changes what founders can build, but not the commercial challenge of finding customers.",
+    image: "/grid/grid-distribution.png",
+    span: "row-span-1",
+    href: "/articles/ai-made-building-easier-distribution-is-still-hard"
+  },
+  {
     id: 18,
     title: "The Hidden Cost of Building Features Nobody Needs",
     description: "Why building a feature is only the beginning of its cost, and how product leaders can make better development decisions.",
@@ -155,7 +163,7 @@ type Project = (typeof projects)[number];
 type ProjectKind = "article" | "work" | "soon";
 type SortMode = "default" | "work" | "article";
 
-const FEATURED_ARTICLE_IDS = new Set([2, 10, 11, 13, 14, 15, 16, 17, 18]);
+const FEATURED_ARTICLE_IDS = new Set([2, 10, 11, 13, 14, 15, 16, 17, 18, 19]);
 
 const ORIGINAL_INDEX = new Map(projects.map((project, index) => [project.id, index]));
 

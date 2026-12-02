@@ -6,6 +6,7 @@ import { gtmOperatingSystemArticle } from "./article-gtm";
 import { businessAuditArticle } from "./article-audit";
 import { founderOperatorArticle } from "./article-operator";
 import { featureCostArticle } from "./article-features";
+import { distributionArticle } from "./article-distribution";
 
 export interface Article {
   id: string;
@@ -25,6 +26,7 @@ export interface Article {
 }
 
 export const articles: Record<string, Article> = {
+  "ai-made-building-easier-distribution-is-still-hard": distributionArticle,
   "the-hidden-cost-of-building-features-nobody-needs": featureCostArticle,
   "why-founders-need-operators-not-just-strategists": founderOperatorArticle,
   "what-i-look-for-when-auditing-an-early-stage-technology-business": businessAuditArticle,

@@ -21,6 +21,17 @@ import {
   FeatureUselessFigure,
 } from "./article-feature-figures";
 import {
+  BuildDistributionImbalanceFigure,
+  BuildDistributionMatrixFigure,
+  CommercialEvidenceFigure,
+  DistributionEvidenceFigure,
+  DistributionModelsTable,
+  DistributionReadinessFigure,
+  DistributionValidationFigure,
+} from "./article-distribution-figures";
+
+import { DistributionAssessment } from "./article-distribution-assessment";
+import {
   FounderDependencyFigure,
   OperatorAgreementTable,
   OperatorCapabilityFigure,
@@ -554,6 +565,22 @@ export function ArticleDirective({ kind }: { kind: string }) {
       return <FeatureRecordTable />;
     case "figure feature-environments":
       return <FeatureEnvironmentFigure />;
+    case "figure distribution-evidence":
+      return <DistributionEvidenceFigure />;
+    case "figure distribution-signals":
+      return <CommercialEvidenceFigure />;
+    case "figure distribution-readiness":
+      return <DistributionReadinessFigure />;
+    case "table distribution-models":
+      return <DistributionModelsTable />;
+    case "figure distribution-imbalance":
+      return <BuildDistributionImbalanceFigure />;
+    case "figure distribution-matrix":
+      return <BuildDistributionMatrixFigure />;
+    case "figure distribution-validation":
+      return <DistributionValidationFigure />;
+    case "distribution-assessment":
+      return <DistributionAssessment />;
     default:
       if (kind.startsWith("quote ")) {
         return <ArticlePullQuote quote={kind.slice(6)} />;
