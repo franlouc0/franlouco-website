@@ -136,7 +136,7 @@ export function OperatorModesFigure() {
       title="The three operating modes of an executive"
       description="Three complementary modes around an executive operator: Builder creates a missing capability, Coordinator connects existing capabilities, and Multiplier develops the team's ability to own the work. They are not career stages and none is always superior."
       caption="Adapt the operating mode to the business need."
-      note="Original proposed executive operating model by Francisco Lourenço. The modes are complementary and may be used simultaneously."
+      note="Original proposed executive operating model. The modes are complementary and may be used simultaneously."
     >
       <div className="grid gap-3 sm:grid-cols-3">
         <div className={`${card} border-green-400 sm:col-span-3`}>

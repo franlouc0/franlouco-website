@@ -71,7 +71,7 @@ export function FeatureCommitmentFigure() {
       title="The Total Feature Commitment"
       description="Implementation is shown as one layer. Six continuing responsibilities sit with it: maintenance, product complexity, operational support, coordination, opportunity cost, and removal or replacement. The blocks are not drawn to scale."
       caption="Implementation is only one part of feature ownership."
-      note="Proposed conceptual model by Francisco Lourenço. The dimensions are not proportional financial estimates and should not be added together without a consistent measurement basis."
+      note="Proposed conceptual model. The dimensions are not proportional financial estimates and should not be added together without a consistent measurement basis."
     >
       <div className={`${card} border-green-400`}>
         <p className="text-[11px] font-semibold uppercase tracking-wide text-green-700 dark:text-green-400">Initial implementation</p>
@@ -204,7 +204,7 @@ export function FeatureFrameworkFigure() {
       title="The Feature Commitment Framework"
       description="Seven qualitative considerations before a production commitment: problem, evidence, outcome, alternatives, total commitment, strategic fit and review criteria. The decision may be to build, test, defer or decline. There is no score."
       caption="Evaluate a feature as a continuing business commitment before introducing it into production."
-      note="Proposed qualitative framework by Francisco Lourenço. Different product decisions require different levels of scrutiny."
+      note="Proposed qualitative framework. Different product decisions require different levels of scrutiny."
     >
       <ol className="grid gap-2 sm:grid-cols-2">
         {framework.map(([name, question], index) => (

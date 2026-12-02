@@ -53,5 +53,5 @@ export function generateArticleDescription(content: string, title: string): stri
   }
   
   // Last resort: generic description
-  return `Read ${title} by Francisco Lourenço. Article about product, growth, and Web3.`;
+  return `Read ${title}. Article about product, growth, and Web3.`;
 }

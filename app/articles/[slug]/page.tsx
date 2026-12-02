@@ -425,15 +425,6 @@ export default function ArticlePage({ params }: ArticlePageProps) {
           <div className="lg:hidden mb-6">
             <ArticleInfoCard article={article} variant="mobile" />
           </div>
-          <p className="mb-6 text-sm text-zinc-500 dark:text-zinc-400">
-            By{" "}
-            <Link
-              href="/about"
-              className="font-medium text-green-700 underline decoration-green-400 underline-offset-2 dark:text-green-400"
-            >
-              Francisco Lourenço
-            </Link>
-          </p>
           <ArticleView article={article} showHeader={false} />
 
           {/* Summary / CTA - same as featured work pages */}

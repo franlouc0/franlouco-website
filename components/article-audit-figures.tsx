@@ -139,7 +139,7 @@ export function AuditFrameworkFigure() {
       title="The Eight-Dimension Business Audit Framework"
       description="Eight connected dimensions around the business operating condition: market and customer, product value, positioning, commercial model, distribution, activation and retention, operations, and measurement. They are not isolated departmental scores."
       caption="Eight dimensions. One connected business assessment."
-      note="Original proposed methodology by Francisco Lourenço. The dimensions influence one another and should not be interpreted as isolated departmental scores."
+      note="Original proposed methodology. The dimensions influence one another and should not be interpreted as isolated departmental scores."
     >
       <div className="grid gap-3 sm:grid-cols-3 sm:grid-rows-3">
         <div className={`${card} order-first border-green-400 bg-green-400/10 sm:col-start-2 sm:row-start-2`}>
