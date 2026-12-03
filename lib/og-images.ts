@@ -37,7 +37,10 @@ const ARTICLE_THEME_IMAGES: Record<string, ArticleThemeImages> = {
   "from-cmo-to-coo-connecting-strategy-with-business-execution": themePair("grid-cmo-coo"),
   "building-a-growth-function-from-zero": themePair("grid-growth-function"),
   "your-startup-probably-doesnt-need-more-marketing": themePair("grid-marketing-investment"),
-  "why-partnerships-should-be-a-product-strategy": themePair("grid-partnerships"),
+  "why-partnerships-should-be-a-product-strategy": {
+    light: "/grid/grid-partnerships-light.jpg",
+    dark: "/grid/grid-partnerships-dark.jpg",
+  },
   "what-building-and-monetising-a-solo-product-taught-me": {
     light: "/grid/grid-solo-product-light.jpg",
     dark: "/grid/grid-solo-product-dark.jpg",
