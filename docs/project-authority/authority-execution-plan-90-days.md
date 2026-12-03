@@ -12,10 +12,10 @@ The source evidence is `competitive-visibility-audit-v1.md`. Original baseline r
 | --- | --- | --- |
 | Professional profile consistency | PA-007, PA-014, EA-001, EA-002, EA-003, EA-008 | Confirm the live LinkedIn list and the GitHub facts before any edit. Do not rewrite a role from an AI answer. |
 | Website retrieval investigation | PA-017, PA-015 | Include the 2 December audit retrieval failure in the 8 December review. Do not change crawler policy, DNS, firewall settings, or application code from this plan. |
-| Executive media kit | EA-014 | A factual kit of dated roles and links. No new claims. |
-| Historical reference verification | EA-018, PA-008 | Check the pages already listed. Keep historical titles dated. |
+| Executive media kit | EA-014 | Ready for preparation from documented claims. A factual kit of dated roles and links. No new claims. Not written in PA-008. |
+| Historical reference verification | EA-018, PA-008 | Initial pass complete. Outstanding pages stay open. Keep historical titles dated. |
 | Ten relevant external contacts | New activity, not yet a named list | A research list only. Sending the ten is not authorised by this file. |
-| Four LinkedIn editorial posts | EA-019 | Drafts only until the owner chooses to publish. |
+| Four LinkedIn editorial posts | EA-019 | Ready for planning. Drafts only until the owner chooses to publish. |
 
 ## First 60 days
 
@@ -43,7 +43,7 @@ Baselines are recorded only where a record already exists. A missing baseline is
 
 | KPI | Baseline on 2 December 2026 | Proposal |
 | --- | --- | --- |
-| Verified external source inventory | 15 rows in `data/third-party-reference-inventory.csv`, R-001 to R-015. Inventory size is not a quality score. | Keep adding a row only after the URL is opened and classified. |
+| Verified external source inventory | 29 rows in `data/third-party-reference-inventory.csv`, R-001 to R-029. Independent editorial count: 0. Inventory size is not a quality score. | Keep adding a row only after the URL is classified. Indexed-only rows stay marked as indexed-only. |
 | New external publications | Not established as a monthly series. | Aim, inside 90 days: two. |
 | Podcast appearances | Not established. No verified appearance URL. | Aim: one. Three proposals sit in the 60-day block. |
 | Speaking and mentoring engagements | Not established. | Aim: one. |
@@ -62,4 +62,4 @@ Secondary research names from the original brief stay queued behind the primary 
 
 The priority LinkedIn and GitHub implementation is owner-confirmed. It is not a commitment that the 30-day profile row above has been publicly re-verified. Skills optimisation, the historical GitHub account, the www repository website field, and the X IBC badge stay deferred. Contra is out of scope.
 
-The next sequence, still without outreach, is PA-008, then EA-014, then EA-019. PA-015 and PA-017 remain the 8 December 2026 review. PA-010 stays a proposal. Profile improvements are not inferred to have changed the benchmark rates in the table above.
+PA-008's initial verification and expansion pass is complete. Detailed outstanding verification remains open. EA-014 is ready for preparation. EA-019 is ready for planning. PA-015 and PA-017 remain the 8 December 2026 review. PA-010 is ready for external authority acquisition planning and is still not outreach. Profile improvements and the new reference rows are not inferred to have changed the benchmark rates in the table above.

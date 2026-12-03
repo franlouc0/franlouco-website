@@ -16,6 +16,8 @@ Start with [status.md](status.md).
 | [professional-entity-audit.md](professional-entity-audit.md) | Where public profiles disagree, plus the 2 December profile sprint |
 | [professional-entity-consistency-audit-v1.md](professional-entity-consistency-audit-v1.md) | PA-007 and PA-014 consistency sprint, 2 December 2026 |
 | [profile-implementation-log-2026-12-02.md](profile-implementation-log-2026-12-02.md) | What the owner changed, and what stayed open |
+| [external-reference-verification-v1.md](external-reference-verification-v1.md) | PA-008 public-source pass, 2 December 2026. 29 reference records. Not a benchmark update. |
+| [professional-evidence-matrix.md](professional-evidence-matrix.md) | Claim-level external evidence for a future media kit. The kit was not written. |
 | [authority-gap-analysis.md](authority-gap-analysis.md) | The six pillars, scored only where evidence exists |
 | [external-authority-roadmap.md](external-authority-roadmap.md) | Actions that follow from sources already found |
 | [measurement-framework.md](measurement-framework.md) | Metric definitions |
@@ -26,4 +28,4 @@ Start with [status.md](status.md).
 | [../seo-geo-aeo.md](../seo-geo-aeo.md) | Implementation rules from Phases 1 and 2 |
 | [../ai-visibility-benchmark.csv](../ai-visibility-benchmark.csv) | AI tests. 63 rows and 36 unique query texts. AV-001 to AV-030 are untested. The baseline has 30 observations. CTRL-01, CTRL-02, and CTRL-03 are separate. |
 
-`data/` holds inventories from the 1 December 2026 audit, including `indexing-baseline.csv`, the 2 December 2026 competitive source inventory, and `professional-profile-inventory.csv` for the profile sprint. Do not fill a blank cell with zero. Do not treat an uninspected URL as not indexed. The next indexing review is 8 December 2026. The baseline reports are unchanged. An audit retrieval failure on 2 December 2026 is outside the six-query benchmark. Profile edits are not benchmark observations.
+`data/` holds inventories from the 1 December 2026 audit, including `indexing-baseline.csv`, the 2 December 2026 competitive source inventory, `professional-profile-inventory.csv` for the profile sprint, and the PA-008 reference inventory of 29 rows. Do not fill a blank cell with zero. Do not treat an uninspected URL as not indexed. The next indexing review is 8 December 2026. The baseline reports are unchanged. An audit retrieval failure on 2 December 2026 is outside the six-query benchmark. Profile edits are not benchmark observations. Reference rows are not AI observations.

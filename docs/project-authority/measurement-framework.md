@@ -53,7 +53,7 @@ Count a reference only when it is in `data/third-party-reference-inventory.csv` 
 - New mentions: first seen during the month.
 - Interviews, conferences, podcasts, backlinks: only with a public URL. A product screen that says "No data available" is Not available. It is not a count of zero backlinks.
 
-On 1 December 2026 the independent editorial count from this audit was recorded as 1 (Astronaut Capital / Medium, 14 April 2021). That sentence remains in the baseline report. On 2 December 2026 the same article was reclassified as investor or commercial partner coverage. It is not independent journalism. The current independent editorial count in `data/third-party-reference-inventory.csv` is 0. The inventory has 15 rows, R-001 to R-015. Row count is not a quality score.
+On 1 December 2026 the independent editorial count from this audit was recorded as 1 (Astronaut Capital / Medium, 14 April 2021). That sentence remains in the baseline report. On 2 December 2026 the same article was reclassified as investor or commercial partner coverage. It is not independent journalism. The PA-008 pass the same day expanded the inventory to 29 rows, R-001 to R-029, and did not add an independent editorial row. The current independent editorial count is 0. That zero is not proof that no such coverage exists. Row count is not a quality score. GRACE-2025-XI is one event, not five.
 
 The 2 December LinkedIn, GitHub, and X profile sprint is not a new external publication and is not a change to these baselines. Three LinkedIn Featured previews, for the homepage, the growth-strategy article, and the Useless Ads case study, are positive social-sharing observations. They are not a LinkedIn post series, not a fresh HTTP retrieval, and not indexing or AI retrieval. Featured links do not turn the LinkedIn editorial baseline into a rate.
 
@@ -63,7 +63,7 @@ Definitions for the 90-day proposal. A baseline is stated only where the record 
 
 | KPI | Baseline | Boundary |
 | --- | --- | --- |
-| Verified external source inventory | 15 rows on 2 December 2026. Independent editorial: 0 after the reclassification. Investor or commercial partner: 1. | Add a row only with a URL, a class, and a verification date. |
+| Verified external source inventory | 29 rows on 2 December 2026, R-001 to R-029. Independent editorial: 0. Investor or commercial partner: 1. Page or document text retrieved in the PA-008 pass: 11. Indexed only: 11. | Add a row only with a URL, a class, and a verification date. Do not add a regional or translated copy as a new row. |
 | New external publications | Not established as a monthly series. | A pitch is not a publication. |
 | Podcast appearances | Not established. No verified appearance URL. | Publisher-reported counts from other people are not this baseline. |
 | Speaking and mentoring engagements | Not established. | A directory profile is not an engagement. |
