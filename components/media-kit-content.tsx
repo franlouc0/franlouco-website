@@ -39,9 +39,9 @@ export function MediaKitContent() {
   const questionText = questions.map((question, index) => `${index + 1}. ${question}`).join("\n");
 
   return (
-    <div className="mx-auto max-w-3xl">
+    <div>
       <header className="mt-8">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-500">Press and professional resources</p>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-600 dark:text-zinc-400">Press and professional resources</p>
         <div className="mt-4 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_180px]">
           <div>
             <h1 className="text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-zinc-50">Media Kit</h1>
@@ -164,7 +164,7 @@ export function MediaKitContent() {
               <span className="block p-4">
                 <span className="block text-sm font-semibold text-zinc-950 dark:text-zinc-50">{article.title}</span>
                 <span className="mt-2 block text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{article.description}</span>
-                <span className="mt-2 block text-xs text-zinc-500">{article.date} · {article.minutes} min read</span>
+                <span className="mt-2 block text-xs text-zinc-600 dark:text-zinc-400">{article.date} · {article.minutes} min read</span>
               </span>
             </Link>
           ))}
@@ -212,7 +212,7 @@ export function MediaKitContent() {
                 {item.links.map((link) => (
                   <li key={link.href}>
                     <TrackedExternalLink href={link.href} publisherSlug={link.slug} referenceType={link.type}>{link.title}</TrackedExternalLink>
-                    <span className="text-zinc-500"> · {link.type}</span>
+                    <span className="text-zinc-600 dark:text-zinc-400"> · {link.type}</span>
                   </li>
                 ))}
               </ul>

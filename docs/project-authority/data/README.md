@@ -16,7 +16,7 @@ Search rows in `search-visibility-baseline.csv` come from the web index availabl
 
 `external-authority-opportunities.csv` runs EA-001 to EA-027. Farol GTM, GrowthMentor, Founder Institute, and startup ecosystem events stay inside EA-012. External guest articles stay inside EA-010. TrustMRR and the Useless Ads domain observation stay on EA-013. EA-021 to EA-027 are research candidates from PA-008. They are not invitations. EA-001 priority implementation is owner-confirmed and not re-fetched. EA-007, Contra, is out of scope. EA-014 biographies were owner-approved on 3 December 2026. `/media` is implemented locally and is not deployed. The PDF and downloadable photography remain open. Claim approval is in `media-kit-claims.csv`. Held metrics MK-020 to MK-028 stay out of public headlines. EA-019 is ready for planning. No outreach is authorised.
 
-`media-kit-claims.csv` is the EA-014 claim register, reviewed 3 December 2026. It does not add a reference row or an opportunity row. Held metrics stay out of public headlines. Owner approval of the biographies is pending.
+`media-kit-claims.csv` is the EA-014 claim register, reviewed 3 December 2026. It does not add a reference row or an opportunity row. Held metrics stay out of public headlines. The biographies are owner-approved. `/media` passed local QA and is not deployed.
 
 `professional-profile-inventory.csv` is the 2 December 2026 PA-007 and PA-014 row record, PP-001 to PP-019. Owner screenshots are not a fresh public retrieval. Deferred rows are not completed work.
 

@@ -21,10 +21,10 @@ export function MediaKitShell({ children }: { children: React.ReactNode }) {
       <MediaKitViewEvent />
       <main className="flex min-h-screen flex-col bg-zinc-50 text-zinc-950 dark:bg-zinc-950 dark:text-zinc-50 lg:h-screen lg:flex-row lg:overflow-hidden">
         <SiteSidebar onContact={openContact} />
-        <article className="min-w-0 flex-1 overflow-y-auto px-6 pb-16 pt-6 lg:p-8">
+        <article className="min-w-0 flex-1 overflow-y-auto px-6 pb-6 pt-6 lg:p-8">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-md border border-zinc-200 bg-white px-3 py-2 text-xs text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50"
+            className="inline-flex items-center gap-2 rounded-md border border-white/20 bg-white/90 px-3 py-2 text-xs text-zinc-900 shadow-lg backdrop-blur-sm transition-all hover:bg-white dark:border-zinc-700/50 dark:bg-zinc-900/90 dark:text-zinc-50 dark:hover:bg-zinc-900"
           >
             <ArrowLeft className="h-3 w-3" />
             Back

@@ -59,12 +59,16 @@ export function CopyTextButton({
       <button
         type="button"
         onClick={copy}
-        className="rounded-md border border-zinc-300 px-3 py-1.5 text-sm text-zinc-800 hover:border-green-400 dark:border-zinc-700 dark:text-zinc-100"
+        className="rounded-md border border-zinc-300 px-3 py-1.5 text-sm text-zinc-800 hover:border-green-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-400 dark:border-zinc-700 dark:text-zinc-100"
       >
         {state === "copied" ? "Copied" : idleLabel}
       </button>
       <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400" aria-live="polite">
-        {state === "failed" ? "Copying was not available. Select the text below instead." : ""}
+        {state === "copied"
+          ? "Copied."
+          : state === "failed"
+            ? "Copying was not available. Select the text below instead."
+            : ""}
       </p>
     </div>
   );
