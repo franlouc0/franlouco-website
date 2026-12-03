@@ -31,6 +31,14 @@ const projects = [
     href: "/articles/imagining-ai-powered-fundraising-nonprofits"
   },
   {
+    id: 25,
+    title: "Why Partnerships Should Be a Product Strategy",
+    description: "The strongest technology partnerships do more than generate visibility. They change what products enable customers to achieve.",
+    image: "/grid/grid-partnerships.png",
+    span: "row-span-1",
+    href: "/articles/why-partnerships-should-be-a-product-strategy"
+  },
+  {
     id: 24,
     title: "Your Startup Probably Doesn't Need More Marketing",
     description: "More marketing is not always the answer. A practical executive approach to identifying growth constraints and deciding where the next commercial investment belongs.",
@@ -203,7 +211,7 @@ type Project = (typeof projects)[number];
 type ProjectKind = "article" | "work" | "soon";
 type SortMode = "default" | "work" | "article";
 
-const FEATURED_ARTICLE_IDS = new Set([2, 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]);
+const FEATURED_ARTICLE_IDS = new Set([2, 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]);
 
 const ORIGINAL_INDEX = new Map(projects.map((project, index) => [project.id, index]));
 

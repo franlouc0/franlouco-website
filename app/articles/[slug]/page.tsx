@@ -16,6 +16,8 @@ import { calculateReadingTime } from "@/lib/article-utils";
 import type { Article } from "@/lib/articles";
 
 const ARTICLE_CONTACT_COPY: Record<string, string> = {
+  "why-partnerships-should-be-a-product-strategy":
+    "Deciding whether an external relationship should change the product, or only help distribute it? Let's work together.",
   "your-startup-probably-doesnt-need-more-marketing":
     "Deciding whether the next investment should be more marketing, or something the business needs more? Let's work together.",
   "building-a-growth-function-from-zero":

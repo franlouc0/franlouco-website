@@ -12,6 +12,7 @@ import { intersectionArticle } from "./article-intersection";
 import { cmoToCooArticle } from "./article-cmo-coo";
 import { growthFunctionArticle } from "./article-growth-function";
 import { marketingInvestmentArticle } from "./article-marketing-investment";
+import { partnershipsArticle } from "./article-partnerships";
 
 export interface Article {
   id: string;
@@ -31,6 +32,7 @@ export interface Article {
 }
 
 export const articles: Record<string, Article> = {
+  "why-partnerships-should-be-a-product-strategy": partnershipsArticle,
   "your-startup-probably-doesnt-need-more-marketing": marketingInvestmentArticle,
   "building-a-growth-function-from-zero": growthFunctionArticle,
   "from-cmo-to-coo-connecting-strategy-with-business-execution": cmoToCooArticle,

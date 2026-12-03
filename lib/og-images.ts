@@ -29,6 +29,7 @@ const ARTICLE_GRID_IMAGES: Record<string, string> = {
   "from-cmo-to-coo-connecting-strategy-with-business-execution": "/grid/grid-cmo-coo.png",
   "building-a-growth-function-from-zero": "/grid/grid-growth-function.png",
   "your-startup-probably-doesnt-need-more-marketing": "/grid/grid-marketing-investment.png",
+  "why-partnerships-should-be-a-product-strategy": "/grid/grid-partnerships.png",
 };
 
 /** Base URL for dynamic OG image (grid + logo overlay). */

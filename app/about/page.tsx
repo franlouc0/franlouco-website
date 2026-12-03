@@ -214,6 +214,11 @@ export default function AboutPage() {
           </h2>
           <ul className="mt-4 space-y-2 text-sm">
             <li>
+              <Link href="/articles/why-partnerships-should-be-a-product-strategy" className={linkClass}>
+                Why Partnerships Should Be a Product Strategy
+              </Link>
+            </li>
+            <li>
               <Link href="/articles/your-startup-probably-doesnt-need-more-marketing" className={linkClass}>
                 Your Startup Probably Doesn&apos;t Need More Marketing
               </Link>

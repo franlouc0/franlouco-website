@@ -12,7 +12,7 @@ export const distributionArticle: Article = {
   ogDescription:
     "A founder and technology executive's perspective on AI-assisted development, commercial validation and the challenge of establishing repeatable customer acquisition.",
   date: "2026-12-02",
-  updated: "2026-12-02",
+  updated: "2026-12-03",
   author: "Francisco Lourenço",
   category: "AI, Product & Growth",
   language: "en-GB",
@@ -113,7 +113,7 @@ On Useless Ads, recorded views were attention inside the product. Clicks were a 
 
 The product changes the route. A self-service tool, developer infrastructure, enterprise software and a marketplace do not ask the customer to do the same work, so they cannot share a distribution plan. Acquiring one side of a marketplace does not create the value if the other side cannot support a useful interaction.
 
-BEPRO Network is where this stopped being abstract for me. Commercial development and partnerships depended on whether developers could actually use the infrastructure: documentation, implementation examples, integration support, reliability, a clear use case. Those resources are product and distribution at the same time. The case is [Scaling protocol adoption through partnerships, not hype](/work/scaling-sales-partnerships-blockchain). I am not adding adoption or revenue figures the record does not contain.
+BEPRO Network is where this stopped being abstract for me. Commercial development and partnerships depended on whether developers could actually use the infrastructure: documentation, implementation examples, integration support, reliability, a clear use case. Those resources are product and distribution at the same time. The case is [Scaling protocol adoption through partnerships, not hype](/work/scaling-sales-partnerships-blockchain). I am not adding adoption or revenue figures the record does not contain. When the relationship changes what the product enables, rather than only who can find it, that is a product decision. I go further on that distinction in [Why Partnerships Should Be a Product Strategy](/articles/why-partnerships-should-be-a-product-strategy).
 
 Coompass made the two-sided version obvious. Marketplace development only produced commercial value when companies and nonprofit organisations could find a useful interaction, not when one side had been recruited in isolation. I contributed through that marketplace work. I am not a founder of Coompass. The published early ecosystem account is [How we achieved 166% MoM NGO growth in an ESG marketplace](/work/how-we-achieved-166-mom-ngo-growth). I am not treating those early figures as a mature marketplace, or as profit.
 

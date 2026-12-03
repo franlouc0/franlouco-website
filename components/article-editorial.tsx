@@ -111,6 +111,20 @@ import {
 } from "./article-marketing-investment-figures";
 import { MarginalMarketingInvestmentCalculator, MarketingInvestmentReadinessAssessment } from "./article-marketing-investment-tools";
 import {
+  BuildBuyPartnerModel,
+  IndirectPartnerDependency,
+  JointValueCreationFramework,
+  PartnerDependencyModel,
+  PartnershipBusinessModels,
+  PartnershipCommercialModel,
+  PartnershipRelationshipConditions,
+  PartnershipSensitivityFigure,
+  PartnershipValueIntegrationFramework,
+  PartnershipValueSpectrum,
+  ProductPartnershipFitMatrix,
+} from "./article-partnership-figures";
+import { PartnershipApplicabilityAssessment, PartnershipCommercialContributionCalculator } from "./article-partnership-tools";
+import {
   FounderDependencyFigure,
   OperatorAgreementTable,
   OperatorCapabilityFigure,
@@ -808,6 +822,32 @@ export function ArticleDirective({ kind }: { kind: string }) {
       return <MarketingInvestmentReadinessAssessment />;
     case "growth-marginal-calculator":
       return <MarginalMarketingInvestmentCalculator />;
+    case "figure ps-spectrum":
+      return <PartnershipValueSpectrum />;
+    case "figure ps-matrix":
+      return <ProductPartnershipFitMatrix />;
+    case "figure ps-build":
+      return <BuildBuyPartnerModel />;
+    case "figure ps-integration":
+      return <PartnershipValueIntegrationFramework />;
+    case "figure ps-joint":
+      return <JointValueCreationFramework />;
+    case "figure ps-dependency":
+      return <PartnerDependencyModel />;
+    case "figure ps-indirect":
+      return <IndirectPartnerDependency />;
+    case "figure ps-commercial":
+      return <PartnershipCommercialModel />;
+    case "figure ps-sensitivity":
+      return <PartnershipSensitivityFigure />;
+    case "figure ps-models":
+      return <PartnershipBusinessModels />;
+    case "figure ps-conditions":
+      return <PartnershipRelationshipConditions />;
+    case "partnership-assessment":
+      return <PartnershipApplicabilityAssessment />;
+    case "partnership-calculator":
+      return <PartnershipCommercialContributionCalculator />;
     default:
       if (kind.startsWith("quote ")) {
         return <ArticlePullQuote quote={kind.slice(6)} />;

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="psTitle psDesc">
+  <title id="psTitle">Two technology systems connected through a shared product mechanism</title>
+  <desc id="psDesc">A green product system on the left and a steel-blue complementary system on the right meet in a central mechanism that produces a combined customer capability.</desc>
+  <rect width="1600" height="900" fill="#09090b"/>
+  <g stroke="#27272a" stroke-width="1" fill="none">
+    <path d="M0 150H1600M0 300H1600M0 450H1600M0 600H1600M0 750H1600M160 0V900M320 0V900M480 0V900M640 0V900M800 0V900M960 0V900M1120 0V900M1280 0V900M1440 0V900"/>
+  </g>
+  <g fill="none" stroke="#4ade80" stroke-width="1.25">
+    <path d="M180 280H420M160 360H400M200 440H430M150 520H390"/>
+  </g>
+  <g fill="#18181b" stroke="#4ade80" stroke-width="1.5">
+    <rect x="170" y="250" width="70" height="40" rx="6"/>
+    <rect x="280" y="330" width="90" height="36" rx="6"/>
+    <rect x="190" y="420" width="60" height="48" rx="6"/>
+    <rect x="300" y="500" width="80" height="32" rx="6"/>
+  </g>
+  <g fill="none" stroke="#7dd3fc" stroke-width="1.25">
+    <path d="M1180 280H1420M1160 360H1400M1200 440H1430M1150 520H1390"/>
+  </g>
+  <g fill="#18181b" stroke="#7dd3fc" stroke-width="1.5">
+    <rect x="1220" y="250" width="80" height="36" rx="6"/>
+    <rect x="1340" y="330" width="64" height="44" rx="6"/>
+    <rect x="1200" y="430" width="90" height="32" rx="6"/>
+    <rect x="1320" y="510" width="70" height="40" rx="6"/>
+  </g>
+  <g fill="none" stroke="#4ade80" stroke-width="1.5">
+    <path d="M380 360H620M620 360H760"/>
+  </g>
+  <g fill="none" stroke="#7dd3fc" stroke-width="1.5">
+    <path d="M1220 400H980M980 400H840"/>
+  </g>
+  <g fill="#18181b" stroke="#4ade80" stroke-width="2">
+    <rect x="700" y="300" width="200" height="140" rx="10"/>
+    <path d="M760 370H840M760 410H820" stroke="#4ade80" stroke-width="1.5"/>
+    <path d="M860 370H940M860 410H900" stroke="#7dd3fc" stroke-width="1.5"/>
+  </g>
+  <g fill="#18181b" stroke="#4ade80" stroke-width="1.5">
+    <rect x="690" y="560" width="220" height="70" rx="8"/>
+  </g>
+  <path d="M800 440V560" fill="none" stroke="#4ade80" stroke-width="1.5"/>
+  <circle cx="800" cy="560" r="4" fill="#4ade80"/>
+  <circle cx="620" cy="360" r="3" fill="#4ade80"/>
+  <circle cx="980" cy="400" r="3" fill="#7dd3fc"/>
+</svg>
