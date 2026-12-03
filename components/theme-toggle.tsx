@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
 import { IconDeviceDesktop, IconMoon, IconSun } from "@tabler/icons-react";
 
@@ -10,13 +10,17 @@ const themes = [
   { id: "system", label: "System", icon: IconDeviceDesktop },
 ] as const;
 
+function useMounted() {
+  return useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
+}
+
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useMounted();
 
   const active = mounted
     ? themes.find((item) => item.id === theme) ?? themes[0]
