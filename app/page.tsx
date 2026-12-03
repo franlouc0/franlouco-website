@@ -22,6 +22,14 @@ const projects = [
     span: "row-span-2",
     href: "/work/how-we-raised-715k-ido"
   },
+  {
+    id: 29,
+    title: "What Traditional Technology Companies Can Learn From Web3 Marketing",
+    description: "The most valuable lessons from Web3 marketing have surprisingly little to do with blockchain. They concern participation, relationships, distribution and the value customers can create together.",
+    image: "/grid/grid-web3-transfer.jpg",
+    span: "row-span-1",
+    href: "/articles/what-traditional-technology-companies-can-learn-from-web3-marketing"
+  },
   { 
     id: 2, 
     title: "Imagining AI-powered fundraising products for nonprofits", 
@@ -165,14 +173,6 @@ const projects = [
     image: "/grid/grid-community-before-token-editorial.png",
     span: "row-span-1",
     href: "/articles/building-community-before-the-token"
-  },
-  {
-    id: 29,
-    title: "What Traditional Technology Companies Can Learn From Web3 Marketing",
-    description: "The most valuable lessons from Web3 marketing have surprisingly little to do with blockchain. They concern participation, relationships, distribution and the value customers can create together.",
-    image: "/grid/grid-web3-transfer.jpg",
-    span: "row-span-1",
-    href: "/articles/what-traditional-technology-companies-can-learn-from-web3-marketing"
   },
   { 
     id: 4, 

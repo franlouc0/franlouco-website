@@ -4,6 +4,7 @@ import { getArticleById } from "@/lib/articles";
 import { SidebarList } from "@/components/sidebar-list";
 
 const FEATURED_ARTICLE_IDS = [
+  "what-traditional-technology-companies-can-learn-from-web3-marketing",
   "from-founder-to-operator-what-changes-when-you-become-responsible-for-execution",
   "what-building-and-monetising-a-solo-product-taught-me",
   "why-partnerships-should-be-a-product-strategy",
@@ -21,7 +22,6 @@ const FEATURED_ARTICLE_IDS = [
   "what-a-startup-actually-needs-from-a-cmo",
   "product-led-growth-for-web3-teams",
   "building-community-before-the-token",
-  "what-traditional-technology-companies-can-learn-from-web3-marketing",
 ] as const;
 
 const ITEMS = FEATURED_ARTICLE_IDS.map((slug) => {
