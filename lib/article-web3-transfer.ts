@@ -13,7 +13,6 @@ export const web3TransferArticle: Article = {
   author: "Francisco Lourenço",
   category: "Marketing, Growth & Technology",
   language: "en-GB",
-  sharedHeader: true,
   tags: [
     "Technology Marketing",
     "Web3 Marketing",
