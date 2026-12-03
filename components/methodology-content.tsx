@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ExecutiveDecisionFinder } from "@/components/executive-decision-finder";
 import { MethodologyContact } from "@/components/methodology-contact";
@@ -103,16 +102,6 @@ export function MethodologyContent({ query = "", domain = "all" }: { query?: str
         <p className="mt-3 text-lg text-zinc-700 dark:text-zinc-300">{METHODOLOGY_SUBTITLE}</p>
         <p className="mt-2 text-sm text-zinc-500">By Francisco Lourenço</p>
         <p className="mt-4 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">{METHODOLOGY_DEFINITION}</p>
-        <div className="relative mt-6 aspect-[16/9] overflow-hidden rounded-lg border border-zinc-200 dark:border-zinc-800">
-          <Image
-            src="/methodology/homepage.jpg"
-            alt="Five connected operating domains surrounding a central executive decision system."
-            fill
-            priority
-            sizes="(max-width: 1024px) 100vw, calc(100vw - 20rem)"
-            className="object-cover"
-          />
-        </div>
         <dl className="mt-6 grid grid-cols-3 gap-3 text-center">
           <div className="rounded-md border border-zinc-200 p-3 dark:border-zinc-800">
             <dt className="text-xs text-zinc-500">Operating domains</dt>
