@@ -31,6 +31,14 @@ const projects = [
     href: "/articles/imagining-ai-powered-fundraising-nonprofits"
   },
   {
+    id: 23,
+    title: "Building a Growth Function From Zero",
+    description: "How founders can build a growth function around the capabilities their business needs, rather than hiring according to a generic team structure.",
+    image: "/grid/grid-growth-function.png",
+    span: "row-span-1",
+    href: "/articles/building-a-growth-function-from-zero"
+  },
+  {
     id: 22,
     title: "From CMO to COO: Connecting Strategy With Business Execution",
     description: "What changes when marketing leadership expands into operational responsibility, and how broader executive judgement connects strategy with business execution.",
@@ -187,7 +195,7 @@ type Project = (typeof projects)[number];
 type ProjectKind = "article" | "work" | "soon";
 type SortMode = "default" | "work" | "article";
 
-const FEATURED_ARTICLE_IDS = new Set([2, 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]);
+const FEATURED_ARTICLE_IDS = new Set([2, 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]);
 
 const ORIGINAL_INDEX = new Map(projects.map((project, index) => [project.id, index]));
 

@@ -431,7 +431,9 @@ export default function ArticlePage({ params }: ArticlePageProps) {
           <div className="mt-12 pt-8 border-t border-zinc-200 dark:border-zinc-800 flex flex-col gap-6 lg:flex-row lg:items-center lg:gap-8">
             <div className="min-w-0 lg:w-4/5">
               <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
-                {article.id === "product-led-growth-for-web3-teams"
+                {article.id === "building-a-growth-function-from-zero"
+                  ? "Building a growth function and trying to decide which capabilities the business actually needs? Let's work together."
+                  : article.id === "product-led-growth-for-web3-teams"
                   ? "Building a product, developing an ecosystem or looking to establish a more effective growth strategy? Let's work together."
                   : article.id === "building-community-before-the-token"
                     ? "Building a Web3 product, preparing for market or developing a community-led growth strategy? Let's work together."

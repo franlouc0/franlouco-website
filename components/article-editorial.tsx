@@ -78,6 +78,24 @@ import {
 } from "./article-cmo-coo-figures";
 import { ExecutiveDecisionReview } from "./article-cmo-coo-tools";
 import {
+  ActivityCapabilityTable,
+  BusinessModelFigure,
+  CapabilityStackFigure,
+  CapabilityTable,
+  CommercialConditionsFigure,
+  DevelopmentFrameworkFigure,
+  EvaluationTable,
+  HiringConditionTable,
+  HiringSequenceFigure,
+  HypotheticalStackTable,
+  InfrastructureFigure,
+  NinetyDayFigure as GrowthFunctionNinetyDayFigure,
+  OperatingModelFigure,
+  OwnershipMatrixFigure,
+  SensitivityTable,
+} from "./article-growth-function-figures";
+import { GrowthCapabilityGapAssessment, GrowthCapabilityInvestmentCalculator } from "./article-growth-function-tools";
+import {
   FounderDependencyFigure,
   OperatorAgreementTable,
   OperatorCapabilityFigure,
@@ -713,6 +731,40 @@ export function ArticleDirective({ kind }: { kind: string }) {
       return <ContributionFigure />;
     case "decision-review":
       return <ExecutiveDecisionReview />;
+    case "figure gf-conditions":
+      return <CommercialConditionsFigure />;
+    case "figure gf-framework":
+      return <DevelopmentFrameworkFigure />;
+    case "figure gf-stack":
+      return <CapabilityStackFigure />;
+    case "table gf-stack":
+      return <CapabilityTable />;
+    case "figure gf-ownership":
+      return <OwnershipMatrixFigure />;
+    case "figure gf-hiring":
+      return <HiringSequenceFigure />;
+    case "table gf-hiring":
+      return <HiringConditionTable />;
+    case "table gf-activity":
+      return <ActivityCapabilityTable />;
+    case "figure gf-infrastructure":
+      return <InfrastructureFigure />;
+    case "figure gf-operating":
+      return <OperatingModelFigure />;
+    case "figure gf-models":
+      return <BusinessModelFigure />;
+    case "table gf-hypothetical":
+      return <HypotheticalStackTable />;
+    case "figure gf-ninety":
+      return <GrowthFunctionNinetyDayFigure />;
+    case "table gf-evaluation":
+      return <EvaluationTable />;
+    case "table gf-sensitivity":
+      return <SensitivityTable />;
+    case "growth-gap-assessment":
+      return <GrowthCapabilityGapAssessment />;
+    case "growth-cost-calculator":
+      return <GrowthCapabilityInvestmentCalculator />;
     default:
       if (kind.startsWith("quote ")) {
         return <ArticlePullQuote quote={kind.slice(6)} />;

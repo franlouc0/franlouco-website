@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="gfTitle gfDesc">
+  <title id="gfTitle">From isolated growth activities to an organised growth function</title>
+  <desc id="gfDesc">Scattered modules on the left connect through a central coordinating module to six capability modules standing on a shared foundation at the right.</desc>
+  <rect width="1600" height="900" fill="#09090b"/>
+  <g stroke="#27272a" stroke-width="1" fill="none">
+    <path d="M0 150H1600M0 300H1600M0 450H1600M0 600H1600M0 750H1600M160 0V900M320 0V900M480 0V900M640 0V900M800 0V900M960 0V900M1120 0V900M1280 0V900M1440 0V900"/>
+  </g>
+  <g fill="none" stroke="#3f3f46" stroke-width="1.25">
+    <path d="M210 250H300M180 390H260M240 520H340M150 640H250"/>
+    <path d="M360 310H430M390 470H470"/>
+  </g>
+  <g fill="#18181b" stroke="#4ade80" stroke-width="1.5">
+    <rect x="170" y="210" width="70" height="46" rx="6"/>
+    <rect x="280" y="280" width="54" height="40" rx="6"/>
+    <rect x="150" y="360" width="86" height="36" rx="6"/>
+    <rect x="300" y="430" width="48" height="52" rx="6"/>
+    <rect x="190" y="500" width="64" height="42" rx="6"/>
+    <rect x="250" y="600" width="78" height="34" rx="6"/>
+  </g>
+  <g fill="#4ade80">
+    <circle cx="430" cy="310" r="3"/>
+    <circle cx="470" cy="470" r="3"/>
+  </g>
+  <g fill="none" stroke="#4ade80" stroke-width="1.5">
+    <path d="M520 450H700M700 450L760 320M700 450L760 450M700 450L760 580"/>
+  </g>
+  <g fill="#18181b" stroke="#4ade80" stroke-width="2">
+    <rect x="620" y="370" width="160" height="160" rx="18"/>
+  </g>
+  <g fill="none" stroke="#4ade80" stroke-width="1.5">
+    <rect x="652" y="408" width="96" height="14" rx="3"/>
+    <rect x="652" y="436" width="72" height="10" rx="3"/>
+    <rect x="652" y="458" width="84" height="10" rx="3"/>
+    <rect x="652" y="480" width="48" height="10" rx="3"/>
+  </g>
+  <g fill="none" stroke="#38bdf8" stroke-width="1.25">
+    <path d="M780 450H900"/>
+    <path d="M900 450L980 250M900 450L980 390M900 450L980 530"/>
+    <path d="M1040 250H1120M1040 390H1120M1040 530H1120"/>
+    <path d="M1180 250V640M1180 390H1260M1180 530H1260"/>
+    <path d="M980 640H1400"/>
+  </g>
+  <g fill="#18181b" stroke="#38bdf8" stroke-width="1.5">
+    <rect x="980" y="210" width="150" height="80" rx="8"/>
+    <rect x="1160" y="210" width="150" height="80" rx="8"/>
+    <rect x="980" y="350" width="150" height="80" rx="8"/>
+    <rect x="1160" y="350" width="150" height="80" rx="8"/>
+    <rect x="980" y="490" width="150" height="80" rx="8"/>
+    <rect x="1160" y="490" width="150" height="80" rx="8"/>
+  </g>
+  <g fill="none" stroke="#4ade80" stroke-width="1.25">
+    <path d="M1004 242H1100M1004 262H1070M1184 242H1280M1184 262H1240"/>
+    <path d="M1004 382H1100M1004 402H1060M1184 382H1280M1184 402H1250"/>
+    <path d="M1004 522H1100M1004 542H1080M1184 522H1280M1184 542H1230"/>
+  </g>
+  <rect x="940" y="640" width="420" height="28" rx="6" fill="#18181b" stroke="#4ade80" stroke-width="1.5"/>
+  <g fill="#4ade80">
+    <circle cx="980" cy="654" r="3"/>
+    <circle cx="1150" cy="654" r="3"/>
+    <circle cx="1320" cy="654" r="3"/>
+  </g>
+</svg>

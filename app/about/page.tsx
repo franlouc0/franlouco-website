@@ -214,6 +214,11 @@ export default function AboutPage() {
           </h2>
           <ul className="mt-4 space-y-2 text-sm">
             <li>
+              <Link href="/articles/building-a-growth-function-from-zero" className={linkClass}>
+                Building a Growth Function From Zero
+              </Link>
+            </li>
+            <li>
               <Link href="/articles/from-cmo-to-coo-connecting-strategy-with-business-execution" className={linkClass}>
                 From CMO to COO: Connecting Strategy With Business Execution
               </Link>
