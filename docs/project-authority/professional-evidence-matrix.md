@@ -36,7 +36,7 @@ COO and current cross-functional operating leadership remain ahead of the extern
 
 ## Future kit
 
-EA-014 is ready for preparation. No kit was written here.
+The kit draft is [executive-media-kit-v1.md](executive-media-kit-v1.md). Claim approval is in [data/media-kit-claims.csv](data/media-kit-claims.csv). This matrix was not rewritten on 3 December 2026.
 
 Priority sources, if a later kit is requested:
 

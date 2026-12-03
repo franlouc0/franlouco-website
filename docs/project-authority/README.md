@@ -17,7 +17,11 @@ Start with [status.md](status.md).
 | [professional-entity-consistency-audit-v1.md](professional-entity-consistency-audit-v1.md) | PA-007 and PA-014 consistency sprint, 2 December 2026 |
 | [profile-implementation-log-2026-12-02.md](profile-implementation-log-2026-12-02.md) | What the owner changed, and what stayed open |
 | [external-reference-verification-v1.md](external-reference-verification-v1.md) | PA-008 public-source pass, 2 December 2026. 29 reference records. Not a benchmark update. |
-| [professional-evidence-matrix.md](professional-evidence-matrix.md) | Claim-level external evidence for a future media kit. The kit was not written. |
+| [professional-evidence-matrix.md](professional-evidence-matrix.md) | Claim-level external evidence used by the media kit. The matrix is not the kit. |
+| [executive-media-kit-v1.md](executive-media-kit-v1.md) | EA-014 content draft, 3 December 2026. Biographies are pending owner approval. |
+| [executive-one-pager-v1.md](executive-one-pager-v1.md) | One-page copy. No PDF has been produced. |
+| [media-kit-asset-inventory.md](media-kit-asset-inventory.md) | Existing public assets and missing proposed files. |
+| [media-page-implementation-spec.md](media-page-implementation-spec.md) | Future `/media` page. Not implemented. |
 | [authority-gap-analysis.md](authority-gap-analysis.md) | The six pillars, scored only where evidence exists |
 | [external-authority-roadmap.md](external-authority-roadmap.md) | Actions that follow from sources already found |
 | [measurement-framework.md](measurement-framework.md) | Metric definitions |
