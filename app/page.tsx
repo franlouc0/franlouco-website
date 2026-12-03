@@ -26,7 +26,7 @@ const projects = [
     id: 29,
     title: "What Traditional Technology Companies Can Learn From Web3 Marketing",
     description: "The most valuable lessons from Web3 marketing have surprisingly little to do with blockchain. They concern participation, relationships, distribution and the value customers can create together.",
-    image: "/grid/grid-web3-transfer.jpg",
+    image: "/grid/grid-web3-transfer-light.jpg",
     span: "row-span-1",
     href: "/articles/what-traditional-technology-companies-can-learn-from-web3-marketing"
   },

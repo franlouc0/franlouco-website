@@ -84,6 +84,10 @@ const ARTICLE_THEME_IMAGES: Record<string, ArticleThemeImages> = {
     light: "/grid/grid-founder-transition-light.jpg",
     dark: "/grid/grid-founder-transition-dark.jpg",
   },
+  "what-traditional-technology-companies-can-learn-from-web3-marketing": {
+    light: "/grid/grid-web3-transfer-light.jpg",
+    dark: "/grid/grid-web3-transfer-dark.jpg",
+  },
 };
 
 function themePair(name: string): ArticleThemeImages {
@@ -96,7 +100,6 @@ function themePair(name: string): ArticleThemeImages {
 /** Single image for shares. Dark wash matches the site default. Fundraising keeps its product image. */
 const ARTICLE_GRID_IMAGES: Record<string, string> = {
   "imagining-ai-powered-fundraising-nonprofits": "/grid/grid-redcross.png",
-  "what-traditional-technology-companies-can-learn-from-web3-marketing": "/grid/grid-web3-transfer.jpg",
   ...Object.fromEntries(
     Object.entries(ARTICLE_THEME_IMAGES).map(([id, images]) => [id, images.dark])
   ),
