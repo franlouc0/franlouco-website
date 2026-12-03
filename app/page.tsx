@@ -166,14 +166,6 @@ const projects = [
     span: "row-span-1",
     href: "/articles/building-community-before-the-token"
   },
-  {
-    id: 27,
-    title: "Treat the raise like a product launch",
-    description: "A raise can create attention. It does not, by itself, create a reason to keep using the product.",
-    image: "/grid/grid-raise-launch-editorial.png",
-    span: "row-span-1",
-    href: "/articles/treat-the-raise-like-a-product-launch"
-  },
   { 
     id: 4, 
     title: "How we achieved 166% MoM NGO growth in an ESG marketplace", 
@@ -366,7 +358,7 @@ function GridIconLink({
       >
         <Icon size={16} stroke={1.75} aria-hidden="true" />
         {badge ? (
-          <span className="absolute -right-1.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full border border-zinc-950 bg-green-400 px-1 text-[8px] font-bold leading-none text-zinc-900">
+          <span className="absolute -right-1.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full border border-transparent bg-green-400 px-1 text-[8px] font-bold leading-none text-zinc-900 dark:border-zinc-950">
             {badge}
           </span>
         ) : null}

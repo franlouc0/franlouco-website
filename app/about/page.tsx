@@ -299,11 +299,6 @@ export default function AboutPage() {
                 When Web3 makes sense, and when it does not
               </Link>
             </li>
-            <li>
-              <Link href="/articles/treat-the-raise-like-a-product-launch" className={linkClass}>
-                Treat the raise like a product launch
-              </Link>
-            </li>
           </ul>
         </section>
 

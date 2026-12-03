@@ -81,7 +81,7 @@ An e-commerce platform does not automatically transform a sales organisation. Th
 
 ## The founder's perspective changes the meaning of growth
 
-Co-founding Polkamarkets, where I was CMO from 2021 to 2023, made marketing a decision about the company's capital rather than a department's budget. We raised $715,000 in a public token launch. I have written about the operating side of that launch in [Treat the raise like a product launch](/articles/treat-the-raise-like-a-product-launch), and the case study is [How we raised $715K in an IDO without relying on hype](/work/how-we-raised-715k-ido).
+Co-founding Polkamarkets, where I was CMO from 2021 to 2023, made marketing a decision about the company's capital rather than a department's budget. We raised $715,000 in a public token launch. The case study is [How we raised $715K in an IDO without relying on hype](/work/how-we-raised-715k-ido).
 
 A campaign, in that seat, is a choice about scarce resources. Money spent on acquisition is money not spent on the product, on the people who have to support it, or on the time required to learn whether anyone will come back. Every public promise has to stay within what the product can deliver. The raise was real. It was demand for the launch and for the investment proposition. It was not, by itself, evidence of product-market fit, profitability or long-term retention. I make that distinction at more length in [Product-led growth for Web3 teams](/articles/product-led-growth-for-web3-teams).
 

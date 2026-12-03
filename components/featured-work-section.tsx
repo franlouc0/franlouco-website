@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { ChevronUp, ChevronDown } from "lucide-react";
-import { getAllWorkIds, getWorkById } from "@/lib/work";
+import { getWorkById } from "@/lib/work";
 
 interface FeaturedWorkSectionProps {}
 
@@ -20,7 +20,7 @@ const FEATURED_WORK_IDS = [
 
 export function FeaturedWorkSection({}: FeaturedWorkSectionProps = {}) {
   const [startIndex, setStartIndex] = React.useState(0);
-  const workIds = React.useMemo(() => getAllWorkIds(), []);
+  const workIds = FEATURED_WORK_IDS;
 
   const handleWorkLinkClick = React.useCallback(
     (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
@@ -85,34 +85,20 @@ export function FeaturedWorkSection({}: FeaturedWorkSectionProps = {}) {
         </div>
       </div>
       <div className="space-y-2">
-        {visibleWorks.map((workId, index) => {
+        {visibleWorks.map((workId) => {
           const work = getWorkById(workId);
           if (!work) return null;
-          
-          const isActive = FEATURED_WORK_IDS.includes(workId);
-          
-          if (isActive) {
-            const href = `/work/${work.id}`;
-            return (
-              <Link
-                key={startIndex + index}
-                href={href}
-                onClick={(e) => handleWorkLinkClick(e, href)}
-                className="flex items-center gap-1 text-xs text-zinc-600 transition-colors hover:text-zinc-900 hover:underline dark:text-zinc-400 dark:hover:text-zinc-200 w-full text-left"
-              >
-                <span className="truncate">{work.navTitle ?? work.title}</span>
-                <span className="shrink-0">→</span>
-              </Link>
-            );
-          }
-          
+          const href = `/work/${work.id}`;
           return (
-            <div
-              key={startIndex + index}
-              className="flex items-center gap-1 text-xs text-zinc-400 dark:text-zinc-600 w-full text-left cursor-default"
+            <Link
+              key={work.id}
+              href={href}
+              onClick={(e) => handleWorkLinkClick(e, href)}
+              className="flex items-center gap-1 text-xs text-zinc-600 transition-colors hover:text-zinc-900 hover:underline dark:text-zinc-400 dark:hover:text-zinc-200 w-full text-left"
             >
-              <span className="truncate">{work.title}</span>
-            </div>
+              <span className="truncate">{work.navTitle ?? work.title}</span>
+              <span className="shrink-0">→</span>
+            </Link>
           );
         })}
       </div>

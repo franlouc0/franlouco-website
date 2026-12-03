@@ -24,10 +24,6 @@ const ARTICLE_THEME_IMAGES: Record<string, ArticleThemeImages> = {
     light: "/grid/grid-community-before-token-light.jpg",
     dark: "/grid/grid-community-before-token-dark.jpg",
   },
-  "treat-the-raise-like-a-product-launch": {
-    light: "/grid/grid-raise-launch-light.jpg",
-    dark: "/grid/grid-raise-launch-dark.jpg",
-  },
   "what-a-startup-actually-needs-from-a-cmo": {
     light: "/grid/grid-startup-cmo-light.jpg",
     dark: "/grid/grid-startup-cmo-dark.jpg",

@@ -5,14 +5,6 @@ import Link from "next/link";
 import { ChevronUp, ChevronDown } from "lucide-react";
 import { getArticleById } from "@/lib/articles";
 
-const PLACEHOLDER_TITLES = [
-  "IDO and token launch: what actually moves the needle",
-  "From hype to systems: marketing that scales",
-  "When to use Web3 (and when not to)",
-  "GTM and positioning for early-stage protocols",
-] as const;
-
-// Real articles first; remaining titles are placeholders
 const FEATURED_ARTICLE_IDS = [
   "from-founder-to-operator-what-changes-when-you-become-responsible-for-execution",
   "what-building-and-monetising-a-solo-product-taught-me",
@@ -31,17 +23,13 @@ const FEATURED_ARTICLE_IDS = [
   "what-a-startup-actually-needs-from-a-cmo",
   "product-led-growth-for-web3-teams",
   "building-community-before-the-token",
-  "treat-the-raise-like-a-product-launch",
   "imagining-ai-powered-fundraising-nonprofits",
 ] as const;
 
-const ITEMS: Array<{ slug?: string; title: string }> = [
-  ...FEATURED_ARTICLE_IDS.map((slug) => {
-    const article = getArticleById(slug);
-    return { slug, title: article?.title ?? slug };
-  }),
-  ...PLACEHOLDER_TITLES.map((title) => ({ title })),
-];
+const ITEMS = FEATURED_ARTICLE_IDS.map((slug) => {
+  const article = getArticleById(slug);
+  return { slug, title: article?.title ?? slug };
+});
 
 const ITEMS_PER_PAGE = 5;
 
@@ -102,28 +90,18 @@ export function FeaturedArticlesSection() {
         </div>
       </div>
       <div className="space-y-2">
-        {visible.map((item, index) => {
-          if (item.slug) {
-            const href = `/articles/${item.slug}`;
-            return (
-              <Link
-                key={startIndex + index}
-                href={href}
-                onClick={(e) => handleArticleLinkClick(e, href)}
-                className="flex items-center gap-1 text-xs text-zinc-600 transition-colors hover:text-zinc-900 hover:underline dark:text-zinc-400 dark:hover:text-zinc-200 w-full text-left"
-              >
-                <span className="truncate">{item.title}</span>
-                <span className="shrink-0">→</span>
-              </Link>
-            );
-          }
+        {visible.map((item) => {
+          const href = `/articles/${item.slug}`;
           return (
-            <div
-              key={startIndex + index}
-              className="flex items-center gap-1 text-xs text-zinc-400 dark:text-zinc-600 w-full text-left cursor-default"
+            <Link
+              key={item.slug}
+              href={href}
+              onClick={(e) => handleArticleLinkClick(e, href)}
+              className="flex items-center gap-1 text-xs text-zinc-600 transition-colors hover:text-zinc-900 hover:underline dark:text-zinc-400 dark:hover:text-zinc-200 w-full text-left"
             >
               <span className="truncate">{item.title}</span>
-            </div>
+              <span className="shrink-0">→</span>
+            </Link>
           );
         })}
       </div>

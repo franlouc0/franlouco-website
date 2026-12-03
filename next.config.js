@@ -18,7 +18,12 @@ const nextConfig = {
     return [
       {
         source: "/articles/how-we-raised-715k-ido",
-        destination: "/articles/treat-the-raise-like-a-product-launch",
+        destination: "/work/how-we-raised-715k-ido",
+        permanent: true,
+      },
+      {
+        source: "/articles/treat-the-raise-like-a-product-launch",
+        destination: "/work/how-we-raised-715k-ido",
         permanent: true,
       },
       {
