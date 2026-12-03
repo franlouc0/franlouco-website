@@ -1,19 +1,20 @@
 import { Article } from "./articles";
 
-/**
- * Calculate reading time in minutes (average 200 words per minute)
- */
-export function calculateReadingTime(content: string): number {
-  const words = content
+/** Editorial word count. Directive lines and link URLs are excluded. */
+export function countArticleWords(content: string): number {
+  return content
     .split("\n")
     .filter((line) => !line.trim().startsWith(":::"))
-    .join("\n")
+    .join(" ")
     .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
     .trim()
     .split(/\s+/)
     .filter(Boolean).length;
-  const readingTime = Math.ceil(words / 200);
-  return Math.max(1, readingTime);
+}
+
+/** Reading time in minutes, at 200 words per minute. */
+export function calculateReadingTime(content: string): number {
+  return Math.max(1, Math.ceil(countArticleWords(content) / 200));
 }
 
 const OG_DESCRIPTION_MAX_LENGTH = 160;

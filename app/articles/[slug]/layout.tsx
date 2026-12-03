@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SITE_URL, AUTHOR_NAME } from "@/lib/constants";
 import { PERSON_ID } from "@/lib/entity";
 import { getArticleById, getAllArticleIds } from "@/lib/articles";
-import { generateArticleDescription } from "@/lib/article-utils";
+import { countArticleWords, generateArticleDescription } from "@/lib/article-utils";
 import { getArticleOgImage } from "@/lib/og-images";
 
 interface ArticleLayoutProps {
@@ -69,14 +69,7 @@ export default async function ArticleLayout({ children, params }: ArticleLayoutP
 
   const pageUrl = `${SITE_URL}/articles/${article.id}`;
   const description = article.description ?? generateArticleDescription(article.content, article.title);
-  const wordCount = article.content
-    .split("\n")
-    .filter((line) => !line.trim().startsWith(":::"))
-    .join(" ")
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean).length;
+  const wordCount = countArticleWords(article.content);
 
   const jsonLd = {
     "@context": "https://schema.org",

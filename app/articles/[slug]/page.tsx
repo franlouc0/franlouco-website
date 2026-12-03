@@ -15,6 +15,40 @@ import { getArticleById } from "@/lib/articles";
 import { calculateReadingTime } from "@/lib/article-utils";
 import type { Article } from "@/lib/articles";
 
+const ARTICLE_CONTACT_COPY: Record<string, string> = {
+  "your-startup-probably-doesnt-need-more-marketing":
+    "Deciding whether the next investment should be more marketing, or something the business needs more? Let's work together.",
+  "building-a-growth-function-from-zero":
+    "Building a growth function and trying to decide which capabilities the business actually needs? Let's work together.",
+  "product-led-growth-for-web3-teams":
+    "Building a product, developing an ecosystem or looking to establish a more effective growth strategy? Let's work together.",
+  "building-community-before-the-token":
+    "Building a Web3 product, preparing for market or developing a community-led growth strategy? Let's work together.",
+  "what-a-startup-actually-needs-from-a-cmo":
+    "Building a technology business that needs stronger alignment between product, growth and execution? Let's work together.",
+  "why-most-startup-growth-strategies-fail-at-execution":
+    "Trying to turn a growth strategy into work the organisation can actually carry out? Let's work together.",
+  "go-to-market-is-an-operating-system-not-a-presentation":
+    "Building a go-to-market approach that has to keep working after the presentation? Let's work together.",
+  "what-i-look-for-when-auditing-an-early-stage-technology-business":
+    "Assessing a technology business and trying to decide what deserves attention first? Let's work together.",
+  "why-founders-need-operators-not-just-strategists":
+    "Building a company that has a direction but needs someone who will own what happens next? Let's work together.",
+  "the-hidden-cost-of-building-features-nobody-needs":
+    "Deciding whether a feature deserves to be owned, or only looks easy to build? Let's work together.",
+  "ai-made-building-easier-distribution-is-still-hard":
+    "Deciding whether the next investment should go into the product or into reaching customers? Let's work together.",
+  "how-ai-is-changing-the-operating-model-of-growth-teams":
+    "Looking at how AI should change the way a growth team decides and works, rather than only how much it produces? Let's work together.",
+  "the-intersection-of-marketing-and-operations-in-early-stage-startups":
+    "Trying to connect customer acquisition with the organisation's ability to deliver? Let's work together.",
+  "from-cmo-to-coo-connecting-strategy-with-business-execution":
+    "Connecting commercial strategy with the responsibilities of running more of the business? Let's work together.",
+};
+
+const DEFAULT_CONTACT_COPY =
+  "If you'd like to explore how design, technology, and purpose can work together - or turn ideas like these into reality - I'd be happy to connect.";
+
 interface ArticlePageProps {
   params: Promise<{
     slug: string;
@@ -431,35 +465,7 @@ export default function ArticlePage({ params }: ArticlePageProps) {
           <div className="mt-12 pt-8 border-t border-zinc-200 dark:border-zinc-800 flex flex-col gap-6 lg:flex-row lg:items-center lg:gap-8">
             <div className="min-w-0 lg:w-4/5">
               <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
-                {article.id === "your-startup-probably-doesnt-need-more-marketing"
-                  ? "Deciding whether the next investment should be more marketing, or something the business needs more? Let's work together."
-                  : article.id === "building-a-growth-function-from-zero"
-                  ? "Building a growth function and trying to decide which capabilities the business actually needs? Let's work together."
-                  : article.id === "product-led-growth-for-web3-teams"
-                  ? "Building a product, developing an ecosystem or looking to establish a more effective growth strategy? Let's work together."
-                  : article.id === "building-community-before-the-token"
-                    ? "Building a Web3 product, preparing for market or developing a community-led growth strategy? Let's work together."
-                    : article.id === "what-a-startup-actually-needs-from-a-cmo"
-                      ? "Building a technology business that needs stronger alignment between product, growth and execution? Let's work together."
-                      : article.id === "why-most-startup-growth-strategies-fail-at-execution"
-                        ? "Trying to turn a growth strategy into work the organisation can actually carry out? Let's work together."
-                        : article.id === "go-to-market-is-an-operating-system-not-a-presentation"
-                          ? "Building a go-to-market approach that has to keep working after the presentation? Let's work together."
-                          : article.id === "what-i-look-for-when-auditing-an-early-stage-technology-business"
-                            ? "Assessing a technology business and trying to decide what deserves attention first? Let's work together."
-                            : article.id === "why-founders-need-operators-not-just-strategists"
-                              ? "Building a company that has a direction but needs someone who will own what happens next? Let's work together."
-                              : article.id === "the-hidden-cost-of-building-features-nobody-needs"
-                                ? "Deciding whether a feature deserves to be owned, or only looks easy to build? Let's work together."
-                                : article.id === "ai-made-building-easier-distribution-is-still-hard"
-                                  ? "Deciding whether the next investment should go into the product or into reaching customers? Let's work together."
-                                  : article.id === "how-ai-is-changing-the-operating-model-of-growth-teams"
-                                    ? "Looking at how AI should change the way a growth team decides and works, rather than only how much it produces? Let's work together."
-                                    : article.id === "the-intersection-of-marketing-and-operations-in-early-stage-startups"
-                                      ? "Trying to connect customer acquisition with the organisation's ability to deliver? Let's work together."
-                                      : article.id === "from-cmo-to-coo-connecting-strategy-with-business-execution"
-                                        ? "Connecting commercial strategy with the responsibilities of running more of the business? Let's work together."
-                      : "If you'd like to explore how design, technology, and purpose can work together - or turn ideas like these into reality - I'd be happy to connect."}
+                {ARTICLE_CONTACT_COPY[article.id] ?? DEFAULT_CONTACT_COPY}
               </p>
             </div>
             <div className="shrink-0 lg:w-1/5 flex justify-start lg:justify-end">
