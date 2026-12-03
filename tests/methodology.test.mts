@@ -193,7 +193,7 @@ test("page, sitemap and article references use the methodology route", () => {
   const content = read("components/methodology-content.tsx");
   const sitemap = read("app/sitemap.ts");
   const article = read("app/articles/[slug]/page.tsx");
-  const sidebar = read("components/site-sidebar.tsx");
+  const home = read("app/page.tsx");
   assert.match(page, /canonical: `\$\{SITE_URL\}\/methodology`/);
   assert.match(content, /id="understand-the-business"/);
   assert.match(content, /id="determine-the-opportunity"/);
@@ -204,7 +204,7 @@ test("page, sitemap and article references use the methodology route", () => {
   assert.match(content, /id="framework-library"/);
   assert.match(sitemap, /\/methodology/);
   assert.match(article, /MethodologyArticleReference/);
-  assert.match(sidebar, /href="\/methodology"/);
+  assert.match(home, /label="Methodology"[\s\S]*href="\/methodology"/);
   assert.equal(content.includes("I am not a founder of Coompass"), false);
   assert.equal(content.includes("$80"), false);
 });

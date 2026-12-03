@@ -5,7 +5,7 @@ import { flushSync } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
 import { ChevronDown } from "lucide-react";
-import { IconArrowsShuffle, IconBrandGithub, IconBrandLinkedin, IconBrandX, IconBriefcase, IconFolder, IconNews } from "@tabler/icons-react";
+import { IconArrowsShuffle, IconBrandGithub, IconBrandLinkedin, IconBrandX, IconBriefcase, IconFolder, IconHierarchy2, IconNews } from "@tabler/icons-react";
 import { ThemeCoverImage } from "@/components/theme-header-image";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { getArticleThemeImages } from "@/lib/og-images";
@@ -486,6 +486,11 @@ export default function Home() {
                   label="Media kit"
                   href="/media"
                   icon={IconFolder}
+                />
+                <GridIconLink
+                  label="Methodology"
+                  href="/methodology"
+                  icon={IconHierarchy2}
                 />
                 <Link
                   href="/about"

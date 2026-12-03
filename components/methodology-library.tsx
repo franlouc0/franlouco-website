@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ThemeCoverImage } from "@/components/theme-header-image";
 import {
   METHODOLOGY_ENTRIES,
   OPERATING_DOMAINS,
@@ -8,6 +9,7 @@ import {
   resourceHref,
   type DomainId,
 } from "@/lib/methodology";
+import { getArticleThemeImages } from "@/lib/og-images";
 
 const DOMAINS: Array<{ id: DomainId | "all"; label: string }> = [
   { id: "all", label: "All domains" },
@@ -65,8 +67,27 @@ export function MethodologyLibrary({ query = "", domain = "all" }: { query?: str
               const href = resourceHref(item);
               return href ? [{ name: item.name, href }] : [];
             });
+            const images = getArticleThemeImages(entry.articleSlug);
             return (
-              <article key={entry.id} className="rounded-lg border border-zinc-200 p-4 dark:border-zinc-800">
+              <article key={entry.id} className="overflow-hidden rounded-lg border border-zinc-200 dark:border-zinc-800 sm:flex">
+                {images ? (
+                  <Link
+                    href={articleHref(entry)}
+                    tabIndex={-1}
+                    aria-hidden="true"
+                    className="relative block h-36 w-full shrink-0 overflow-hidden bg-zinc-100 sm:h-auto sm:w-44 sm:self-stretch dark:bg-zinc-900"
+                  >
+                    <ThemeCoverImage
+                      light={images.light}
+                      dark={images.dark}
+                      alt=""
+                      className="object-cover"
+                      sizes="(max-width: 640px) 100vw, 176px"
+                      loading="lazy"
+                    />
+                  </Link>
+                ) : null}
+                <div className="p-4">
                 <p className="text-[11px] font-semibold uppercase tracking-wide text-zinc-500">{entryDomain.name}</p>
                 <h3 className="mt-1 text-base font-semibold text-zinc-950 dark:text-zinc-50">{entry.name}</h3>
                 <p className="mt-2 text-sm text-zinc-800 dark:text-zinc-200">{entry.question}</p>
@@ -89,6 +110,7 @@ export function MethodologyLibrary({ query = "", domain = "all" }: { query?: str
                     ))}
                   </ul>
                 ) : null}
+                </div>
               </article>
             );
           })}

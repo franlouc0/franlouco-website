@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { ChevronDown } from "lucide-react";
 import Link from "next/link";
 import {
   BUSINESS_CONDITIONS,
@@ -16,6 +17,144 @@ import {
 
 const INITIAL_CONDITION = BUSINESS_CONDITIONS[0];
 const INITIAL_FOCUS = CURRENT_FOCUSES[0];
+
+type SelectOption = { value: string; label: string; group?: string };
+
+function SiteSelect({
+  id,
+  value,
+  onChange,
+  options,
+  placeholder,
+}: {
+  id: string;
+  value: string;
+  onChange: (value: string) => void;
+  options: SelectOption[];
+  placeholder?: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(-1);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const listId = useId();
+  const selected = options.find((option) => option.value === value);
+
+  useEffect(() => {
+    if (!open) return;
+    function closeOnOutside(event: MouseEvent) {
+      if (!rootRef.current?.contains(event.target as Node)) {
+        setOpen(false);
+        setActiveIndex(-1);
+      }
+    }
+    document.addEventListener("mousedown", closeOnOutside);
+    return () => document.removeEventListener("mousedown", closeOnOutside);
+  }, [open]);
+
+  useEffect(() => {
+    if (activeIndex < 0 || !open) return;
+    rootRef.current?.querySelector<HTMLElement>(`[data-option-index="${activeIndex}"]`)?.scrollIntoView({ block: "nearest" });
+  }, [activeIndex, open]);
+
+  function choose(next: string) {
+    onChange(next);
+    setOpen(false);
+    setActiveIndex(-1);
+    buttonRef.current?.focus();
+  }
+
+  function onKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      setOpen(true);
+      setActiveIndex((index) => (index < options.length - 1 ? index + 1 : 0));
+      return;
+    }
+    if (event.key === "ArrowUp") {
+      event.preventDefault();
+      setOpen(true);
+      setActiveIndex((index) => (index > 0 ? index - 1 : options.length - 1));
+      return;
+    }
+    if (event.key === "Escape") {
+      setOpen(false);
+      setActiveIndex(-1);
+      return;
+    }
+    if ((event.key === "Enter" || event.key === " ") && open && activeIndex >= 0) {
+      event.preventDefault();
+      choose(options[activeIndex].value);
+      return;
+    }
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      setOpen((current) => !current);
+    }
+  }
+
+  return (
+    <div className="relative mt-1" ref={rootRef}>
+      <button
+        ref={buttonRef}
+        id={id}
+        type="button"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-controls={listId}
+        aria-labelledby={`${id}-label ${id}-value`}
+        aria-activedescendant={open && activeIndex >= 0 ? `${listId}-${activeIndex}` : undefined}
+        onClick={() => setOpen((current) => !current)}
+        onKeyDown={onKeyDown}
+        className="flex h-10 w-full items-center rounded-md border border-zinc-300 bg-white px-3 pr-9 text-left text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-500 dark:border-zinc-700 dark:bg-zinc-950"
+      >
+        <span id={`${id}-value`} className={`truncate ${selected ? "text-zinc-900 dark:text-zinc-50" : "text-zinc-400 dark:text-zinc-500"}`}>
+          {selected?.label ?? placeholder}
+        </span>
+      </button>
+      <ChevronDown className={`pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true" />
+      {open ? (
+        <ul
+          id={listId}
+          role="listbox"
+          aria-labelledby={id}
+          className="mt-1 max-h-72 w-full overflow-auto rounded-md border border-zinc-300 bg-white py-1 text-sm shadow-lg dark:border-zinc-700 dark:bg-zinc-950"
+        >
+          {options.map((option, index) => {
+            const showGroup = option.group && option.group !== options[index - 1]?.group;
+            const active = index === activeIndex;
+            const chosen = option.value === value;
+            return (
+              <li key={`${option.group ?? ""}-${option.value}`} role="presentation">
+                {showGroup ? <p className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wide text-zinc-500">{option.group}</p> : null}
+                <button
+                  id={`${listId}-${index}`}
+                  type="button"
+                  role="option"
+                  aria-selected={chosen}
+                  data-option-index={index}
+                  onMouseEnter={() => setActiveIndex(index)}
+                  onClick={() => choose(option.value)}
+                  className={`w-full px-3 py-2 text-left text-zinc-900 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-green-500 dark:text-zinc-50 ${active || chosen ? "bg-zinc-100 dark:bg-zinc-800" : ""}`}
+                >
+                  {option.label}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      ) : null}
+    </div>
+  );
+}
+
+const CHALLENGE_OPTIONS: SelectOption[] = OPERATING_DOMAINS.flatMap((domain) =>
+  METHODOLOGY_ENTRIES.filter((entry) => entry.domainId === domain.id).map((entry) => ({
+    value: entry.editorialId,
+    label: entry.challenge,
+    group: domain.name,
+  })),
+);
 
 export function ExecutiveDecisionFinder() {
   const [challengeId, setChallengeId] = useState("");
@@ -60,29 +199,19 @@ export function ExecutiveDecisionFinder() {
   return (
     <div className="space-y-6">
       <div>
-        <label htmlFor="business-challenge" className="text-sm font-semibold text-zinc-900 dark:text-zinc-50">
+        <label id="business-challenge-label" htmlFor="business-challenge" className="text-sm font-semibold text-zinc-900 dark:text-zinc-50">
           Business challenge
         </label>
-        <select
+        <SiteSelect
           id="business-challenge"
           value={challengeId}
-          onChange={(event) => {
-            setChallengeId(event.target.value);
+          placeholder="Select a business challenge"
+          options={CHALLENGE_OPTIONS}
+          onChange={(next) => {
+            setChallengeId(next);
             setCopyStatus("");
           }}
-          className="mt-1 h-10 w-full rounded-md border border-zinc-300 bg-white px-3 text-sm text-zinc-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-500 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-50"
-        >
-          <option value="">Select a business challenge</option>
-          {OPERATING_DOMAINS.map((domain) => (
-            <optgroup key={domain.id} label={domain.name}>
-              {METHODOLOGY_ENTRIES.filter((entry) => entry.domainId === domain.id).map((entry) => (
-                <option key={entry.editorialId} value={entry.editorialId}>
-                  {entry.challenge}
-                </option>
-              ))}
-            </optgroup>
-          ))}
-        </select>
+        />
       </div>
 
       <details className="rounded-lg border border-zinc-200 p-4 dark:border-zinc-800">
@@ -90,16 +219,22 @@ export function ExecutiveDecisionFinder() {
         <div className="mt-4 space-y-4">
           <p className="text-sm text-zinc-600 dark:text-zinc-400">Do not enter confidential information.</p>
           <div>
-            <label htmlFor="business-condition" className="text-sm font-semibold text-zinc-900 dark:text-zinc-50">Business condition</label>
-            <select id="business-condition" value={condition} onChange={(event) => setCondition(event.target.value)} className="mt-1 h-10 w-full rounded-md border border-zinc-300 bg-white px-3 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-500 dark:border-zinc-700 dark:bg-zinc-950">
-              {BUSINESS_CONDITIONS.map((item) => <option key={item}>{item}</option>)}
-            </select>
+            <label id="business-condition-label" htmlFor="business-condition" className="text-sm font-semibold text-zinc-900 dark:text-zinc-50">Business condition</label>
+            <SiteSelect
+              id="business-condition"
+              value={condition}
+              options={BUSINESS_CONDITIONS.map((item) => ({ value: item, label: item }))}
+              onChange={setCondition}
+            />
           </div>
           <div>
-            <label htmlFor="current-focus" className="text-sm font-semibold text-zinc-900 dark:text-zinc-50">Current focus</label>
-            <select id="current-focus" value={focus} onChange={(event) => setFocus(event.target.value)} className="mt-1 h-10 w-full rounded-md border border-zinc-300 bg-white px-3 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-500 dark:border-zinc-700 dark:bg-zinc-950">
-              {CURRENT_FOCUSES.map((item) => <option key={item}>{item}</option>)}
-            </select>
+            <label id="current-focus-label" htmlFor="current-focus" className="text-sm font-semibold text-zinc-900 dark:text-zinc-50">Current focus</label>
+            <SiteSelect
+              id="current-focus"
+              value={focus}
+              options={CURRENT_FOCUSES.map((item) => ({ value: item, label: item }))}
+              onChange={setFocus}
+            />
           </div>
           <div>
             <label htmlFor="additional-context" className="text-sm font-semibold text-zinc-900 dark:text-zinc-50">Additional context</label>

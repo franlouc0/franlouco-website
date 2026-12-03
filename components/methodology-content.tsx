@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ExecutiveDecisionFinder } from "@/components/executive-decision-finder";
 import { MethodologyContact } from "@/components/methodology-contact";
@@ -28,6 +29,7 @@ const INDEX = [
 const EVIDENCE = [
   {
     name: "Würth Portugal",
+    logo: "/wuerth.jpg",
     experience: "Traditional B2B commerce and digital transformation.",
     lesson: "My experience at Würth Portugal exposed me to the relationship between digital capabilities, established commercial practices, product knowledge, sales teams and customer adoption.",
     domains: ["D01", "D04"] as const,
@@ -36,6 +38,7 @@ const EVIDENCE = [
   },
   {
     name: "Polkamarkets",
+    logo: "/polkamarkets.jpg",
     experience: "Founder-level responsibilities at Polkamarkets.",
     lesson: "That experience contributed to my understanding of how entrepreneurial decisions can create responsibilities extending beyond the immediate work being performed.",
     domains: ["D02", "D05"] as const,
@@ -44,6 +47,7 @@ const EVIDENCE = [
   },
   {
     name: "BEPRO Network",
+    logo: "/bepronetwork.jpg",
     experience: "Technical commercial development and partnerships.",
     lesson: "It contributed to the way I examine partnerships and ecosystem distribution as potential sources of product and customer value.",
     domains: ["D02"] as const,
@@ -52,6 +56,7 @@ const EVIDENCE = [
   },
   {
     name: "Coompass",
+    logo: "/coompass.jpg",
     experience: "My professional experience with Coompass, including marketplace development.",
     lesson: "Marketplace development requires consideration of why participants become involved, what they contribute and the value they receive.",
     domains: ["D01", "D02"] as const,
@@ -60,6 +65,7 @@ const EVIDENCE = [
   },
   {
     name: "IBC Group",
+    logo: "/ibcgroup.png",
     experience: "Technology growth, commercial research and go-to-market strategy.",
     lesson: "That experience reinforced the need to connect strategic recommendations with practical execution resources, product readiness and operating dependencies.",
     domains: ["D01", "D02", "D04", "D05"] as const,
@@ -68,6 +74,7 @@ const EVIDENCE = [
   },
   {
     name: "Amplear",
+    logo: "/amplear.jpg",
     experience: "My professional experience at Amplear, in executive marketing and operating responsibility.",
     lesson: "These responsibilities demonstrate the importance of considering whether the organisation can support the commitments created by its commercial and product decisions.",
     domains: ["D03", "D04", "D05"] as const,
@@ -76,6 +83,7 @@ const EVIDENCE = [
   },
   {
     name: "Useless Ads",
+    logo: "/uselessads.png",
     experience: "Independent product experimentation and monetisation experience.",
     lesson: "The experience provides a direct perspective on the distinction between building a product, obtaining evidence of payment and establishing a sustainable operating arrangement.",
     domains: ["D02", "D03"] as const,
@@ -277,7 +285,12 @@ export function MethodologyContent({ query = "", domain = "all" }: { query?: str
         <div className="grid gap-3">
           {EVIDENCE.map((item) => (
             <article key={item.name} className="rounded-lg border border-zinc-200 p-4 dark:border-zinc-800">
-              <h3 className="text-base font-semibold text-zinc-950 dark:text-zinc-50">{item.name}</h3>
+              <div className="flex items-center gap-3">
+                <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-md bg-white ring-1 ring-zinc-200 dark:ring-zinc-700">
+                  <Image src={item.logo} alt="" fill sizes="36px" className="object-cover" />
+                </span>
+                <h3 className="text-base font-semibold text-zinc-950 dark:text-zinc-50">{item.name}</h3>
+              </div>
               <p className="mt-1">{item.experience}</p>
               <p className="mt-2">{item.lesson}</p>
               <p className="mt-2 text-xs text-zinc-500">{item.domains.map((id) => getMethodologyDomain(id).name).join(" · ")}</p>
