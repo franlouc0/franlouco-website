@@ -3,6 +3,7 @@
 import { use, useState, useEffect, useRef } from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowLeft, Share2, Check } from "lucide-react";
 import { ThemeHeaderImage } from "@/components/theme-header-image";
 import { ContactModal } from "@/components/contact-modal";
@@ -10,6 +11,7 @@ import { SiteSidebar } from "@/components/site-sidebar";
 import { ArticleView } from "@/components/article-view";
 import { getArticleById } from "@/lib/articles";
 import { calculateReadingTime } from "@/lib/article-utils";
+import { getArticleGridPath } from "@/lib/og-images";
 import type { Article } from "@/lib/articles";
 
 const ARTICLE_CONTACT_COPY: Record<string, string> = {
@@ -194,6 +196,8 @@ export default function ArticlePage({ params }: ArticlePageProps) {
     notFound();
   }
 
+  const headerImage = getArticleGridPath(article.id);
+
   return (
     <main className="flex flex-col h-auto min-h-screen bg-zinc-50 dark:bg-zinc-950 text-zinc-950 dark:text-zinc-50 lg:flex-row lg:h-screen lg:overflow-hidden">
       <SiteSidebar onContact={() => setIsContactOpen(true)} />
@@ -223,8 +227,25 @@ export default function ArticlePage({ params }: ArticlePageProps) {
               : undefined
           }
         >
-          <ThemeHeaderImage alt="" />
-          <div className="absolute inset-0 bg-gradient-to-b from-white/45 via-white/10 to-white/55 dark:from-black/80 dark:via-black/50 dark:to-black/80" />
+          {headerImage ? (
+            <Image
+              src={headerImage}
+              alt=""
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-center"
+            />
+          ) : (
+            <ThemeHeaderImage alt="" />
+          )}
+          <div
+            className={
+              headerImage
+                ? "absolute inset-0 bg-gradient-to-r from-zinc-50/85 via-zinc-50/50 to-zinc-50/10 dark:from-zinc-950/80 dark:via-zinc-950/45 dark:to-transparent"
+                : "absolute inset-0 bg-gradient-to-b from-white/45 via-white/10 to-white/55 dark:from-black/80 dark:via-black/50 dark:to-black/80"
+            }
+          />
 
           {/* Back + Share - top left (same style as work page) */}
           <div className="absolute top-6 left-6 z-30 flex items-center gap-2 lg:top-8 lg:left-8">

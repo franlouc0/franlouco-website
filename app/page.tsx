@@ -32,7 +32,7 @@ const projects = [
     id: 26,
     title: "What Building and Monetising a Solo Product Taught Me",
     description: "Building independently demonstrates what one person can create. Operating a product sustainably reveals the commercial and personal commitments behind it.",
-    image: "/grid/grid-solo-product.png",
+    image: "/grid/grid-solo-product-editorial.png",
     span: "row-span-1",
     href: "/articles/what-building-and-monetising-a-solo-product-taught-me"
   },
@@ -40,7 +40,7 @@ const projects = [
     id: 25,
     title: "Why Partnerships Should Be a Product Strategy",
     description: "The strongest technology partnerships do more than generate visibility. They change what products enable customers to achieve.",
-    image: "/grid/grid-partnerships.png",
+    image: "/grid/grid-partnerships-editorial.png",
     span: "row-span-1",
     href: "/articles/why-partnerships-should-be-a-product-strategy"
   },
@@ -48,7 +48,7 @@ const projects = [
     id: 24,
     title: "Your Startup Probably Doesn't Need More Marketing",
     description: "More marketing is not always the answer. A practical executive approach to identifying growth constraints and deciding where the next commercial investment belongs.",
-    image: "/grid/grid-marketing-investment.png",
+    image: "/grid/grid-marketing-investment-editorial.png",
     span: "row-span-1",
     href: "/articles/your-startup-probably-doesnt-need-more-marketing"
   },
@@ -56,7 +56,7 @@ const projects = [
     id: 23,
     title: "Building a Growth Function From Zero",
     description: "How founders can build a growth function around the capabilities their business needs, rather than hiring according to a generic team structure.",
-    image: "/grid/grid-growth-function.png",
+    image: "/grid/grid-growth-function-editorial.png",
     span: "row-span-1",
     href: "/articles/building-a-growth-function-from-zero"
   },
@@ -64,7 +64,7 @@ const projects = [
     id: 22,
     title: "From CMO to COO: Connecting Strategy With Business Execution",
     description: "What changes when marketing leadership expands into operational responsibility, and how broader executive judgement connects strategy with business execution.",
-    image: "/grid/grid-cmo-coo.png",
+    image: "/grid/grid-cmo-coo-editorial.png",
     span: "row-span-1",
     href: "/articles/from-cmo-to-coo-connecting-strategy-with-business-execution"
   },
@@ -72,7 +72,7 @@ const projects = [
     id: 21,
     title: "The Intersection of Marketing and Operations in Early-Stage Startups",
     description: "Why creating demand is only part of growth, and how startups can connect commercial opportunities with their ability to deliver.",
-    image: "/grid/grid-marketing-operations.png",
+    image: "/grid/grid-marketing-operations-editorial.png",
     span: "row-span-1",
     href: "/articles/the-intersection-of-marketing-and-operations-in-early-stage-startups"
   },
@@ -80,7 +80,7 @@ const projects = [
     id: 20,
     title: "How AI Is Changing the Operating Model of Growth Teams",
     description: "How AI is changing the way growth teams organise information, make decisions, coordinate execution and develop organisational capabilities.",
-    image: "/grid/grid-ai-growth.png",
+    image: "/grid/grid-ai-growth-editorial.png",
     span: "row-span-1",
     href: "/articles/how-ai-is-changing-the-operating-model-of-growth-teams"
   },
@@ -88,7 +88,7 @@ const projects = [
     id: 19,
     title: "AI Made Building Easier. Distribution Is Still Hard.",
     description: "Why AI-assisted development changes what founders can build, but not the commercial challenge of finding customers.",
-    image: "/grid/grid-distribution.png",
+    image: "/grid/grid-distribution-editorial.png",
     span: "row-span-1",
     href: "/articles/ai-made-building-easier-distribution-is-still-hard"
   },
@@ -96,7 +96,7 @@ const projects = [
     id: 18,
     title: "The Hidden Cost of Building Features Nobody Needs",
     description: "Why building a feature is only the beginning of its cost, and how product leaders can make better development decisions.",
-    image: "/grid/grid-feature-cost.png",
+    image: "/grid/grid-feature-cost-editorial.png",
     span: "row-span-1",
     href: "/articles/the-hidden-cost-of-building-features-nobody-needs"
   },
@@ -104,7 +104,7 @@ const projects = [
     id: 17,
     title: "Why Founders Need Operators, Not Just Strategists",
     description: "Why founders need leaders who connect strategic thinking with executive ownership, commercial judgement and organisational capability.",
-    image: "/grid/grid-founder-operator.png",
+    image: "/grid/grid-founder-operator-editorial.png",
     span: "row-span-1",
     href: "/articles/why-founders-need-operators-not-just-strategists"
   },
@@ -112,7 +112,7 @@ const projects = [
     id: 16,
     title: "What I Look for When Auditing an Early-Stage Technology Business",
     description: "An executive's approach to assessing technology businesses, identifying their principal constraints and deciding what deserves attention first.",
-    image: "/grid/grid-business-audit.png",
+    image: "/grid/grid-business-audit-editorial.png",
     span: "row-span-1",
     href: "/articles/what-i-look-for-when-auditing-an-early-stage-technology-business"
   },
@@ -120,7 +120,7 @@ const projects = [
     id: 15,
     title: "Go-to-Market Is an Operating System, Not a Presentation",
     description: "How technology businesses can turn market strategy into a continuous system of decisions, execution and learning.",
-    image: "/grid/grid-gtm-os.png",
+    image: "/grid/grid-gtm-os-editorial.png",
     span: "row-span-1",
     href: "/articles/go-to-market-is-an-operating-system-not-a-presentation"
   },
@@ -128,7 +128,7 @@ const projects = [
     id: 14,
     title: "Why Most Startup Growth Strategies Fail at Execution",
     description: "Why ownership, prioritisation and operational discipline matter more than another growth plan.",
-    image: "/grid/grid-growth-execution.png",
+    image: "/grid/grid-growth-execution-editorial.png",
     span: "row-span-1",
     href: "/articles/why-most-startup-growth-strategies-fail-at-execution"
   },
@@ -136,7 +136,7 @@ const projects = [
     id: 13,
     title: "What a Startup Actually Needs From a CMO",
     description: "What founders should expect from a marketing executive, when to hire one and why growth requires more than marketing.",
-    image: "/grid/grid-startup-cmo.png",
+    image: "/grid/grid-startup-cmo-editorial.png",
     span: "row-span-1",
     href: "/articles/what-a-startup-actually-needs-from-a-cmo"
   },
@@ -144,7 +144,7 @@ const projects = [
     id: 10, 
     title: "Product-led growth for Web3 teams", 
     description: "Why sustainable Web3 growth starts with product utility, and how founders can turn market attention into lasting adoption.", 
-    image: "/grid/grid-plg-web3.png", 
+    image: "/grid/grid-plg-web3-editorial.png", 
     span: "row-span-1",
     href: "/articles/product-led-growth-for-web3-teams"
   },
@@ -152,9 +152,17 @@ const projects = [
     id: 11,
     title: "Building community before the token",
     description: "Why genuine Web3 communities are built around shared purpose and product utility before financial incentives.",
-    image: "/grid/grid-community-before-token.png",
+    image: "/grid/grid-community-before-token-editorial.png",
     span: "row-span-1",
     href: "/articles/building-community-before-the-token"
+  },
+  {
+    id: 27,
+    title: "Treat the raise like a product launch",
+    description: "A raise can create attention. It does not, by itself, create a reason to keep using the product.",
+    image: "/grid/grid-raise-launch-editorial.png",
+    span: "row-span-1",
+    href: "/articles/treat-the-raise-like-a-product-launch"
   },
   { 
     id: 4, 
@@ -217,7 +225,7 @@ type Project = (typeof projects)[number];
 type ProjectKind = "article" | "work" | "soon";
 type SortMode = "default" | "work" | "article";
 
-const FEATURED_ARTICLE_IDS = new Set([2, 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]);
+const FEATURED_ARTICLE_IDS = new Set([2, 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]);
 
 const ORIGINAL_INDEX = new Map(projects.map((project, index) => [project.id, index]));
 
