@@ -158,6 +158,17 @@ import {
 } from "./article-founder-transition-figures";
 import { FounderDecisionConsequenceReview, FounderToOperatorTransitionAssessment } from "./article-founder-transition-tools";
 import {
+  CommunityValueSpectrum,
+  CrossIndustryApplicationConfigurations,
+  EcosystemDistributionModel,
+  IncentiveDependencyIllustration,
+  IncentiveDependencyMatrix,
+  ParticipationContributionExample,
+  ParticipationToAdoptionModel,
+  Web3MarketingTransferFramework,
+} from "./article-web3-transfer-figures";
+import { CrossIndustryMarketingApplicabilityAssessment } from "./article-web3-transfer-tools";
+import {
   FounderDependencyFigure,
   OperatorAgreementTable,
   OperatorCapabilityFigure,
@@ -937,6 +948,24 @@ export function ArticleDirective({ kind }: { kind: string }) {
       return <SoloProductSustainabilityCalculator />;
     case "solo-viability-assessment":
       return <SoloProductViabilityAssessment />;
+    case "figure e07-spectrum":
+      return <CommunityValueSpectrum />;
+    case "figure e07-adoption":
+      return <ParticipationToAdoptionModel />;
+    case "figure e07-matrix":
+      return <IncentiveDependencyMatrix />;
+    case "figure e07-trajectories":
+      return <IncentiveDependencyIllustration />;
+    case "figure e07-ecosystem":
+      return <EcosystemDistributionModel />;
+    case "figure e07-transfer":
+      return <Web3MarketingTransferFramework />;
+    case "figure e07-applications":
+      return <CrossIndustryApplicationConfigurations />;
+    case "figure e07-contribution":
+      return <ParticipationContributionExample />;
+    case "e07-assessment":
+      return <CrossIndustryMarketingApplicabilityAssessment />;
     default:
       if (kind.startsWith("quote ")) {
         return <ArticlePullQuote quote={kind.slice(6)} />;

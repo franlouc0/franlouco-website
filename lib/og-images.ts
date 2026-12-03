@@ -96,6 +96,7 @@ function themePair(name: string): ArticleThemeImages {
 /** Single image for shares. Dark wash matches the site default. Fundraising keeps its product image. */
 const ARTICLE_GRID_IMAGES: Record<string, string> = {
   "imagining-ai-powered-fundraising-nonprofits": "/grid/grid-redcross.png",
+  "what-traditional-technology-companies-can-learn-from-web3-marketing": "/grid/grid-web3-transfer.jpg",
   ...Object.fromEntries(
     Object.entries(ARTICLE_THEME_IMAGES).map(([id, images]) => [id, images.dark])
   ),

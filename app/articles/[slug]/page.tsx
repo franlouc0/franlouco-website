@@ -25,6 +25,8 @@ const ARTICLE_CONTACT_COPY: Record<string, string> = {
     "Building a product, developing an ecosystem or looking to establish a more effective growth strategy? Let's work together.",
   "building-community-before-the-token":
     "Building a Web3 product, preparing for market or developing a community-led growth strategy? Let's work together.",
+  "what-traditional-technology-companies-can-learn-from-web3-marketing":
+    "Deciding which participation or ecosystem practice belongs in a technology business that is not built on blockchain? Let's work together.",
   "what-a-startup-actually-needs-from-a-cmo":
     "Building a technology business that needs stronger alignment between product, growth and execution? Let's work together.",
   "why-most-startup-growth-strategies-fail-at-execution":

@@ -21,6 +21,7 @@ const FEATURED_ARTICLE_IDS = [
   "what-a-startup-actually-needs-from-a-cmo",
   "product-led-growth-for-web3-teams",
   "building-community-before-the-token",
+  "what-traditional-technology-companies-can-learn-from-web3-marketing",
 ] as const;
 
 const ITEMS = FEATURED_ARTICLE_IDS.map((slug) => {

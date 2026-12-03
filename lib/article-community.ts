@@ -149,7 +149,7 @@ Growth teams already have ways to tell these signals apart, if they are willing 
 
 Two cautions belong next to any of those measures. One wallet is not one person. High engagement is not the same as product demand. Community health, as I would want a founder to use the phrase, is a set of observations about whether participation continues and creates value after the campaign that started it. Useful examples include returning contributors, repeat product participation, activation from community into product, retention after an incentive ends, useful feedback, developer contributions, qualified referral conversion, the quality of support, how concentrated the contributors are, and whether integrations are actually live. These are examples, not a scorecard and not industry benchmarks.
 
-I have written about the product side of this measurement problem in [Product-led growth for Web3 teams](/articles/product-led-growth-for-web3-teams). The community version of the same mistake is to treat a growing chat as evidence that the product is being adopted.
+I have written about the product side of this measurement problem in [Product-led growth for Web3 teams](/articles/product-led-growth-for-web3-teams). The community version of the same mistake is to treat a growing chat as evidence that the product is being adopted. Which of those community practices can travel into a conventional technology business is a separate question, in [What traditional technology companies can learn from Web3 marketing](/articles/what-traditional-technology-companies-can-learn-from-web3-marketing).
 
 ## KOLs, ambassadors and the credibility problem
 

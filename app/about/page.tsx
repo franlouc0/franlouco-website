@@ -295,6 +295,11 @@ export default function AboutPage() {
               </Link>
             </li>
             <li>
+              <Link href="/articles/what-traditional-technology-companies-can-learn-from-web3-marketing" className={linkClass}>
+                What Traditional Technology Companies Can Learn From Web3 Marketing
+              </Link>
+            </li>
+            <li>
               <Link href="/articles/when-web3-makes-sense-and-when-it-does-not" className={linkClass}>
                 When Web3 makes sense, and when it does not
               </Link>

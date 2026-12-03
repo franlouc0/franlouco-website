@@ -166,6 +166,14 @@ const projects = [
     span: "row-span-1",
     href: "/articles/building-community-before-the-token"
   },
+  {
+    id: 29,
+    title: "What Traditional Technology Companies Can Learn From Web3 Marketing",
+    description: "The most valuable lessons from Web3 marketing have surprisingly little to do with blockchain. They concern participation, relationships, distribution and the value customers can create together.",
+    image: "/grid/grid-web3-transfer.jpg",
+    span: "row-span-1",
+    href: "/articles/what-traditional-technology-companies-can-learn-from-web3-marketing"
+  },
   { 
     id: 4, 
     title: "How we achieved 166% MoM NGO growth in an ESG marketplace", 
@@ -227,7 +235,7 @@ type Project = (typeof projects)[number];
 type ProjectKind = "article" | "work" | "soon";
 type SortMode = "default" | "work" | "article";
 
-const FEATURED_ARTICLE_IDS = new Set([10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]);
+const FEATURED_ARTICLE_IDS = new Set([10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]);
 
 const ORIGINAL_INDEX = new Map(projects.map((project, index) => [project.id, index]));
 
@@ -459,7 +467,7 @@ export default function Home() {
                   href="https://github.com/franlouc0"
                   external
                   icon={IconBrandGithub}
-                  badge="28"
+                  badge="23"
                 />
                 <GridIconLink
                   label="LinkedIn"

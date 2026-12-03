@@ -175,7 +175,7 @@ At IBC Group the products were not interchangeable. A relationship relevant to o
 
 One public resource from that work is the [LitVM GTM execution dashboard](https://litvm-momentum.vercel.app/), a planning and execution view associated with IBC Group. It is useful here as an example of growth planning inside a specific technical context, including the kind of ecosystem questions a plan has to ask. I am not treating that material as evidence of signed partnership agreements, completed integrations, measured technical adoption, client revenue, or established commercial relationships. A plan can be serious and still be a plan.
 
-Partnership planning is an investigation of potential value.
+Partnership planning is an investigation of potential value. How a distribution relationship can be reconsidered once it leaves its original technology is the subject of [What traditional technology companies can learn from Web3 marketing](/articles/what-traditional-technology-companies-can-learn-from-web3-marketing).
 
 Partnership execution is the work of establishing the mechanism through which that value can exist.
 

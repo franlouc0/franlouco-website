@@ -15,6 +15,7 @@ import { marketingInvestmentArticle } from "./article-marketing-investment";
 import { partnershipsArticle } from "./article-partnerships";
 import { founderToOperatorArticle } from "./article-founder-transition";
 import { soloProductArticle } from "./article-solo-product";
+import { web3TransferArticle } from "./article-web3-transfer";
 
 export interface Article {
   id: string;
@@ -53,6 +54,7 @@ export const articles: Record<string, Article> = {
   "what-a-startup-actually-needs-from-a-cmo": startupCmoArticle,
   "product-led-growth-for-web3-teams": productLedGrowthArticle,
   "building-community-before-the-token": communityBeforeTokenArticle,
+  "what-traditional-technology-companies-can-learn-from-web3-marketing": web3TransferArticle,
   "how-i-decide-if-idea-is-worth-building": {
     id: "how-i-decide-if-idea-is-worth-building",
     title: "How I decide if an idea is worth building",
