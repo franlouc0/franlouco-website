@@ -47,8 +47,8 @@ export default function AboutPage() {
   return (
     <main className="flex min-h-screen flex-col bg-zinc-50 text-zinc-950 dark:bg-zinc-950 dark:text-zinc-50 lg:h-screen lg:flex-row lg:overflow-hidden">
       <SiteSidebar onContact={() => setIsContactOpen(true)} />
-      <article className="min-w-0 flex-1 overflow-y-auto px-6 pb-6 pt-6 lg:p-8">
-        <div className="flex items-center gap-2">
+      <article className="min-w-0 flex-1 lg:overflow-y-auto">
+        <div className="sticky top-0 z-20 flex items-center gap-2 bg-zinc-50/85 px-6 pb-4 pt-6 backdrop-blur-md dark:bg-zinc-950/85 lg:px-8 lg:pt-8">
           <Link href="/" className={chromeButton}>
             <ArrowLeft className="h-3 w-3" />
             Back
@@ -73,6 +73,7 @@ export default function AboutPage() {
           </button>
         </div>
 
+        <div className="px-6 pb-6 lg:px-8 lg:pb-8">
         <header className="mt-8 lg:mt-10">
           <div className="grid items-start gap-8 lg:grid-cols-[minmax(220px,0.82fr)_minmax(0,1.18fr)] lg:gap-10">
             <div className="relative order-2 aspect-[3/4] w-full max-w-sm overflow-hidden rounded-md lg:order-1 lg:max-w-none">
@@ -314,6 +315,7 @@ export default function AboutPage() {
             Current employers and advisory roles live on the experience list, so they can change without rewriting this page. They currently include COO and CMO at Amplear, advisor roles at Coompass and Superstables, and a partnership at Broadpath. Those are engagements. They are not the professional description.
           </p>
         </section>
+        </div>
 
       </article>
 
