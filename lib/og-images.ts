@@ -31,8 +31,14 @@ const ARTICLE_THEME_IMAGES: Record<string, ArticleThemeImages> = {
   "what-i-look-for-when-auditing-an-early-stage-technology-business": themePair("grid-business-audit"),
   "why-founders-need-operators-not-just-strategists": themePair("grid-founder-operator"),
   "the-hidden-cost-of-building-features-nobody-needs": themePair("grid-feature-cost"),
-  "ai-made-building-easier-distribution-is-still-hard": themePair("grid-distribution"),
-  "how-ai-is-changing-the-operating-model-of-growth-teams": themePair("grid-ai-growth"),
+  "ai-made-building-easier-distribution-is-still-hard": {
+    light: "/grid/grid-distribution-light.jpg",
+    dark: "/grid/grid-distribution-dark.jpg",
+  },
+  "how-ai-is-changing-the-operating-model-of-growth-teams": {
+    light: "/grid/grid-ai-growth-light.jpg",
+    dark: "/grid/grid-ai-growth-dark.jpg",
+  },
   "the-intersection-of-marketing-and-operations-in-early-stage-startups": {
     light: "/grid/grid-marketing-operations-light.jpg",
     dark: "/grid/grid-marketing-operations-dark.jpg",
