@@ -33,10 +33,22 @@ const ARTICLE_THEME_IMAGES: Record<string, ArticleThemeImages> = {
   "the-hidden-cost-of-building-features-nobody-needs": themePair("grid-feature-cost"),
   "ai-made-building-easier-distribution-is-still-hard": themePair("grid-distribution"),
   "how-ai-is-changing-the-operating-model-of-growth-teams": themePair("grid-ai-growth"),
-  "the-intersection-of-marketing-and-operations-in-early-stage-startups": themePair("grid-marketing-operations"),
-  "from-cmo-to-coo-connecting-strategy-with-business-execution": themePair("grid-cmo-coo"),
-  "building-a-growth-function-from-zero": themePair("grid-growth-function"),
-  "your-startup-probably-doesnt-need-more-marketing": themePair("grid-marketing-investment"),
+  "the-intersection-of-marketing-and-operations-in-early-stage-startups": {
+    light: "/grid/grid-marketing-operations-light.jpg",
+    dark: "/grid/grid-marketing-operations-dark.jpg",
+  },
+  "from-cmo-to-coo-connecting-strategy-with-business-execution": {
+    light: "/grid/grid-cmo-coo-light.jpg",
+    dark: "/grid/grid-cmo-coo-dark.jpg",
+  },
+  "building-a-growth-function-from-zero": {
+    light: "/grid/grid-growth-function-light.jpg",
+    dark: "/grid/grid-growth-function-dark.jpg",
+  },
+  "your-startup-probably-doesnt-need-more-marketing": {
+    light: "/grid/grid-marketing-investment-light.jpg",
+    dark: "/grid/grid-marketing-investment-dark.jpg",
+  },
   "why-partnerships-should-be-a-product-strategy": {
     light: "/grid/grid-partnerships-light.jpg",
     dark: "/grid/grid-partnerships-dark.jpg",
