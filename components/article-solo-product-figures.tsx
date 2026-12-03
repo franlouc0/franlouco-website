@@ -327,7 +327,7 @@ export function FounderOperatingCapacityFigure() {
     <FigureFrame
       number="09"
       title="Founder Operating Capacity"
-      description="Twenty available monthly hours, twelve required, eight remaining, which is 60% of the entered capacity. Utilisation is not a productivity score."
+      description="Twenty available monthly hours. Twelve operating hours represent 60% of the entered capacity, leaving eight hours, or 40%, available. Utilisation is not a productivity score."
       caption="A product can produce positive financial contribution while exceeding the founder's available operating capacity."
       note="Default hypothetical. If required hours exceed available hours, the excess is shown rather than hidden at 100%."
     >

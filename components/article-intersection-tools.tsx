@@ -187,7 +187,8 @@ export function GrowthAbsorptionCalculator() {
   const available = parseNonNegative(values.available);
   const backlog = parseWhole(values.backlog);
   const valid = opportunities !== null && conversion !== null && effort !== null && available !== null && backlog !== null;
-  const result = valid ? computeAbsorption({ opportunities, conversionPercent: conversion, hoursPerCustomer: effort, availableHours: available, backlog }) : null;
+  const computation = valid ? computeAbsorption({ opportunities, conversionPercent: conversion, hoursPerCustomer: effort, availableHours: available, backlog }) : null;
+  const result = computation && computation.ok ? computation : null;
   const scale = result ? Math.max(result.requiredHours, available ?? 0, 1) : 1;
 
   return (
@@ -203,7 +204,7 @@ export function GrowthAbsorptionCalculator() {
       </div>
       <button type="button" onClick={() => setValues(ABSORPTION_DEFAULTS)} className="mt-4 h-9 rounded-md border border-zinc-300 px-3 text-xs font-semibold text-zinc-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-500 dark:border-zinc-700 dark:text-zinc-300">Reset assumptions</button>
       {!valid || !result || available === null ? (
-        <p className="mt-4 text-sm text-zinc-700 dark:text-zinc-300" role="status">Enter a valid number in every field. Opportunities and backlog must be whole numbers. Conversion must be from 0 to 100. Onboarding effort must be greater than zero, so the capacity is never divided by zero.</p>
+        <p className="mt-4 text-sm text-zinc-700 dark:text-zinc-300" role="status">{computation && !computation.ok ? computation.message : "Enter a valid number in every field. Opportunities and backlog must be whole numbers. Conversion must be from 0 to 100. Onboarding effort must be greater than zero, so the capacity is never divided by zero."}</p>
       ) : (
         <div className="mt-4 space-y-4" aria-live="polite">
           <dl className="grid gap-2 text-sm text-zinc-800 sm:grid-cols-2 dark:text-zinc-200">
@@ -262,8 +263,10 @@ export function SegmentEconomicsCalculator() {
   const fields = ["aRevenue", "aCosts", "aCac", "aOnboarding", "bRevenue", "bCosts", "bCac", "bOnboarding"] as const;
   const parsed = fields.map((field) => parseNonNegative(values[field]));
   const valid = parsed.every((value) => value !== null);
-  const segmentA = valid ? computeSegment({ revenue: parsed[0] as number, directCosts: parsed[1] as number, acquisitionCost: parsed[2] as number, onboardingCost: parsed[3] as number }) : null;
-  const segmentB = valid ? computeSegment({ revenue: parsed[4] as number, directCosts: parsed[5] as number, acquisitionCost: parsed[6] as number, onboardingCost: parsed[7] as number }) : null;
+  const rawA = valid ? computeSegment({ revenue: parsed[0] as number, directCosts: parsed[1] as number, acquisitionCost: parsed[2] as number, onboardingCost: parsed[3] as number }) : null;
+  const rawB = valid ? computeSegment({ revenue: parsed[4] as number, directCosts: parsed[5] as number, acquisitionCost: parsed[6] as number, onboardingCost: parsed[7] as number }) : null;
+  const segmentA = rawA && rawA.ok ? rawA : null;
+  const segmentB = rawB && rawB.ok ? rawB : null;
 
   return (
     <section className="my-8 rounded-lg border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-900/40 sm:p-6" aria-labelledby="segment-title">
@@ -275,7 +278,7 @@ export function SegmentEconomicsCalculator() {
       </div>
       <button type="button" onClick={() => setValues(SEGMENT_DEFAULTS)} className="mt-4 h-9 rounded-md border border-zinc-300 px-3 text-xs font-semibold text-zinc-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-500 dark:border-zinc-700 dark:text-zinc-300">Reset assumptions</button>
       {!valid || !segmentA || !segmentB ? (
-        <p className="mt-4 text-sm text-zinc-700 dark:text-zinc-300" role="status">Enter a number of zero or greater in every field.</p>
+        <p className="mt-4 text-sm text-zinc-700 dark:text-zinc-300" role="status">{rawA && !rawA.ok ? rawA.message : rawB && !rawB.ok ? rawB.message : "Enter a number of zero or greater in every field."}</p>
       ) : (
         <div className="mt-4 grid gap-3 lg:grid-cols-2" aria-live="polite">
           <SegmentResult name="Segment A" result={segmentA} />
@@ -303,7 +306,7 @@ function SegmentFields({ prefix, values, onChange }: { prefix: "A" | "B"; values
   );
 }
 
-function SegmentResult({ name, result }: { name: string; result: ReturnType<typeof computeSegment> }) {
+function SegmentResult({ name, result }: { name: string; result: Extract<ReturnType<typeof computeSegment>, { ok: true }> }) {
   return (
     <div className="rounded-md border border-zinc-200 bg-white p-3 text-sm text-zinc-800 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-200">
       <p className="font-semibold text-zinc-900 dark:text-zinc-50">{name}</p>
