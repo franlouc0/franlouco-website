@@ -9,6 +9,7 @@ import { IconArrowsShuffle, IconBrandGithub, IconBrandLinkedin, IconBrandX, Icon
 import { ThemeCoverImage } from "@/components/theme-header-image";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { getArticleThemeImages } from "@/lib/og-images";
+import { METHODOLOGY_ENTRIES, OPERATING_DOMAINS } from "@/lib/methodology";
 import { SiteSidebar } from "@/components/site-sidebar";
 import { ContactModal } from "@/components/contact-modal";
 
@@ -533,6 +534,20 @@ export default function Home() {
               </div>
               </div>
             </div>
+            <section className="mx-6 mb-4 overflow-hidden rounded-lg border border-zinc-200 bg-zinc-950 text-zinc-50 dark:border-zinc-800 lg:mx-8" aria-labelledby="homepage-methodology">
+              <div className="grid gap-0 lg:grid-cols-[1.2fr_1fr]">
+                <div className="p-5 sm:p-6">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-400">Executive Methodology</p>
+                  <h2 id="homepage-methodology" className="mt-2 text-xl font-semibold tracking-tight">The Executive Operating Methodology</h2>
+                  <p className="mt-3 text-sm leading-relaxed text-zinc-300">My approach to connecting business understanding, commercial opportunity, product investment, operating capability and accountability.</p>
+                  <p className="mt-2 text-sm leading-relaxed text-zinc-400">{OPERATING_DOMAINS.length} connected operating domains, supported by {METHODOLOGY_ENTRIES.length} executive editorials, original frameworks and practical decision resources.</p>
+                  <Link href="/methodology" className="mt-4 inline-flex h-10 items-center rounded-md bg-green-400 px-4 text-sm font-semibold text-zinc-900">Explore the methodology</Link>
+                </div>
+                <div className="relative min-h-48">
+                  <Image src="/methodology/homepage.jpg" alt="Five connected operating domains surrounding a central executive decision system." fill sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover" />
+                </div>
+              </div>
+            </section>
             {/* Projects Gallery - Masonry Grid */}
             <div className="grid auto-rows-[200px] grid-cols-1 gap-4 px-6 pb-8 sm:grid-cols-2 lg:grid-cols-3 lg:px-8 lg:pb-8">
               {orderedProjects.map((project) => {

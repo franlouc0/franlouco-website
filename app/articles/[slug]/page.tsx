@@ -9,6 +9,7 @@ import { ThemeCoverImage, ThemeHeaderImage } from "@/components/theme-header-ima
 import { ContactModal } from "@/components/contact-modal";
 import { SiteSidebar } from "@/components/site-sidebar";
 import { ArticleView } from "@/components/article-view";
+import { MethodologyArticleReference } from "@/components/methodology-article-reference";
 import { getArticleById } from "@/lib/articles";
 import { calculateReadingTime } from "@/lib/article-utils";
 import { getArticleGridPath, getArticleThemeImages } from "@/lib/og-images";
@@ -353,6 +354,7 @@ export default function ArticlePage({ params }: ArticlePageProps) {
             <ArticleInfoCard article={article} variant="mobile" />
           </div>
           <ArticleView article={article} showHeader={false} />
+          <MethodologyArticleReference articleSlug={article.id} />
 
           {/* Summary / CTA - same as featured work pages */}
           <div className="mt-12 pt-8 border-t border-zinc-200 dark:border-zinc-800 flex flex-col gap-6 lg:flex-row lg:items-center lg:gap-8">

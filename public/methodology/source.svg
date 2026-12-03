@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <rect width="1600" height="900" fill="#09090b"/>
+  <g stroke="#27272a" stroke-width="1">
+    <line x1="100" y1="0" x2="100" y2="900"/>
+    <line x1="200" y1="0" x2="200" y2="900"/>
+    <line x1="300" y1="0" x2="300" y2="900"/>
+    <line x1="400" y1="0" x2="400" y2="900"/>
+    <line x1="500" y1="0" x2="500" y2="900"/>
+    <line x1="600" y1="0" x2="600" y2="900"/>
+    <line x1="700" y1="0" x2="700" y2="900"/>
+    <line x1="800" y1="0" x2="800" y2="900"/>
+    <line x1="900" y1="0" x2="900" y2="900"/>
+    <line x1="1000" y1="0" x2="1000" y2="900"/>
+    <line x1="1100" y1="0" x2="1100" y2="900"/>
+    <line x1="1200" y1="0" x2="1200" y2="900"/>
+    <line x1="1300" y1="0" x2="1300" y2="900"/>
+    <line x1="1400" y1="0" x2="1400" y2="900"/>
+    <line x1="1500" y1="0" x2="1500" y2="900"/>
+  </g>
+  <g fill="none" stroke="#4ade80" stroke-width="2">
+    <line x1="800" y1="450" x2="800" y2="170"/>
+    <line x1="800" y1="450" x2="1220" y2="320"/>
+    <line x1="800" y1="450" x2="1080" y2="700"/>
+    <line x1="800" y1="450" x2="520" y2="700"/>
+    <line x1="800" y1="450" x2="380" y2="320"/>
+  </g>
+  <g fill="none" stroke="#7dd3fc" stroke-width="1.25">
+    <line x1="800" y1="170" x2="1220" y2="320"/>
+    <line x1="1220" y1="320" x2="1080" y2="700"/>
+    <line x1="1080" y1="700" x2="520" y2="700"/>
+    <line x1="520" y1="700" x2="380" y2="320"/>
+    <line x1="380" y1="320" x2="800" y2="170"/>
+  </g>
+  <rect x="610" y="370" width="380" height="160" rx="18" fill="#18181b" stroke="#4ade80" stroke-width="2"/>
+  <text x="800" y="438" text-anchor="middle" fill="#fafafa" font-size="28" font-family="Inter, Helvetica, Arial, sans-serif">Executive decision-making</text>
+  <text x="800" y="478" text-anchor="middle" fill="#a1a1aa" font-size="20" font-family="Inter, Helvetica, Arial, sans-serif">Evidence + judgement</text>
+  <g font-family="Inter, Helvetica, Arial, sans-serif" text-anchor="middle">
+    <rect x="630" y="110" width="340" height="90" rx="14" fill="#18181b" stroke="#3f3f46"/>
+    <text x="800" y="148" fill="#fbbf24" font-size="14">01</text>
+    <text x="800" y="176" fill="#fafafa" font-size="20">Understand the Business</text>
+    <rect x="1050" y="275" width="340" height="90" rx="14" fill="#18181b" stroke="#3f3f46"/>
+    <text x="1220" y="313" fill="#fbbf24" font-size="14">02</text>
+    <text x="1220" y="341" fill="#fafafa" font-size="18">Determine the Opportunity</text>
+    <rect x="910" y="655" width="340" height="90" rx="14" fill="#18181b" stroke="#3f3f46"/>
+    <text x="1080" y="693" fill="#fbbf24" font-size="14">03</text>
+    <text x="1080" y="721" fill="#fafafa" font-size="18">Evaluate the Commitment</text>
+    <rect x="350" y="655" width="360" height="90" rx="14" fill="#18181b" stroke="#3f3f46"/>
+    <text x="530" y="693" fill="#fbbf24" font-size="14">04</text>
+    <text x="530" y="721" fill="#fafafa" font-size="18">Develop Operating Capability</text>
+    <rect x="180" y="275" width="420" height="90" rx="14" fill="#18181b" stroke="#3f3f46"/>
+    <text x="390" y="313" fill="#fbbf24" font-size="14">05</text>
+    <text x="390" y="341" fill="#fafafa" font-size="16">Establish Execution and Accountability</text>
+  </g>
+</svg>

@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ExperienceSection } from "@/components/experience-section";
 import { FeaturedArticlesSection } from "@/components/featured-articles-section";
 import { FeaturedWorkSection } from "@/components/featured-work-section";
@@ -23,6 +25,8 @@ export function SiteSidebar({
   onRandomize?: () => void;
 }) {
   const NameTag = nameAs;
+  const pathname = usePathname();
+  const methodologyActive = pathname === "/methodology";
 
   return (
     <aside
@@ -69,6 +73,16 @@ export function SiteSidebar({
               Portugal-based executive and entrepreneur, working across marketing leadership, go-to-market, operations and technology ventures, from Web2 to Web3.
             </p>
           </section>
+
+          <p className="mt-4">
+            <Link
+              href="/methodology"
+              aria-current={methodologyActive ? "page" : undefined}
+              className={`text-[13px] font-semibold underline decoration-zinc-300 underline-offset-4 ${methodologyActive ? "text-zinc-950 decoration-green-400 dark:text-zinc-50" : "text-zinc-700 dark:text-zinc-300"}`}
+            >
+              Methodology
+            </Link>
+          </p>
 
           <ExperienceSection />
           <FeaturedWorkSection />
