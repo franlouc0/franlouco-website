@@ -12,7 +12,7 @@ The source evidence is `competitive-visibility-audit-v1.md`. Original baseline r
 | --- | --- | --- |
 | Professional profile consistency | PA-007, PA-014, EA-001, EA-002, EA-003, EA-008 | Confirm the live LinkedIn list and the GitHub facts before any edit. Do not rewrite a role from an AI answer. |
 | Website retrieval investigation | PA-017, PA-015 | Include the 2 December audit retrieval failure in the 8 December review. Do not change crawler policy, DNS, firewall settings, or application code from this plan. |
-| Executive media kit | EA-014 | Owner approved the biographies and the landscape one-pager on 3 December 2026. The PDF is integrated locally and is not deployed. Downloadable photography and production validation remain open. |
+| Executive media kit | EA-014 | Owner approved the biographies and the landscape one-pager on 3 December 2026. The landscape PDF is live from commit `ddcc6bf`. Downloadable photography remains open. The portrait edition and media asset archive stay deferred. |
 | Historical reference verification | EA-018, PA-008 | Initial pass complete. Outstanding pages stay open. Keep historical titles dated. |
 | Ten relevant external contacts | New activity, not yet a named list | A research list only. Sending the ten is not authorised by this file. |
 | Four LinkedIn editorial posts | EA-019 | Ready for planning. Drafts only until the owner chooses to publish. |
@@ -62,4 +62,4 @@ Secondary research names from the original brief stay queued behind the primary 
 
 The priority LinkedIn and GitHub implementation is owner-confirmed. It is not a commitment that the 30-day profile row above has been publicly re-verified. Skills optimisation, the historical GitHub account, the www repository website field, and the X IBC badge stay deferred. Contra is out of scope.
 
-PA-008's initial verification and expansion pass is complete. Detailed outstanding verification remains open. EA-014 biographies are owner-approved and the landscape one-pager is integrated locally. PDF deployment, photography, and production validation remain open. EA-019 is ready for planning. PA-015 and PA-017 remain the 8 December 2026 review. PA-010 is ready for external authority acquisition planning and is still not outreach. Profile improvements and the new reference rows are not inferred to have changed the benchmark rates in the table above.
+PA-008's initial verification and expansion pass is complete. Detailed outstanding verification remains open. EA-014 biographies are owner-approved and the landscape one-pager is live. Photography remains open. The portrait edition and media asset archive stay deferred. EA-019 is ready for planning. PA-015 and PA-017 remain the 8 December 2026 review. PA-010 is ready for external authority acquisition planning and is still not outreach. Profile improvements and the new reference rows are not inferred to have changed the benchmark rates in the table above.
