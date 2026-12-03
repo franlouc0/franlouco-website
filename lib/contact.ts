@@ -1,5 +1,6 @@
 export const INQUIRY_OPTIONS = [
   { value: "marketing-growth", label: "Marketing & Growth Strategy" },
+  { value: "operating-methodology", label: "Executive Operating Methodology" },
   { value: "ido-token", label: "IDO/Token Launch Consultation" },
   { value: "community", label: "Community Building & Engagement" },
   { value: "partnership", label: "Partnership Opportunities" },
