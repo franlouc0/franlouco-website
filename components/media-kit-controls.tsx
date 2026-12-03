@@ -105,6 +105,54 @@ export function TrackedExternalLink({
   );
 }
 
+const pdfActionClass =
+  "inline-flex min-h-11 items-center justify-center rounded-md border border-zinc-300 px-3 py-2 text-sm font-semibold text-zinc-900 hover:border-green-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-400 dark:border-zinc-700 dark:text-zinc-50";
+
+export function PdfResourceActions({
+  href,
+  filename,
+  resourceId,
+  orientation,
+  contentVersion,
+}: {
+  href: string;
+  filename: string;
+  resourceId: string;
+  orientation: string;
+  contentVersion: string;
+}) {
+  const params = {
+    page_path: "/media",
+    resource_id: resourceId,
+    file_format: "pdf",
+    orientation,
+    content_version: contentVersion,
+  };
+
+  return (
+    <div className="mt-4 flex flex-wrap gap-2">
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={pdfActionClass}
+        onClick={() => trackMediaEvent("media_pdf_view_click", params)}
+      >
+        View PDF
+        <span className="sr-only"> (opens in a new tab)</span>
+      </a>
+      <a
+        href={href}
+        download={filename}
+        className={pdfActionClass}
+        onClick={() => trackMediaEvent("media_pdf_download", params)}
+      >
+        Download PDF
+      </a>
+    </div>
+  );
+}
+
 export function TrackedProfileLink({ href, label, contactType }: { href: string; label: string; contactType: string }) {
   return (
     <a

@@ -1,3 +1,4 @@
+import { FileText } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { ThemeCoverImage } from "@/components/theme-header-image";
@@ -8,6 +9,8 @@ import {
   biographies,
   caseStudies,
   experience,
+  formatFileSize,
+  mediaResources,
   pillars,
   primaryArticleIds,
   profiles,
@@ -16,7 +19,7 @@ import {
   supportingArticleIds,
   topics,
 } from "@/lib/media-kit";
-import { CopyTextButton, MediaEnquiryButton, TrackedExternalLink, TrackedProfileLink } from "@/components/media-kit-controls";
+import { CopyTextButton, MediaEnquiryButton, PdfResourceActions, TrackedExternalLink, TrackedProfileLink } from "@/components/media-kit-controls";
 
 const linkClass = "font-medium text-green-700 underline decoration-green-400 underline-offset-2 dark:text-green-400";
 
@@ -63,6 +66,7 @@ export function MediaKitContent() {
           </div>
         </div>
         <nav className="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-sm" aria-label="On this page">
+          <a className={linkClass} href="#resources">Media resources</a>
           <a className={linkClass} href="#biographies">Biographies</a>
           <a className={linkClass} href="#expertise">Expertise</a>
           <a className={linkClass} href="#speaking">Speaking topics</a>
@@ -70,6 +74,33 @@ export function MediaKitContent() {
           <a className={linkClass} href="#references">References</a>
         </nav>
       </header>
+
+      <section id="resources" className="mt-14 scroll-mt-8" aria-labelledby="resources-heading">
+        <h2 id="resources-heading" className="text-xl font-semibold">Media Resources</h2>
+        <div className="mt-4 space-y-3">
+          {mediaResources.map((resource) => (
+            <article key={resource.id} className="rounded-md border border-zinc-200 p-4 dark:border-zinc-800">
+              <div className="flex items-start gap-3">
+                <FileText className="mt-0.5 h-5 w-5 shrink-0 text-zinc-700 dark:text-zinc-300" aria-hidden="true" />
+                <div className="min-w-0">
+                  <h3 className="text-sm font-semibold text-zinc-950 dark:text-zinc-50">{resource.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">{resource.description}</p>
+                  <p className="mt-2 text-xs text-zinc-600 dark:text-zinc-400">
+                    PDF · A4 landscape · {resource.pageCount} page · {formatFileSize(resource.fileSizeBytes)}
+                  </p>
+                  <PdfResourceActions
+                    href={resource.href}
+                    filename={resource.filename}
+                    resourceId={resource.id}
+                    orientation={resource.orientation}
+                    contentVersion={resource.contentVersion}
+                  />
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
 
       <section id="biographies" className="mt-14 scroll-mt-8" aria-labelledby="biographies-heading">
         <h2 id="biographies-heading" className="text-xl font-semibold">Official biographies</h2>

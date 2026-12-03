@@ -19,7 +19,7 @@ Start with [status.md](status.md).
 | [external-reference-verification-v1.md](external-reference-verification-v1.md) | PA-008 public-source pass, 2 December 2026. 29 reference records. Not a benchmark update. |
 | [professional-evidence-matrix.md](professional-evidence-matrix.md) | Claim-level external evidence used by the media kit. The matrix is not the kit. |
 | [executive-media-kit-v1.md](executive-media-kit-v1.md) | EA-014 biographies, owner-approved 3 December 2026. |
-| [executive-one-pager-v1.md](executive-one-pager-v1.md) | One-page copy. No PDF has been produced. |
+| [executive-one-pager-v1.md](executive-one-pager-v1.md) | Earlier portrait copy. The approved landscape PDF is linked from `/media` and is not deployed. |
 | [media-kit-asset-inventory.md](media-kit-asset-inventory.md) | Existing public assets and missing proposed files. |
 | [media-page-implementation-spec.md](media-page-implementation-spec.md) | `/media` specification. Implemented locally on 3 December 2026. |
 | [media-page-implementation-log-2026-12-03.md](media-page-implementation-log-2026-12-03.md) | What was built locally, and what was not deployed. |

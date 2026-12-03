@@ -39,7 +39,7 @@ Public sections, in order:
 10. Approved photography and downloadable resources. Omit any control whose file does not exist.
 11. Professional enquiries.
 
-Copy comes from [executive-media-kit-v1.md](executive-media-kit-v1.md) after owner approval. Do not publish a biography marked pending. Do not publish the one-pager as a download until `executive-one-pager-v1.md` has a corresponding PDF that has been visually checked.
+Copy comes from [executive-media-kit-v1.md](executive-media-kit-v1.md) after owner approval. Do not publish a biography marked pending. The landscape one-pager was visually approved on 3 December 2026 and is the only download. Do not add a second edition or a photography download until that file exists and has been checked.
 
 ## Structured data
 
@@ -85,7 +85,8 @@ Proposed events, all without message text, email, or name:
 | --- | --- | --- |
 | `media_kit_view` | The approved page is viewed. | `page_path` = `/media`. |
 | `bio_copy` | A biography copy control succeeds. | `bio_id` = `micro`, `short`, `medium`, `long`, or `speaker`. `method` = `clipboard` or `fallback`. |
-| `media_pdf_download` | A click on a PDF control. Do not add the control until the PDF exists. | `asset_id` = `executive-one-pager`. `interaction` = `click`. This is not confirmed delivery. |
+| `media_pdf_view_click` | A click on View PDF. | `page_path` = `/media`. `resource_id` = `executive-one-pager`. `file_format` = `pdf`. `orientation` = `landscape`. `content_version` = `v2`. This is viewing intent, not a download and not confirmed reading. |
+| `media_pdf_download` | A click on Download PDF. | Same parameters as the view event. This is download intent, not confirmed delivery. Do not fire it for View PDF. If the GA4 property has enhanced measurement for file downloads, that automatic `file_download` event can also fire because both actions use the PDF URL. The custom events stay separate so the two intents are not collapsed. |
 | `media_asset_download` | A click on an approved file control. | `asset_id`. `interaction` = `click`. Not confirmed delivery. |
 | `media_reference_click` | A click on a selected reference. | `ref_id`, for example `R-016`. Do not send the full URL if the identifier is enough. |
 | `media_contact_click` | A click that opens the existing contact form. | `destination` = `contact_form`. This is not a qualified enquiry. The form submission remains outside GA4. |

@@ -140,3 +140,37 @@ export const profiles = [
   { label: "GitHub", href: "https://github.com/franlouc0", type: "github" },
   { label: "X", href: "https://x.com/franagl", type: "x" },
 ] as const;
+
+export type MediaResource = {
+  id: string;
+  title: string;
+  description: string;
+  href: string;
+  filename: string;
+  format: "pdf";
+  orientation: "landscape" | "portrait";
+  pageCount: number;
+  /** Measured byte length of the public file. Display uses this value. */
+  fileSizeBytes: number;
+  contentVersion: string;
+};
+
+export const mediaResources: readonly MediaResource[] = [
+  {
+    id: "executive-one-pager",
+    title: "Executive One-Pager",
+    description: "A concise overview of my professional background, areas of expertise, selected writing and public references.",
+    href: "/media/francisco-lourenco-executive-one-pager.pdf",
+    filename: "francisco-lourenco-executive-one-pager.pdf",
+    format: "pdf",
+    orientation: "landscape",
+    pageCount: 1,
+    fileSizeBytes: 1326988,
+    contentVersion: "v2",
+  },
+];
+
+export function formatFileSize(bytes: number): string {
+  const megabytes = bytes / 1_000_000;
+  return `${megabytes.toFixed(2)} MB`;
+}

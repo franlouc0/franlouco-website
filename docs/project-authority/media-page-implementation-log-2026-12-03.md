@@ -83,4 +83,10 @@ The full-page capture returned the visible viewport rather than the whole scroll
 
 ## Still open
 
-PDF production, downloadable photography, deployment, live production validation, and external distribution. The real clipboard write was not confirmed in this browser. The shared contact modal does not close on Escape or restore focus. PA-015 and PA-017 stay on 8 December 2026. The benchmark file was not edited.
+Downloadable photography, deployment of the PDF integration, live production PDF verification, and external distribution. The real clipboard write was not confirmed in this browser. The shared contact modal does not close on Escape or restore focus. PA-015 and PA-017 stay on 8 December 2026. The benchmark file was not edited.
+
+## PDF integration, 3 December 2026
+
+The owner approved `francisco-lourenco-executive-one-pager-landscape-v2.pdf`. The unchanged file is `public/media/francisco-lourenco-executive-one-pager.pdf`, SHA-256 `d9867ced57365c4f46f814a727a827e53701d4eaa63bb9b09e89096f213d2733`, 1,326,988 bytes, one A4 landscape page. `/media` shows one Media Resources card with View PDF and Download PDF. View sends `media_pdf_view_click`. Download sends `media_pdf_download`. A click is not confirmed delivery. The PDF is not in the sitemap. This integration is local and is not deployed. The embedded portrait is not a separate press download.
+
+Local production QA on 3 December 2026 used `npx next start -p 3010`. `/media` returned 200 as HTML. The PDF returned 200 as `application/pdf` with `Content-Length: 1326988`. The browser PDF viewer showed page 1 of 1. Horizontal overflow was 0 at 320, 390, 768, 1024, and 1440. Light and dark were both checked. The download attribute is `francisco-lourenco-executive-one-pager.pdf`. An operating-system save was not completed: the test click was cancelled so the page stayed open. Both custom events appeared in `dataLayer`. A localhost page view and `media_kit_view` did reach GA4 because the regional collect host was outside the block list. The PDF events were not confirmed as a separate network delivery.

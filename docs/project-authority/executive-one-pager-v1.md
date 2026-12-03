@@ -2,7 +2,7 @@
 
 Copy for a future A4 portrait PDF. 3 December 2026.
 
-The PDF has not been produced. Do not link to a download until a file exists and has passed a visual check. This page is selectable-text copy only.
+The approved public file is a separate landscape edition, not this portrait draft. On 3 December 2026 the owner approved `francisco-lourenco-executive-one-pager-landscape-v2.pdf`. The public copy is `public/media/francisco-lourenco-executive-one-pager.pdf`. It is PDF 1.7, one A4 landscape page (841.89 × 595.28 pt), 1,326,988 bytes, SHA-256 `d9867ced57365c4f46f814a727a827e53701d4eaa63bb9b09e89096f213d2733`. Eleven embedded links were present in the supplied file and were not removed. The portrait inside that PDF was prepared with AI-assisted background removal from the supplied photograph. It is not recorded here as an unaltered original, and it is not a separate downloadable press photograph. This markdown remains the earlier portrait copy. It is not the distributed PDF.
 
 Brand for the later file: Inter, the existing zinc palette, and the existing lime green (`green-400`). One page. Clickable links. No unverified commercial metrics.
 

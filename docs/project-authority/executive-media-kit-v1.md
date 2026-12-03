@@ -2,7 +2,7 @@
 
 Owner-approved 3 December 2026. The public page is implemented locally at `/media` and is not deployed.
 
-The biographies below are the approved public text. Approval is not independent verification. Held metrics stay out of the page. No PDF or downloadable photograph exists.
+The biographies below are the approved public text. Approval is not independent verification. Held metrics stay out of the page. The owner approved the landscape executive one-pager on 3 December 2026. `/media` links to that one PDF. No separate photography download exists.
 
 Evidence limits are in [professional-evidence-matrix.md](professional-evidence-matrix.md), [external-reference-verification-v1.md](external-reference-verification-v1.md), and [data/media-kit-claims.csv](data/media-kit-claims.csv). Claim IDs below use that register.
 
