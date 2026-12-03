@@ -30,25 +30,13 @@ export const web3TransferArticle: Article = {
   content: `
 :::lead The most valuable lessons from Web3 marketing have surprisingly little to do with blockchain. They concern participation, relationships, distribution and the value customers can create together.
 
-:::quote The most interesting lessons from working in Web3 have very little to do with blockchain.
-
 ## Introduction
 
-Some of the most interesting lessons I have learned from working in Web3 have very little to do with blockchain.
+Working across traditional B2B environments, blockchain products and broader executive responsibilities, I have found the distinction between Web3 and traditional marketing less useful than it first appears.
 
-They concern how people participate in technology products, how communities develop around shared interests, how commercial relationships influence distribution and how businesses can create value beyond conventional marketing communication.
+The technologies differ. The economic mechanisms differ. The behaviour a business is trying to encourage is often the same. A SaaS company wants customers to understand the product, adopt it, keep using it and recommend it. A developer platform wants technical teams to build with its infrastructure and contribute useful knowledge. A marketplace wants participants to create value for one another. A blockchain product may pursue those same objectives through different mechanisms.
 
-Having worked across traditional B2B environments, blockchain products, technology growth strategy and broader executive responsibilities, I have increasingly found the distinction between Web3 and traditional marketing less useful than it initially appears.
-
-The technologies may be different. The economic mechanisms may be different. The behaviour businesses are trying to encourage is often remarkably similar.
-
-A SaaS company wants customers to understand its product, adopt it, continue using it and recommend it to others. A developer platform wants technical teams to build with its infrastructure, contribute useful knowledge and create complementary applications. A marketplace wants participants to create value for one another. A blockchain product may pursue many of those same objectives, although the mechanisms through which participation occurs can differ substantially.
-
-What makes Web3 particularly interesting from a marketing perspective is the extent to which some products have experimented with involving people in the development, communication and distribution of the product itself.
-
-Not every experiment has been successful. Some have confused financial incentives with genuine customer demand. Others have mistaken speculative attention for community strength. I have written about that distinction inside Web3 in [Product-led growth for Web3 teams](/articles/product-led-growth-for-web3-teams) and in [Building community before the token](/articles/building-community-before-the-token). This essay asks a different question: which of the underlying mechanisms still deserve attention once the blockchain context is removed.
-
-The opportunity is not to reproduce Web3 marketing. It is to understand which underlying mechanisms deserve to be applied elsewhere.
+Some of those products have gone further, and involved people in developing, explaining and distributing the product itself. Not every experiment worked. Some confused financial incentives with customer demand. Others mistook speculative attention for community strength. I have written about that distinction inside Web3 in [Product-led growth for Web3 teams](/articles/product-led-growth-for-web3-teams) and in [Building community before the token](/articles/building-community-before-the-token). This essay asks which of those mechanisms still deserve attention once the blockchain context is removed.
 
 :::quote The opportunity is not to reproduce Web3 marketing. It is to understand which underlying mechanisms deserve to be applied elsewhere.
 
@@ -60,9 +48,7 @@ An audience and a participating community represent different relationships with
 
 My founder-level experience at [Polkamarkets](/work/how-we-raised-715k-ido) exposed me to the importance of this distinction. Developing and communicating a blockchain prediction market involved more than explaining a conventional software proposition. It also required consideration of how people understood unfamiliar product mechanisms, discussed them and potentially participated in the product. That experience is historical co-founder and marketing leadership. It is not a claim that every participant became a customer, or that holding a token was evidence of product adoption.
 
-Community interaction could serve several different purposes. It could provide education. It could reveal misunderstandings. It could create opportunities for peer-to-peer knowledge exchange. It could provide product feedback. It could influence how other people understood the proposition.
-
-None of those outcomes necessarily required a token. The relevant lesson for traditional technology companies is that customer communication does not need to remain a one-directional activity. A business can create opportunities for customers, users, developers and commercial partners to contribute to the environment surrounding the product. The important question is whether those contributions create useful value.
+That interaction could educate people, reveal misunderstandings, support peer exchange, surface product feedback and shape how others understood the proposition. None of those outcomes required a token. Customer communication does not have to stay one-directional. The useful question is whether customers, users, developers or commercial partners are contributing something the surrounding product environment actually needs.
 
 ## The Community Value Spectrum
 
