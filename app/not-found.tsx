@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { NotFoundExperience } from "@/components/not-found-experience";
+import { getLatestArticle } from "@/lib/articles";
 
 export const metadata: Metadata = {
   title: "Page not found",
@@ -7,5 +8,6 @@ export const metadata: Metadata = {
 };
 
 export default function NotFound() {
-  return <NotFoundExperience />;
+  const latest = getLatestArticle();
+  return <NotFoundExperience latestHref={latest ? `/articles/${latest.id}` : undefined} />;
 }

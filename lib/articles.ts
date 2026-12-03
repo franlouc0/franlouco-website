@@ -677,6 +677,11 @@ If a handful of AI-generated concepts can open this many possibilities, imagine 
   },
 };
 
+/** First registered article. The registry is ordered newest first. */
+export function getLatestArticle(): Article | undefined {
+  return Object.values(articles)[0];
+}
+
 export function getArticleById(id: string): Article | undefined {
   return articles[id];
 }

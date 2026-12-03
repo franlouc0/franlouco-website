@@ -55,10 +55,12 @@ function ParticleField() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const context = canvas.getContext("2d");
-    if (!context) return;
+    const canvasNode = canvasRef.current;
+    if (!canvasNode) return;
+    const contextNode = canvasNode.getContext("2d");
+    if (!contextNode) return;
+    const canvas: HTMLCanvasElement = canvasNode;
+    const context: CanvasRenderingContext2D = contextNode;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let width = 0;
@@ -128,7 +130,7 @@ function ParticleField() {
   return <canvas ref={canvasRef} aria-hidden className="pointer-events-none fixed inset-0 h-full w-full" />;
 }
 
-export function NotFoundExperience() {
+export function NotFoundExperience({ latestHref }: { latestHref?: string }) {
   const [index, setIndex] = useState(0);
 
   function anotherExcuse() {
@@ -178,13 +180,14 @@ export function NotFoundExperience() {
           <Link href="/about" className="text-zinc-300 underline-offset-4 hover:underline">
             About
           </Link>
-          {" · "}
-          <Link
-            href="/articles/from-cmo-to-coo-connecting-strategy-with-business-execution"
-            className="text-zinc-300 underline-offset-4 hover:underline"
-          >
-            Latest article
-          </Link>
+          {latestHref ? (
+            <>
+              {" · "}
+              <Link href={latestHref} className="text-zinc-300 underline-offset-4 hover:underline">
+                Latest article
+              </Link>
+            </>
+          ) : null}
         </p>
         </div>
       </div>
