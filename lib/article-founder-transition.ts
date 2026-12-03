@@ -16,7 +16,6 @@ export const founderToOperatorArticle: Article = {
   author: "Francisco Lourenço",
   category: "Executive & Entrepreneurial Leadership",
   language: "en-GB",
-  sharedHeader: true,
   tags: [
     "Entrepreneurship",
     "Executive Leadership",

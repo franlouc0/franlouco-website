@@ -16,7 +16,10 @@ export type ArticleThemeImages = { light: string; dark: string };
 
 /** Same drawing, with the light wash and the dark wash. The fundraising article stays on its product image. */
 const ARTICLE_THEME_IMAGES: Record<string, ArticleThemeImages> = {
-  "product-led-growth-for-web3-teams": themePair("grid-plg-web3"),
+  "product-led-growth-for-web3-teams": {
+    light: "/grid/grid-plg-web3-light.jpg",
+    dark: "/grid/grid-plg-web3-dark.jpg",
+  },
   "building-community-before-the-token": {
     light: "/grid/grid-community-before-token-light.jpg",
     dark: "/grid/grid-community-before-token-dark.jpg",
@@ -25,14 +28,26 @@ const ARTICLE_THEME_IMAGES: Record<string, ArticleThemeImages> = {
     light: "/grid/grid-raise-launch-light.jpg",
     dark: "/grid/grid-raise-launch-dark.jpg",
   },
-  "what-a-startup-actually-needs-from-a-cmo": themePair("grid-startup-cmo"),
-  "why-most-startup-growth-strategies-fail-at-execution": themePair("grid-growth-execution"),
+  "what-a-startup-actually-needs-from-a-cmo": {
+    light: "/grid/grid-startup-cmo-light.jpg",
+    dark: "/grid/grid-startup-cmo-dark.jpg",
+  },
+  "why-most-startup-growth-strategies-fail-at-execution": {
+    light: "/grid/grid-growth-execution-light.jpg",
+    dark: "/grid/grid-growth-execution-dark.jpg",
+  },
   "go-to-market-is-an-operating-system-not-a-presentation": {
     light: "/grid/grid-gtm-os-light.jpg",
     dark: "/grid/grid-gtm-os-dark.jpg",
   },
-  "what-i-look-for-when-auditing-an-early-stage-technology-business": themePair("grid-business-audit"),
-  "why-founders-need-operators-not-just-strategists": themePair("grid-founder-operator"),
+  "what-i-look-for-when-auditing-an-early-stage-technology-business": {
+    light: "/grid/grid-business-audit-light.jpg",
+    dark: "/grid/grid-business-audit-dark.jpg",
+  },
+  "why-founders-need-operators-not-just-strategists": {
+    light: "/grid/grid-founder-operator-light.jpg",
+    dark: "/grid/grid-founder-operator-dark.jpg",
+  },
   "the-hidden-cost-of-building-features-nobody-needs": {
     light: "/grid/grid-feature-cost-light.jpg",
     dark: "/grid/grid-feature-cost-dark.jpg",
@@ -69,6 +84,10 @@ const ARTICLE_THEME_IMAGES: Record<string, ArticleThemeImages> = {
     light: "/grid/grid-solo-product-light.jpg",
     dark: "/grid/grid-solo-product-dark.jpg",
   },
+  "from-founder-to-operator-what-changes-when-you-become-responsible-for-execution": {
+    light: "/grid/grid-founder-transition-light.jpg",
+    dark: "/grid/grid-founder-transition-dark.jpg",
+  },
 };
 
 function themePair(name: string): ArticleThemeImages {
@@ -81,7 +100,6 @@ function themePair(name: string): ArticleThemeImages {
 /** Single image for shares. Dark wash matches the site default. Fundraising keeps its product image. */
 const ARTICLE_GRID_IMAGES: Record<string, string> = {
   "imagining-ai-powered-fundraising-nonprofits": "/grid/grid-redcross.png",
-  "from-founder-to-operator-what-changes-when-you-become-responsible-for-execution": "/grid/grid-founder-transition.jpg",
   ...Object.fromEntries(
     Object.entries(ARTICLE_THEME_IMAGES).map(([id, images]) => [id, images.dark])
   ),
