@@ -150,6 +150,13 @@ export default function AboutPage() {
                 <p>
                   I am based in Portugal. From 2012 the roles were here: content at ZON Optimus, performance media at Havas, then digital marketing and e-business at Würth Portugal. Since 2020 the companies have been technology businesses, including partnerships at BEPRO Network, co-founding Polkamarkets as CMO, and growth across a portfolio at IBC Group. Alongside that I advise and partner with other teams. I am currently COO and CMO at Amplear.
                 </p>
+                <p>
+                  Approved biographies, speaking topics and public references are in the{" "}
+                  <Link href="/media" className={linkClass}>
+                    media kit
+                  </Link>
+                  .
+                </p>
               </div>
             </div>
           </div>

@@ -1,6 +1,6 @@
 # Media page implementation specification
 
-Phase A only. Do not build `/media` from this file until the owner approves the copy.
+Implemented locally on 3 December 2026. Not deployed. The page follows this specification. See [media-page-implementation-log-2026-12-03.md](media-page-implementation-log-2026-12-03.md).
 
 Proposed route: https://franlou.co/media
 

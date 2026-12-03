@@ -32,8 +32,10 @@ Typography in `app/layout.tsx` is Inter. The lime accent already used on the sit
 | Vertical executive portrait, as a distinct crop from the About photograph | Not prepared. The About file is vertical, but it has not been approved as a media-kit master. |
 | Horizontal editorial portrait | Not in the repository. |
 | Media-kit social sharing artwork | Not in the repository. |
-| Executive one-pager PDF | Not produced. Copy is in `executive-one-pager-v1.md`. |
-| Downloadable media asset archive | Not produced. |
+| Executive one-pager PDF | Not produced. Copy is in `executive-one-pager-v1.md`. The public page does not link to it. |
+| Downloadable media asset archive | Not produced. The public page does not link to it. |
+
+The public page displays `public/francisco-lourenco.jpg` in the hero. That use is on-page display, not a press download. `public/opengraph-image2.png` is the Open Graph fallback for `/media`. No dedicated media-kit social artwork was created.
 
 No event photograph was added. No download link should point at these missing files.
 

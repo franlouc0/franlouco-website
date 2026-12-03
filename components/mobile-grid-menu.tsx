@@ -112,6 +112,9 @@ export function MobileGridMenu({
           <Link href="/about" className={itemClass} onClick={() => setOpen(false)}>
             About me
           </Link>
+          <Link href="/media" className={itemClass} onClick={() => setOpen(false)}>
+            Media kit
+          </Link>
           {onFeaturedWork ? (
             <button type="button" className={itemClass} aria-pressed={sortMode === "work"} onClick={() => closeAnd(onFeaturedWork)}>
               <IconBriefcase size={18} stroke={1.75} aria-hidden="true" />

@@ -54,6 +54,8 @@ Do not add a profile from a guessed username. Do not add Lisbon unless a visible
 
 The biography is `/about`. It is ordinary HTML, linked from the homepage, the work and article sidebars, the Useless Ads byline, and each article byline. The homepage stays a portfolio. Do not mark the homepage as `ProfilePage`.
 
+`/media` is the public media kit, added locally on 3 December 2026 and not yet deployed. It emits a WebPage node whose `about` is `https://franlou.co/#person`. It does not emit a second Person. The sitemap lists the apex URL once. Held commercial metrics stay off the kit cards. A local page is not an indexed page, and it is not evidence of an AI mention.
+
 `/about` emits `ProfilePage` with `mainEntity` pointing at `https://franlou.co/#person`. It does not repeat a second Person object. The visible biography and the Person `description` say the same thing.
 
 ## Article metadata

@@ -74,6 +74,13 @@ export function SiteSidebar({
               >
                 Professional profile →
               </Link>
+              {" "}
+              <Link
+                href="/media"
+                className="whitespace-nowrap text-green-700 underline decoration-green-400 underline-offset-2 hover:text-green-800 dark:text-green-400"
+              >
+                Media kit →
+              </Link>
             </p>
           </section>
 

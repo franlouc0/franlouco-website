@@ -1,8 +1,8 @@
 # Executive media kit, v1.0
 
-Phase A content draft. 3 December 2026.
+Owner-approved 3 December 2026. The public page is implemented locally at `/media` and is not deployed.
 
-This file prepares an executive media kit for Francisco Lourenço. It is not a public page, not a CV, and not owner-approved copy. Biographies below are proposed canonical text, pending owner approval. No outreach, PDF, photograph commission, or `/media` page follows from this draft.
+The biographies below are the approved public text. Approval is not independent verification. Held metrics stay out of the page. No PDF or downloadable photograph exists.
 
 Evidence limits are in [professional-evidence-matrix.md](professional-evidence-matrix.md), [external-reference-verification-v1.md](external-reference-verification-v1.md), and [data/media-kit-claims.csv](data/media-kit-claims.csv). Claim IDs below use that register.
 
