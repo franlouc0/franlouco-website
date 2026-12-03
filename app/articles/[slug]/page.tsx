@@ -3,8 +3,8 @@
 import { use, useState, useEffect, useRef } from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowLeft, Share2, Check } from "lucide-react";
+import { ThemeHeaderImage } from "@/components/theme-header-image";
 import { ContactModal } from "@/components/contact-modal";
 import { SiteSidebar } from "@/components/site-sidebar";
 import { ArticleView } from "@/components/article-view";
@@ -223,14 +223,8 @@ export default function ArticlePage({ params }: ArticlePageProps) {
               : undefined
           }
         >
-          <Image
-            src="/dark-mode-header-image.jpg"
-            alt=""
-            fill
-            className="object-cover"
-            priority
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-black/80" />
+          <ThemeHeaderImage alt="" />
+          <div className="absolute inset-0 bg-gradient-to-b from-white/45 via-white/10 to-white/55 dark:from-black/80 dark:via-black/50 dark:to-black/80" />
 
           {/* Back + Share - top left (same style as work page) */}
           <div className="absolute top-6 left-6 z-30 flex items-center gap-2 lg:top-8 lg:left-8">
@@ -276,7 +270,7 @@ export default function ArticlePage({ params }: ArticlePageProps) {
           >
             <div className="w-full min-w-0 max-w-full lg:max-w-[calc(100%-16rem)]">
               <h1
-                className="text-left text-3xl font-extrabold leading-tight tracking-tight text-white drop-shadow-2xl transition-[font-size] duration-100 ease-out sm:text-4xl lg:text-5xl"
+                className="text-left text-3xl font-extrabold leading-tight tracking-tight text-zinc-950 drop-shadow-sm transition-[font-size] duration-100 ease-out dark:text-white dark:drop-shadow-2xl sm:text-4xl lg:text-5xl"
                 style={
                   scrollProgress > 0
                     ? {
@@ -295,7 +289,7 @@ export default function ArticlePage({ params }: ArticlePageProps) {
                 {article.title}
               </h1>
               {article.subtitle ? (
-                <p className="mt-3 max-w-2xl text-base font-medium leading-snug text-white/85 sm:text-lg">
+                <p className="mt-3 max-w-2xl text-base font-medium leading-snug text-zinc-800 dark:text-white/85 sm:text-lg">
                   {article.subtitle}
                 </p>
               ) : null}

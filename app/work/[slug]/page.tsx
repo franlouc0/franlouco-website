@@ -8,6 +8,7 @@ import { ContactModal } from "@/components/contact-modal";
 import { SiteSidebar } from "@/components/site-sidebar";
 import { IbcCaseStudy } from "@/components/ibc-case-study";
 import { UselessAdsCaseStudy } from "@/components/useless-ads-case-study";
+import { ThemeHeaderImage } from "@/components/theme-header-image";
 import { use, useState, useEffect, useRef } from "react";
 import { getWorkById, relatedWork, type Work } from "@/lib/work";
 import { getYouTubeVideoId } from "@/lib/utils";
@@ -431,10 +432,8 @@ export default function WorkPage({ params }: WorkPageProps) {
           }
         >
           {/* Header Image - Full width */}
-          <Image
-            src="/dark-mode-header-image.jpg"
+          <ThemeHeaderImage
             alt={work.company}
-            fill
             className={
               work.id === "driving-growth-web3-blockchain"
                 ? "object-cover object-[72%_center]"
@@ -442,17 +441,16 @@ export default function WorkPage({ params }: WorkPageProps) {
                   ? "object-cover object-center"
                   : "object-cover"
             }
-            priority
           />
           
           {/* Overlay for text readability - stronger on top and bottom */}
           <div
             className={
               work.id === "driving-growth-web3-blockchain"
-                ? "absolute inset-0 bg-gradient-to-r from-black/75 via-black/35 to-black/25"
+                ? "absolute inset-0 bg-gradient-to-r from-white/60 via-white/20 to-transparent dark:from-black/75 dark:via-black/35 dark:to-black/25"
                 : work.id === "i-built-an-advertising-platform-that-promises-nothing"
-                  ? "absolute inset-0 bg-gradient-to-b from-black/75 via-black/55 to-black/80"
-                  : "absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-black/80"
+                  ? "absolute inset-0 bg-gradient-to-b from-white/45 via-white/15 to-white/55 dark:from-black/75 dark:via-black/55 dark:to-black/80"
+                  : "absolute inset-0 bg-gradient-to-b from-white/45 via-white/10 to-white/55 dark:from-black/80 dark:via-black/50 dark:to-black/80"
             }
           />
           
@@ -501,7 +499,7 @@ export default function WorkPage({ params }: WorkPageProps) {
           >
             <div className="w-3/4 min-w-0 lg:w-full lg:max-w-[calc(100%-19.5rem)]">
               <h1 
-                className="mb-2 text-left text-3xl font-extrabold tracking-tight text-white drop-shadow-2xl transition-[font-size] duration-100 ease-out sm:text-4xl lg:text-5xl"
+                className="mb-2 text-left text-3xl font-extrabold tracking-tight text-zinc-950 drop-shadow-sm transition-[font-size] duration-100 ease-out dark:text-white dark:drop-shadow-2xl sm:text-4xl lg:text-5xl"
                 style={
                   scrollProgress > 0
                     ? {
@@ -520,7 +518,7 @@ export default function WorkPage({ params }: WorkPageProps) {
                 {work.title}
               </h1>
               <p 
-                className="text-sm text-white/90 drop-shadow-lg transition-[font-size] duration-100 ease-out sm:text-base lg:text-lg"
+                className="text-sm text-zinc-800 drop-shadow-sm transition-[font-size] duration-100 ease-out dark:text-white/90 dark:drop-shadow-lg sm:text-base lg:text-lg"
                 style={
                   scrollProgress > 0
                     ? {

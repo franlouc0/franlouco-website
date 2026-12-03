@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { ExperienceSection } from "@/components/experience-section";
 import { FeaturedArticlesSection } from "@/components/featured-articles-section";
 import { FeaturedWorkSection } from "@/components/featured-work-section";
@@ -67,20 +66,7 @@ export function SiteSidebar({
               About Francisco Lourenço
             </h2>
             <p className="text-[13px] font-medium leading-relaxed text-zinc-600 dark:text-zinc-400">
-              Portugal-based executive and entrepreneur, working across marketing leadership, go-to-market, operations and technology ventures, from Web2 to Web3.{" "}
-              <Link
-                href="/about"
-                className="whitespace-nowrap text-green-700 underline decoration-green-400 underline-offset-2 hover:text-green-800 dark:text-green-400"
-              >
-                Professional profile →
-              </Link>
-              {" "}
-              <Link
-                href="/media"
-                className="whitespace-nowrap text-green-700 underline decoration-green-400 underline-offset-2 hover:text-green-800 dark:text-green-400"
-              >
-                Media kit →
-              </Link>
+              Portugal-based executive and entrepreneur, working across marketing leadership, go-to-market, operations and technology ventures, from Web2 to Web3.
             </p>
           </section>
 

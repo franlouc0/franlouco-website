@@ -5,7 +5,7 @@ import { flushSync } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
 import { ChevronDown } from "lucide-react";
-import { IconArrowsShuffle, IconBrandGithub, IconBrandLinkedin, IconBrandX, IconBriefcase, IconNews } from "@tabler/icons-react";
+import { IconArrowsShuffle, IconBrandGithub, IconBrandLinkedin, IconBrandX, IconBriefcase, IconFolder, IconNews } from "@tabler/icons-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { SiteSidebar } from "@/components/site-sidebar";
 import { ContactModal } from "@/components/contact-modal";
@@ -463,13 +463,17 @@ export default function Home() {
                   external
                   icon={IconBrandX}
                 />
+                <GridIconLink
+                  label="Media kit"
+                  href="/media"
+                  icon={IconFolder}
+                />
                 <Link
                   href="/about"
                   className="flex h-8 items-center rounded-md border border-zinc-200 bg-white px-3 text-[11px] font-semibold text-zinc-600 transition-colors hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-100"
                 >
                   About me
                 </Link>
-                <ThemeToggle />
               </nav>
               <div
                 className="ml-auto flex flex-wrap items-center justify-end gap-2"
@@ -495,6 +499,7 @@ export default function Home() {
                   icon={IconArrowsShuffle}
                   onClick={() => applyOrder(shuffleProjects(), "default")}
                 />
+                <ThemeToggle />
                 <button
                   type="button"
                   onClick={() => setIsContactOpen(true)}
