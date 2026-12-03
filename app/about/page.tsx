@@ -4,11 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, Check, Share2 } from "lucide-react";
-import { ThemeToggle } from "@/components/theme-toggle";
-import { ExperienceSection } from "@/components/experience-section";
-import { FeaturedArticlesSection } from "@/components/featured-articles-section";
-import { FeaturedWorkSection } from "@/components/featured-work-section";
 import { ContactModal } from "@/components/contact-modal";
+import { SiteSidebar } from "@/components/site-sidebar";
 import { experiences } from "@/components/experience-section";
 
 const caseStudyByCompany: Record<string, string> = {
@@ -49,7 +46,8 @@ export default function AboutPage() {
 
   return (
     <main className="flex min-h-screen flex-col bg-zinc-50 text-zinc-950 dark:bg-zinc-950 dark:text-zinc-50 lg:h-screen lg:flex-row lg:overflow-hidden">
-      <article className="order-1 min-w-0 flex-1 overflow-y-auto px-6 pb-6 pt-6 lg:order-2 lg:p-8">
+      <SiteSidebar onContact={() => setIsContactOpen(true)} />
+      <article className="min-w-0 flex-1 overflow-y-auto px-6 pb-6 pt-6 lg:p-8">
         <div className="flex items-center gap-2">
           <Link href="/" className={chromeButton}>
             <ArrowLeft className="h-3 w-3" />
@@ -310,157 +308,7 @@ export default function AboutPage() {
           </p>
         </section>
 
-        <nav
-          className="mt-10 flex items-center gap-2 border-t border-zinc-200 pt-6 dark:border-zinc-800 lg:hidden"
-          aria-label="Social links and navigation"
-        >
-          <Link
-            href="https://github.com/franlouc0"
-            className="text-xs text-zinc-600 underline-offset-2 hover:underline dark:text-zinc-400"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GitHub
-          </Link>
-          <span className="text-[8px] text-zinc-300 dark:text-zinc-800" aria-hidden="true">
-            |
-          </span>
-          <Link
-            href="https://www.linkedin.com/in/franlouco/"
-            className="text-xs text-zinc-600 underline-offset-2 hover:underline dark:text-zinc-400"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            LinkedIn
-          </Link>
-          <span className="text-[8px] text-zinc-300 dark:text-zinc-800" aria-hidden="true">
-            |
-          </span>
-          <button
-            type="button"
-            onClick={() => setIsContactOpen(true)}
-            className="text-xs text-zinc-600 underline-offset-2 hover:underline dark:text-zinc-400"
-          >
-            Contact
-          </button>
-        </nav>
       </article>
-
-      <aside
-        className="order-2 flex w-full flex-col p-6 pb-0 dark:border-zinc-800 lg:order-1 lg:w-80 lg:min-h-0 lg:border-r lg:p-8 lg:pb-8"
-        aria-label="Profile and experience"
-      >
-        <div className="sidebar-scroll min-h-0 flex-1 overflow-x-hidden overflow-y-auto lg:pr-3 lg:-mr-5">
-          <header className="mb-8">
-            <div className="mb-8 flex items-center justify-between gap-4">
-              <div className="text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-3xl">
-                <div>FRANCISCO</div>
-                <div className="relative flex items-center gap-0 pl-12 sm:pl-16">
-                  <span>LOURENÇ</span>
-                  <div className="pointer-events-none relative z-10 ml-0 inline-flex h-[1em] w-[1em] items-center justify-center">
-                    <span
-                      className="pointer-events-none absolute inset-0 bg-green-400"
-                      style={{
-                        animation: "border-morph 6s ease-in-out infinite",
-                        willChange: "border-radius, transform",
-                      }}
-                      aria-hidden="true"
-                    />
-                  </div>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setIsContactOpen(true)}
-                className="pointer-events-auto flex h-10 shrink-0 items-center gap-2 rounded-md border border-green-400 bg-green-400 px-4 text-xs font-semibold text-zinc-900 transition-all hover:border-green-500 hover:bg-green-500 dark:border-green-400 dark:bg-green-400 dark:text-zinc-900 dark:hover:border-green-500 dark:hover:bg-green-500 lg:hidden"
-                aria-label="Open contact form to work together"
-              >
-                <span className="relative flex h-2 w-2" aria-hidden="true">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-zinc-900 opacity-75"></span>
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-zinc-900"></span>
-                </span>
-                Let&apos;s work together
-              </button>
-            </div>
-
-            <p className="text-sm font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
-              Marketing, Growth &amp; Operations Executive
-            </p>
-
-            <section className="relative z-30 mt-8" aria-labelledby="about-heading">
-              <h2 id="about-heading" className="sr-only">
-                About Francisco Lourenço
-              </h2>
-              <p className="text-[13px] font-medium leading-relaxed text-zinc-600 dark:text-zinc-400">
-                Portugal-based executive and entrepreneur, working across marketing leadership, go-to-market, operations and technology ventures, from Web2 to Web3.{" "}
-                <Link
-                  href="/about"
-                  className="whitespace-nowrap text-green-700 underline decoration-green-400 underline-offset-2 hover:text-green-800 dark:text-green-400"
-                >
-                  Professional profile →
-                </Link>
-              </p>
-            </section>
-
-            <FeaturedWorkSection />
-            <FeaturedArticlesSection />
-            <ExperienceSection />
-          </header>
-        </div>
-
-        <nav
-          className="mt-auto mt-6 hidden items-center gap-2 border-t border-zinc-200 pt-8 dark:border-zinc-800 lg:flex"
-          aria-label="Social links and navigation"
-        >
-          <Link
-            href="https://github.com/franlouc0"
-            className="relative inline-block text-xs text-zinc-600 transition-colors hover:text-zinc-900 hover:underline dark:text-zinc-400 dark:hover:text-zinc-200"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Francisco Lourenço on GitHub"
-          >
-            GitHub
-            <span className="absolute -top-0.5 left-[calc(100%-1px)] text-[8px] font-bold leading-none text-green-400">
-              28
-            </span>
-          </Link>
-          <span className="text-[8px] text-zinc-300 dark:text-zinc-800" aria-hidden="true">
-            |
-          </span>
-          <Link
-            href="https://www.linkedin.com/in/franlouco/"
-            className="text-xs text-zinc-600 transition-colors hover:text-zinc-900 hover:underline dark:text-zinc-400 dark:hover:text-zinc-200"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Francisco Lourenço on LinkedIn"
-          >
-            LinkedIn
-          </Link>
-          <span className="text-[8px] text-zinc-300 dark:text-zinc-800" aria-hidden="true">
-            |
-          </span>
-          <Link
-            href="/about"
-            className="text-xs text-zinc-600 transition-colors hover:text-zinc-900 hover:underline dark:text-zinc-400 dark:hover:text-zinc-200"
-          >
-            Profile
-          </Link>
-          <span className="text-[8px] text-zinc-300 dark:text-zinc-800" aria-hidden="true">
-            |
-          </span>
-          <button
-            type="button"
-            onClick={() => setIsContactOpen(true)}
-            className="text-xs text-zinc-600 transition-colors hover:text-zinc-900 hover:underline dark:text-zinc-400 dark:hover:text-zinc-200"
-            aria-label="Open contact form"
-          >
-            Contact
-          </button>
-          <div className="ml-auto">
-            <ThemeToggle />
-          </div>
-        </nav>
-      </aside>
 
       <ContactModal isOpen={isContactOpen} onClose={() => setIsContactOpen(false)} />
     </main>

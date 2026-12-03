@@ -1,15 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
 import { ChevronDown } from "lucide-react";
 import { IconArrowsShuffle, IconBrandGithub, IconBrandLinkedin, IconBrandX, IconBriefcase, IconNews } from "@tabler/icons-react";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { ExperienceSection } from "@/components/experience-section";
-import { FeaturedArticlesSection } from "@/components/featured-articles-section";
-import { FeaturedWorkSection } from "@/components/featured-work-section";
+import { SiteSidebar } from "@/components/site-sidebar";
 import { ContactModal } from "@/components/contact-modal";
 
 // Sample projects data - replace with your actual projects
@@ -385,82 +383,33 @@ export default function Home() {
     setSortMode(mode);
   }
 
+  const appliedUrlOrder = useRef(false);
+  useEffect(() => {
+    if (appliedUrlOrder.current) return;
+    appliedUrlOrder.current = true;
+    const params = new URLSearchParams(window.location.search);
+    const order = params.get("order");
+    if (order !== "work" && order !== "article" && order !== "random") return;
+    if (order === "work") applyOrder(orderProjects("work"), "work");
+    else if (order === "article") applyOrder(orderProjects("article"), "article");
+    else applyOrder(shuffleProjects(), "default");
+    params.delete("order");
+    const query = params.toString();
+    window.history.replaceState(null, "", query ? `/?${query}` : "/");
+    // The order in the URL is read once, when the page opens.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   return (
     <main className="flex flex-col h-auto min-h-screen bg-zinc-50 dark:bg-zinc-950 text-zinc-950 dark:text-zinc-50 lg:flex-row lg:h-screen lg:overflow-hidden">
-      {/* Sidebar */}
-      <aside
-        className="flex w-full flex-col p-6 pb-0 dark:border-zinc-800 lg:w-80 lg:min-h-0 lg:border-r lg:p-8 lg:pb-8"
-        aria-label="Profile and experience"
-      >
-        {/* Scrollable content */}
-        <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden sidebar-scroll lg:pr-3 lg:-mr-5">
-        {/* Profile section */}
-        <header className="mb-8">
-          <div className="flex items-center justify-between gap-4 mb-8">
-            <h1 className="text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-3xl">
-              <div>FRANCISCO</div>
-              <div className="flex items-center gap-0 pl-12 sm:pl-16 relative">
-                <span>LOURENÇ</span>
-                <div className="relative z-10 inline-flex items-center justify-center h-[1em] w-[1em] ml-0 pointer-events-none">
-                  {/* Animated morphing shape - filled with neon green */}
-                  <span
-                    className="absolute inset-0 pointer-events-none bg-green-400"
-                    style={{
-                      animation: "border-morph 6s ease-in-out infinite",
-                      willChange: "border-radius, transform",
-                    }}
-                    aria-hidden="true"
-                  />
-                </div>
-              </div>
-            </h1>
-            
-            {/* Mobile button - top right, aligned with title */}
-            <button
-              type="button"
-              onClick={() => setIsContactOpen(true)}
-              className="pointer-events-auto flex h-10 items-center gap-2 rounded-md border border-green-400 bg-green-400 px-4 text-xs font-semibold text-zinc-900 transition-all hover:border-green-500 hover:bg-green-500 dark:border-green-400 dark:bg-green-400 dark:text-zinc-900 dark:hover:border-green-500 dark:hover:bg-green-500 lg:hidden shrink-0"
-              aria-label="Open contact form to work together"
-            >
-              <span className="relative flex h-2 w-2" aria-hidden="true">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-zinc-900 opacity-75"></span>
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-zinc-900"></span>
-              </span>
-              Let&apos;s work together
-            </button>
-          </div>
-
-          <p className="text-sm font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
-            Marketing, Growth &amp; Operations Executive
-          </p>
-
-          {/* About me */}
-          <section className="relative z-30 mt-8" aria-labelledby="about-heading">
-            <h2 id="about-heading" className="sr-only">
-              About Francisco Lourenço
-            </h2>
-            <p className="text-[13px] font-medium leading-relaxed text-zinc-600 dark:text-zinc-400">
-              Portugal-based executive and entrepreneur, working across marketing leadership, go-to-market, operations and technology ventures, from Web2 to Web3.{" "}
-              <Link
-                href="/about"
-                className="whitespace-nowrap text-green-700 underline decoration-green-400 underline-offset-2 hover:text-green-800 dark:text-green-400"
-              >
-                Professional profile →
-              </Link>
-            </p>
-          </section>
-
-          {/* Experience & Achievements */}
-          <ExperienceSection />
-
-          {/* Featured Work */}
-          <FeaturedWorkSection />
-
-          {/* Featured Articles */}
-          <FeaturedArticlesSection />
-        </header>
-        </div>
-      </aside>
+      <SiteSidebar
+        nameAs="h1"
+        sortMode={sortMode}
+        onFeaturedWork={() => applyOrder(orderProjects("work"), "work")}
+        onFeaturedArticle={() => applyOrder(orderProjects("article"), "article")}
+        onRandomize={() => applyOrder(shuffleProjects(), "default")}
+        onContact={() => setIsContactOpen(true)}
+      />
 
       {/* Mobile Scroll Indicator - between experience and grid (scroll target for Featured Work links) */}
       <div id="scroll-to-view-work" className="flex justify-center mt-2 mb-0 lg:hidden">
