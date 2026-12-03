@@ -30,6 +30,7 @@ const ARTICLE_GRID_IMAGES: Record<string, string> = {
   "building-a-growth-function-from-zero": "/grid/grid-growth-function.png",
   "your-startup-probably-doesnt-need-more-marketing": "/grid/grid-marketing-investment.png",
   "why-partnerships-should-be-a-product-strategy": "/grid/grid-partnerships.png",
+  "what-building-and-monetising-a-solo-product-taught-me": "/grid/grid-solo-product.png",
 };
 
 /** Base URL for dynamic OG image (grid + logo overlay). */

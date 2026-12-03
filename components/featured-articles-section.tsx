@@ -14,6 +14,7 @@ const PLACEHOLDER_TITLES = [
 
 // Real articles first; remaining titles are placeholders
 const FEATURED_ARTICLE_IDS = [
+  "what-building-and-monetising-a-solo-product-taught-me",
   "why-partnerships-should-be-a-product-strategy",
   "your-startup-probably-doesnt-need-more-marketing",
   "building-a-growth-function-from-zero",

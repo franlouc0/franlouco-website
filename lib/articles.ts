@@ -13,6 +13,7 @@ import { cmoToCooArticle } from "./article-cmo-coo";
 import { growthFunctionArticle } from "./article-growth-function";
 import { marketingInvestmentArticle } from "./article-marketing-investment";
 import { partnershipsArticle } from "./article-partnerships";
+import { soloProductArticle } from "./article-solo-product";
 
 export interface Article {
   id: string;
@@ -32,6 +33,7 @@ export interface Article {
 }
 
 export const articles: Record<string, Article> = {
+  "what-building-and-monetising-a-solo-product-taught-me": soloProductArticle,
   "why-partnerships-should-be-a-product-strategy": partnershipsArticle,
   "your-startup-probably-doesnt-need-more-marketing": marketingInvestmentArticle,
   "building-a-growth-function-from-zero": growthFunctionArticle,

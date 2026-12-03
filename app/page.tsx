@@ -29,6 +29,14 @@ const projects = [
     href: "/articles/imagining-ai-powered-fundraising-nonprofits"
   },
   {
+    id: 26,
+    title: "What Building and Monetising a Solo Product Taught Me",
+    description: "Building independently demonstrates what one person can create. Operating a product sustainably reveals the commercial and personal commitments behind it.",
+    image: "/grid/grid-solo-product.png",
+    span: "row-span-1",
+    href: "/articles/what-building-and-monetising-a-solo-product-taught-me"
+  },
+  {
     id: 25,
     title: "Why Partnerships Should Be a Product Strategy",
     description: "The strongest technology partnerships do more than generate visibility. They change what products enable customers to achieve.",
@@ -209,7 +217,7 @@ type Project = (typeof projects)[number];
 type ProjectKind = "article" | "work" | "soon";
 type SortMode = "default" | "work" | "article";
 
-const FEATURED_ARTICLE_IDS = new Set([2, 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]);
+const FEATURED_ARTICLE_IDS = new Set([2, 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]);
 
 const ORIGINAL_INDEX = new Map(projects.map((project, index) => [project.id, index]));
 

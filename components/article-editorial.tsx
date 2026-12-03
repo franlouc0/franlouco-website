@@ -125,6 +125,26 @@ import {
 } from "./article-partnership-figures";
 import { PartnershipApplicabilityAssessment, PartnershipCommercialContributionCalculator } from "./article-partnership-tools";
 import {
+  ContributionBreakdown,
+  ExperimentDecisionFramework,
+  FounderAbsenceTest,
+  FounderAttentionAllocationFigure,
+  FounderAttentionFramework,
+  FounderOperatingCapacityFigure,
+  MonetisationEvidenceLadder,
+  ProductSimplicityMatrix,
+  RevenueSensitivityFigure,
+  SoloProductOperatingModel,
+  SoloProductSustainabilityModel,
+  FounderTimeSensitivityTable,
+  UselessAdsCommercialEvidence,
+} from "./article-solo-product-figures";
+import {
+  FounderAttentionPlanner,
+  SoloProductSustainabilityCalculator,
+  SoloProductViabilityAssessment,
+} from "./article-solo-product-tools";
+import {
   FounderDependencyFigure,
   OperatorAgreementTable,
   OperatorCapabilityFigure,
@@ -848,6 +868,38 @@ export function ArticleDirective({ kind }: { kind: string }) {
       return <PartnershipApplicabilityAssessment />;
     case "partnership-calculator":
       return <PartnershipCommercialContributionCalculator />;
+    case "figure sp-operating":
+      return <SoloProductOperatingModel />;
+    case "figure sp-attention":
+      return <FounderAttentionFramework />;
+    case "figure sp-allocation":
+      return <FounderAttentionAllocationFigure />;
+    case "figure sp-matrix":
+      return <ProductSimplicityMatrix />;
+    case "figure sp-ladder":
+      return <MonetisationEvidenceLadder />;
+    case "figure sp-evidence":
+      return <UselessAdsCommercialEvidence />;
+    case "figure sp-sustainability":
+      return <SoloProductSustainabilityModel />;
+    case "figure sp-breakdown":
+      return <ContributionBreakdown />;
+    case "figure sp-capacity":
+      return <FounderOperatingCapacityFigure />;
+    case "figure sp-revenue":
+      return <RevenueSensitivityFigure />;
+    case "figure sp-time":
+      return <FounderTimeSensitivityTable />;
+    case "figure sp-absence":
+      return <FounderAbsenceTest />;
+    case "figure sp-decision":
+      return <ExperimentDecisionFramework />;
+    case "founder-attention-planner":
+      return <FounderAttentionPlanner />;
+    case "solo-sustainability-calculator":
+      return <SoloProductSustainabilityCalculator />;
+    case "solo-viability-assessment":
+      return <SoloProductViabilityAssessment />;
     default:
       if (kind.startsWith("quote ")) {
         return <ArticlePullQuote quote={kind.slice(6)} />;

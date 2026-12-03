@@ -503,7 +503,7 @@ export function UselessAdsCaseStudy() {
             Building and distributing remained different skills. Cheaper software does not make demand easier. Not every project has to become a company, and not every useful experiment has to produce a chart someone would frame.
           </p>
           <p>
-            Useless Ads sold advertising while promising nothing. For me, it delivered something more useful: another chance to test what I think I know about product, growth and technology against a market that does not have to be polite.
+            Useless Ads sold advertising while promising nothing. For me, it delivered something more useful: another chance to test what I think I know about product, growth and technology against a market that does not have to be polite. The operating questions that follow from that, founder attention, monetisation evidence and whether a small product can be sustained, are in <Link className="font-medium text-green-700 underline decoration-green-400 underline-offset-2 dark:text-green-400" href="/articles/what-building-and-monetising-a-solo-product-taught-me">What Building and Monetising a Solo Product Taught Me</Link>.
           </p>
           <p>And that was worth considerably more than $0.99.</p>
         </div>

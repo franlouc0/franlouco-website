@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="soloTitle soloDesc">
+  <title id="soloTitle">One founder connected to six operating functions</title>
+  <desc id="soloDesc">One central founder module connected to six product, commercial and operating functions, representing the concentrated responsibilities of an independent business.</desc>
+  <rect width="1600" height="900" fill="#09090b"/>
+  <g stroke="#27272a" stroke-width="1" fill="none">
+    <path d="M0 150H1600M0 300H1600M0 450H1600M0 600H1600M0 750H1600M160 0V900M320 0V900M480 0V900M640 0V900M800 0V900M960 0V900M1120 0V900M1280 0V900M1440 0V900"/>
+  </g>
+  <g fill="none" stroke="#4ade80" stroke-width="1.5">
+    <path d="M800 450L520 250"/>
+    <path d="M800 450L800 190"/>
+    <path d="M800 450L1080 250"/>
+    <path d="M800 450L1120 520"/>
+    <path d="M800 450L800 730"/>
+    <path d="M800 450L500 640"/>
+  </g>
+  <path d="M800 450L1120 520" fill="none" stroke="#d97706" stroke-width="2"/>
+  <g fill="#18181b" stroke="#3f3f46" stroke-width="1.25">
+    <rect x="430" y="190" width="180" height="88" rx="10"/>
+    <rect x="710" y="120" width="180" height="88" rx="10"/>
+    <rect x="990" y="190" width="180" height="88" rx="10"/>
+    <rect x="1030" y="476" width="180" height="88" rx="10"/>
+    <rect x="710" y="686" width="180" height="88" rx="10"/>
+    <rect x="400" y="596" width="180" height="88" rx="10"/>
+  </g>
+  <circle cx="800" cy="450" r="78" fill="#18181b" stroke="#4ade80" stroke-width="2"/>
+  <g fill="#e4e4e7" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="600">
+    <text x="800" y="446" text-anchor="middle">Founder</text>
+    <text x="800" y="472" text-anchor="middle" font-size="14" font-weight="500" fill="#a1a1aa">Attention</text>
+    <text x="520" y="230" text-anchor="middle">Product</text>
+    <text x="800" y="160" text-anchor="middle">Market</text>
+    <text x="1080" y="230" text-anchor="middle">Money</text>
+    <text x="1120" y="516" text-anchor="middle">Customers</text>
+    <text x="800" y="726" text-anchor="middle">Continuity</text>
+    <text x="490" y="636" text-anchor="middle">Decisions</text>
+  </g>
+</svg>
