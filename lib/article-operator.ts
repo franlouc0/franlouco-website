@@ -215,6 +215,6 @@ A founder can identify an important market. A strategist can write a convincing 
 
 Authority has to stay attached to responsibility, or the title is decorative. Disagreement, handled with evidence and an alternative, improves the decision. Direct involvement should leave a capability behind it. And commercial progress sometimes means doing less, and choosing more carefully, than the list of attractive opportunities would suggest.
 
-Strategy helps a business understand what it could become. Operators help build the business capable of becoming it.
+Strategy helps a business understand what it could become. Operators help build the business capable of becoming it. How that relationship changes once a decision has created commitments for other people is the subject of [From Founder to Operator: What Changes When You Become Responsible for Execution](/articles/from-founder-to-operator-what-changes-when-you-become-responsible-for-execution).
 `.trim(),
 };

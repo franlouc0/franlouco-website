@@ -6,7 +6,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { ChevronDown } from "lucide-react";
 import { IconArrowsShuffle, IconBrandGithub, IconBrandLinkedin, IconBrandX, IconBriefcase, IconFolder, IconNews } from "@tabler/icons-react";
+import { ThemeCoverImage } from "@/components/theme-header-image";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { getArticleThemeImages } from "@/lib/og-images";
 import { SiteSidebar } from "@/components/site-sidebar";
 import { ContactModal } from "@/components/contact-modal";
 
@@ -27,6 +29,14 @@ const projects = [
     image: "/grid/grid-redcross.png", 
     span: "row-span-1",
     href: "/articles/imagining-ai-powered-fundraising-nonprofits"
+  },
+  {
+    id: 28,
+    title: "From Founder to Operator: What Changes When You Become Responsible for Execution",
+    description: "Entrepreneurship begins with the freedom to decide what could exist. Operating leadership means accepting responsibility for what those decisions require.",
+    image: "/grid/grid-founder-transition.jpg",
+    span: "row-span-1",
+    href: "/articles/from-founder-to-operator-what-changes-when-you-become-responsible-for-execution"
   },
   {
     id: 26,
@@ -225,7 +235,7 @@ type Project = (typeof projects)[number];
 type ProjectKind = "article" | "work" | "soon";
 type SortMode = "default" | "work" | "article";
 
-const FEATURED_ARTICLE_IDS = new Set([2, 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]);
+const FEATURED_ARTICLE_IDS = new Set([2, 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]);
 
 const ORIGINAL_INDEX = new Map(projects.map((project, index) => [project.id, index]));
 
@@ -525,8 +535,21 @@ export default function Home() {
             </div>
             {/* Projects Gallery - Masonry Grid */}
             <div className="grid auto-rows-[200px] grid-cols-1 gap-4 px-6 pb-8 sm:grid-cols-2 lg:grid-cols-3 lg:px-8 lg:pb-8">
-              {orderedProjects.map((project) => (
-                project.href ? (
+              {orderedProjects.map((project) => {
+                const themeImages = project.href?.startsWith("/articles/")
+                  ? getArticleThemeImages(project.href.slice("/articles/".length))
+                  : null;
+                const cover = (
+                  <ThemeCoverImage
+                    light={themeImages?.light ?? project.image}
+                    dark={themeImages?.dark}
+                    alt={`${project.title} - ${project.description}`}
+                    className={`object-cover transition-transform duration-300 group-hover:scale-105${project.id === 12 ? " object-[72%_center]" : ""}`}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    loading="lazy"
+                  />
+                );
+                return project.href ? (
                   <Link 
                   key={project.id}
                     href={project.href}
@@ -534,14 +557,7 @@ export default function Home() {
                     style={{ viewTransitionName: `project-${project.id}` }}
                   >
                     <article className="group relative h-full w-full overflow-hidden rounded-lg border border-zinc-200 bg-zinc-200 dark:border-zinc-800 dark:bg-zinc-800">
-                      <Image
-                        src={project.image}
-                        alt={`${project.title} - ${project.description}`}
-                        fill
-                        className={`object-cover transition-transform duration-300 group-hover:scale-105${project.id === 12 ? " object-[72%_center]" : ""}`}
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        loading="lazy"
-                      />
+                      {cover}
                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent">
                         {PROJECT_BADGES[project.id] && (
                           <ProjectBadge src={PROJECT_BADGES[project.id].src} label={PROJECT_BADGES[project.id].label} />
@@ -575,14 +591,7 @@ export default function Home() {
                     style={{ viewTransitionName: `project-${project.id}` }}
                   >
                     <article className="group relative h-full w-full overflow-hidden rounded-lg border border-zinc-200 bg-zinc-200 dark:border-zinc-800 dark:bg-zinc-800">
-                  <Image
-                    src={project.image}
-                    alt={`${project.title} - ${project.description}`}
-                    fill
-                    className="object-cover transition-transform duration-300 group-hover:scale-105"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    loading="lazy"
-                  />
+                  {cover}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent">
                         <div className="absolute top-3 right-3 z-10">
                           <span className="inline-flex items-center rounded-md border border-zinc-300 bg-zinc-100 px-2 py-1 text-[10px] font-medium text-zinc-600 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-400">
@@ -600,8 +609,8 @@ export default function Home() {
                   </div>
                 </article>
                   </div>
-                )
-              ))}
+                );
+              })}
             </div>
           </section>
 

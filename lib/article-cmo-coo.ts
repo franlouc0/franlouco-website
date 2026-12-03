@@ -293,6 +293,6 @@ For me, the transition from CMO to COO has not been about leaving marketing behi
 
 Strategy becomes more consequential when the executive understands the organisation required to support it. Execution becomes more meaningful when it remains connected to the commercial purpose of the business. Leadership becomes more demanding when responsibility extends beyond the success of one function.
 
-Because the ultimate responsibility is not to marketing. It is not to operations. It is to the business.
+Because the ultimate responsibility is not to marketing. It is not to operations. It is to the business. What changes when entrepreneurial freedom itself starts creating those commitments is [From Founder to Operator: What Changes When You Become Responsible for Execution](/articles/from-founder-to-operator-what-changes-when-you-become-responsible-for-execution).
 `.trim(),
 };

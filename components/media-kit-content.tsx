@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ThemeCoverImage } from "@/components/theme-header-image";
 import { calculateReadingTime } from "@/lib/article-utils";
 import { getArticleById } from "@/lib/articles";
-import { getArticleGridPath } from "@/lib/og-images";
+import { getArticleGridPath, getArticleThemeImages } from "@/lib/og-images";
 import {
   biographies,
   caseStudies,
@@ -22,14 +23,15 @@ const linkClass = "font-medium text-green-700 underline decoration-green-400 und
 function articleCard(id: string) {
   const article = getArticleById(id);
   if (!article) return null;
-  const image = getArticleGridPath(id);
+  const themeImages = getArticleThemeImages(id);
   return {
     id,
     title: article.title,
     description: article.description ?? article.subtitle ?? "",
     date: article.date,
     minutes: calculateReadingTime(article.content),
-    image,
+    image: themeImages?.light ?? getArticleGridPath(id),
+    imageDark: themeImages?.dark,
   };
 }
 
@@ -158,7 +160,13 @@ export function MediaKitContent() {
             <Link key={article.id} href={`/articles/${article.id}`} className="overflow-hidden rounded-md border border-zinc-200 dark:border-zinc-800">
               {article.image ? (
                 <span className="relative block aspect-video">
-                  <Image src={article.image} alt="" fill sizes="(max-width: 640px) 100vw, 360px" className="object-cover" />
+                  <ThemeCoverImage
+                    light={article.image}
+                    dark={article.imageDark}
+                    alt=""
+                    sizes="(max-width: 640px) 100vw, 360px"
+                    className="object-cover"
+                  />
                 </span>
               ) : null}
               <span className="block p-4">

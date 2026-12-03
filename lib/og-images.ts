@@ -12,26 +12,52 @@ const WORK_GRID_IMAGES: Record<string, string> = {
   "i-built-an-advertising-platform-that-promises-nothing": "/grid/grid-useless.png",
 };
 
-/** Grid images used on homepage for featured articles. Used as OG image for article pages. */
+export type ArticleThemeImages = { light: string; dark: string };
+
+/** Same drawing, with the light wash and the dark wash. The fundraising article stays on its product image. */
+const ARTICLE_THEME_IMAGES: Record<string, ArticleThemeImages> = {
+  "product-led-growth-for-web3-teams": themePair("grid-plg-web3"),
+  "building-community-before-the-token": {
+    light: "/grid/grid-community-before-token-light.jpg",
+    dark: "/grid/grid-community-before-token-dark.jpg",
+  },
+  "treat-the-raise-like-a-product-launch": {
+    light: "/grid/grid-raise-launch-light.jpg",
+    dark: "/grid/grid-raise-launch-dark.jpg",
+  },
+  "what-a-startup-actually-needs-from-a-cmo": themePair("grid-startup-cmo"),
+  "why-most-startup-growth-strategies-fail-at-execution": themePair("grid-growth-execution"),
+  "go-to-market-is-an-operating-system-not-a-presentation": themePair("grid-gtm-os"),
+  "what-i-look-for-when-auditing-an-early-stage-technology-business": themePair("grid-business-audit"),
+  "why-founders-need-operators-not-just-strategists": themePair("grid-founder-operator"),
+  "the-hidden-cost-of-building-features-nobody-needs": themePair("grid-feature-cost"),
+  "ai-made-building-easier-distribution-is-still-hard": themePair("grid-distribution"),
+  "how-ai-is-changing-the-operating-model-of-growth-teams": themePair("grid-ai-growth"),
+  "the-intersection-of-marketing-and-operations-in-early-stage-startups": themePair("grid-marketing-operations"),
+  "from-cmo-to-coo-connecting-strategy-with-business-execution": themePair("grid-cmo-coo"),
+  "building-a-growth-function-from-zero": themePair("grid-growth-function"),
+  "your-startup-probably-doesnt-need-more-marketing": themePair("grid-marketing-investment"),
+  "why-partnerships-should-be-a-product-strategy": themePair("grid-partnerships"),
+  "what-building-and-monetising-a-solo-product-taught-me": {
+    light: "/grid/grid-solo-product-light.jpg",
+    dark: "/grid/grid-solo-product-dark.jpg",
+  },
+};
+
+function themePair(name: string): ArticleThemeImages {
+  return {
+    light: `/grid/${name}-editorial-light.jpg`,
+    dark: `/grid/${name}-editorial-dark.jpg`,
+  };
+}
+
+/** Single image for shares. Dark wash matches the site default. Fundraising keeps its product image. */
 const ARTICLE_GRID_IMAGES: Record<string, string> = {
   "imagining-ai-powered-fundraising-nonprofits": "/grid/grid-redcross.png",
-  "product-led-growth-for-web3-teams": "/grid/grid-plg-web3-editorial.png",
-  "building-community-before-the-token": "/grid/grid-community-before-token-editorial.png",
-  "treat-the-raise-like-a-product-launch": "/grid/grid-raise-launch-editorial.png",
-  "what-a-startup-actually-needs-from-a-cmo": "/grid/grid-startup-cmo-editorial.png",
-  "why-most-startup-growth-strategies-fail-at-execution": "/grid/grid-growth-execution-editorial.png",
-  "go-to-market-is-an-operating-system-not-a-presentation": "/grid/grid-gtm-os-editorial.png",
-  "what-i-look-for-when-auditing-an-early-stage-technology-business": "/grid/grid-business-audit-editorial.png",
-  "why-founders-need-operators-not-just-strategists": "/grid/grid-founder-operator-editorial.png",
-  "the-hidden-cost-of-building-features-nobody-needs": "/grid/grid-feature-cost-editorial.png",
-  "ai-made-building-easier-distribution-is-still-hard": "/grid/grid-distribution-editorial.png",
-  "how-ai-is-changing-the-operating-model-of-growth-teams": "/grid/grid-ai-growth-editorial.png",
-  "the-intersection-of-marketing-and-operations-in-early-stage-startups": "/grid/grid-marketing-operations-editorial.png",
-  "from-cmo-to-coo-connecting-strategy-with-business-execution": "/grid/grid-cmo-coo-editorial.png",
-  "building-a-growth-function-from-zero": "/grid/grid-growth-function-editorial.png",
-  "your-startup-probably-doesnt-need-more-marketing": "/grid/grid-marketing-investment-editorial.png",
-  "why-partnerships-should-be-a-product-strategy": "/grid/grid-partnerships-editorial.png",
-  "what-building-and-monetising-a-solo-product-taught-me": "/grid/grid-solo-product-editorial.png",
+  "from-founder-to-operator-what-changes-when-you-become-responsible-for-execution": "/grid/grid-founder-transition.jpg",
+  ...Object.fromEntries(
+    Object.entries(ARTICLE_THEME_IMAGES).map(([id, images]) => [id, images.dark])
+  ),
 };
 
 /** Base URL for dynamic OG image (grid + logo overlay). */
@@ -61,4 +87,9 @@ export function getWorkGridPath(workId: string): string | null {
 export function getArticleGridPath(articleId: string): string | null {
   const path = ARTICLE_GRID_IMAGES[articleId];
   return path ?? null;
+}
+
+/** Light and dark colourings of the same article image. Null when the article has one image. */
+export function getArticleThemeImages(articleId: string): ArticleThemeImages | null {
+  return ARTICLE_THEME_IMAGES[articleId] ?? null;
 }

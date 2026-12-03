@@ -14,6 +14,7 @@ const PLACEHOLDER_TITLES = [
 
 // Real articles first; remaining titles are placeholders
 const FEATURED_ARTICLE_IDS = [
+  "from-founder-to-operator-what-changes-when-you-become-responsible-for-execution",
   "what-building-and-monetising-a-solo-product-taught-me",
   "why-partnerships-should-be-a-product-strategy",
   "your-startup-probably-doesnt-need-more-marketing",

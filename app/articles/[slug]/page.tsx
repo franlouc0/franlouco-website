@@ -5,13 +5,13 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, Share2, Check } from "lucide-react";
-import { ThemeHeaderImage } from "@/components/theme-header-image";
+import { ThemeCoverImage, ThemeHeaderImage } from "@/components/theme-header-image";
 import { ContactModal } from "@/components/contact-modal";
 import { SiteSidebar } from "@/components/site-sidebar";
 import { ArticleView } from "@/components/article-view";
 import { getArticleById } from "@/lib/articles";
 import { calculateReadingTime } from "@/lib/article-utils";
-import { getArticleGridPath } from "@/lib/og-images";
+import { getArticleGridPath, getArticleThemeImages } from "@/lib/og-images";
 import type { Article } from "@/lib/articles";
 
 const ARTICLE_CONTACT_COPY: Record<string, string> = {
@@ -43,6 +43,8 @@ const ARTICLE_CONTACT_COPY: Record<string, string> = {
     "Looking at how AI should change the way a growth team decides and works, rather than only how much it produces? Let's work together.",
   "the-intersection-of-marketing-and-operations-in-early-stage-startups":
     "Trying to connect customer acquisition with the organisation's ability to deliver? Let's work together.",
+  "from-founder-to-operator-what-changes-when-you-become-responsible-for-execution":
+    "Deciding which commitments a company can actually own, and which still depend on one person? Let's work together.",
   "from-cmo-to-coo-connecting-strategy-with-business-execution":
     "Connecting commercial strategy with the responsibilities of running more of the business? Let's work together.",
 };
@@ -196,7 +198,8 @@ export default function ArticlePage({ params }: ArticlePageProps) {
     notFound();
   }
 
-  const headerImage = getArticleGridPath(article.id);
+  const themeImages = article.sharedHeader ? null : getArticleThemeImages(article.id);
+  const headerImage = article.sharedHeader ? null : (themeImages?.light ?? getArticleGridPath(article.id));
 
   return (
     <main className="flex flex-col h-auto min-h-screen bg-zinc-50 dark:bg-zinc-950 text-zinc-950 dark:text-zinc-50 lg:flex-row lg:h-screen lg:overflow-hidden">
@@ -227,7 +230,16 @@ export default function ArticlePage({ params }: ArticlePageProps) {
               : undefined
           }
         >
-          {headerImage ? (
+          {themeImages ? (
+            <ThemeCoverImage
+              light={themeImages.light}
+              dark={themeImages.dark}
+              alt=""
+              priority
+              sizes="100vw"
+              className="object-cover object-center"
+            />
+          ) : headerImage ? (
             <Image
               src={headerImage}
               alt=""
@@ -242,7 +254,7 @@ export default function ArticlePage({ params }: ArticlePageProps) {
           <div
             className={
               headerImage
-                ? "absolute inset-0 bg-gradient-to-r from-zinc-50/85 via-zinc-50/50 to-zinc-50/10 dark:from-zinc-950/80 dark:via-zinc-950/45 dark:to-transparent"
+                ? "absolute inset-0 bg-gradient-to-r from-zinc-50/72 via-zinc-50/30 to-transparent dark:from-zinc-950/58 dark:via-zinc-950/16 dark:to-transparent"
                 : "absolute inset-0 bg-gradient-to-b from-white/45 via-white/10 to-white/55 dark:from-black/80 dark:via-black/50 dark:to-black/80"
             }
           />

@@ -13,6 +13,7 @@ import { cmoToCooArticle } from "./article-cmo-coo";
 import { growthFunctionArticle } from "./article-growth-function";
 import { marketingInvestmentArticle } from "./article-marketing-investment";
 import { partnershipsArticle } from "./article-partnerships";
+import { founderToOperatorArticle } from "./article-founder-transition";
 import { soloProductArticle } from "./article-solo-product";
 
 export interface Article {
@@ -30,9 +31,12 @@ export interface Article {
   category?: string;
   updated?: string;
   language?: string;
+  /** Use the shared light and dark header instead of a card image. */
+  sharedHeader?: boolean;
 }
 
 export const articles: Record<string, Article> = {
+  "from-founder-to-operator-what-changes-when-you-become-responsible-for-execution": founderToOperatorArticle,
   "what-building-and-monetising-a-solo-product-taught-me": soloProductArticle,
   "why-partnerships-should-be-a-product-strategy": partnershipsArticle,
   "your-startup-probably-doesnt-need-more-marketing": marketingInvestmentArticle,

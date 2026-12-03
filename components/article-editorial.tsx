@@ -145,6 +145,19 @@ import {
   SoloProductViabilityAssessment,
 } from "./article-solo-product-tools";
 import {
+  AccountabilityModelFigure,
+  CommitmentMapFigure,
+  ConsequenceMatrixFigure,
+  FreedomObligationCurves,
+  FreedomObligationFigure,
+  InterventionFigure,
+  OwnershipConditionsFigure,
+  ResponsibilityTransferFigure,
+  SelectedExperiencesFigure,
+  TransitionFrameworkFigure,
+} from "./article-founder-transition-figures";
+import { FounderDecisionConsequenceReview, FounderToOperatorTransitionAssessment } from "./article-founder-transition-tools";
+import {
   FounderDependencyFigure,
   OperatorAgreementTable,
   OperatorCapabilityFigure,
@@ -630,6 +643,30 @@ export function ArticleDirective({ kind }: { kind: string }) {
       return <OperatorCompareTable />;
     case "figure operator-compare":
       return <OperatorCompareFigure />;
+    case "figure ft-experiences":
+      return <SelectedExperiencesFigure />;
+    case "figure ft-freedom":
+      return <FreedomObligationFigure />;
+    case "figure ft-curves":
+      return <FreedomObligationCurves />;
+    case "figure ft-map":
+      return <CommitmentMapFigure />;
+    case "figure ft-matrix":
+      return <ConsequenceMatrixFigure />;
+    case "ft-review":
+      return <FounderDecisionConsequenceReview />;
+    case "figure ft-transfer":
+      return <ResponsibilityTransferFigure />;
+    case "figure ft-ownership":
+      return <OwnershipConditionsFigure />;
+    case "figure ft-intervention":
+      return <InterventionFigure />;
+    case "figure ft-accountability":
+      return <AccountabilityModelFigure />;
+    case "figure ft-transition":
+      return <TransitionFrameworkFigure />;
+    case "ft-assessment":
+      return <FounderToOperatorTransitionAssessment />;
     case "figure operator-founder":
       return <FounderDependencyFigure />;
     case "figure operator-modes":
