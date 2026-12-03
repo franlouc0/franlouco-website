@@ -28,6 +28,7 @@ const ARTICLE_GRID_IMAGES: Record<string, string> = {
   "the-intersection-of-marketing-and-operations-in-early-stage-startups": "/grid/grid-marketing-operations.png",
   "from-cmo-to-coo-connecting-strategy-with-business-execution": "/grid/grid-cmo-coo.png",
   "building-a-growth-function-from-zero": "/grid/grid-growth-function.png",
+  "your-startup-probably-doesnt-need-more-marketing": "/grid/grid-marketing-investment.png",
 };
 
 /** Base URL for dynamic OG image (grid + logo overlay). */

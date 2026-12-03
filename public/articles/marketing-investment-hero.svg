@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="miTitle miDesc">
+  <title id="miTitle">Marketing input meeting an unresolved commercial constraint</title>
+  <desc id="miDesc">Many incoming signals approach a narrow amber restriction at the centre. Fewer signals continue to the right as commercial outcomes.</desc>
+  <rect width="1600" height="900" fill="#09090b"/>
+  <g stroke="#27272a" stroke-width="1" fill="none">
+    <path d="M0 150H1600M0 300H1600M0 450H1600M0 600H1600M0 750H1600M160 0V900M320 0V900M480 0V900M640 0V900M800 0V900M960 0V900M1120 0V900M1280 0V900M1440 0V900"/>
+  </g>
+  <g fill="none" stroke="#4ade80" stroke-width="1.25">
+    <path d="M140 250H620M180 320H640M120 390H600M200 460H650M150 530H620M220 600H640"/>
+  </g>
+  <g fill="#18181b" stroke="#4ade80" stroke-width="1.5">
+    <rect x="160" y="220" width="54" height="36" rx="6"/>
+    <rect x="250" y="300" width="42" height="32" rx="6"/>
+    <rect x="140" y="430" width="64" height="30" rx="6"/>
+    <rect x="280" y="500" width="48" height="40" rx="6"/>
+    <rect x="190" y="580" width="58" height="28" rx="6"/>
+  </g>
+  <g fill="none" stroke="#fb923c" stroke-width="1.5">
+    <circle cx="800" cy="450" r="150"/>
+    <circle cx="800" cy="450" r="108" opacity="0.7"/>
+  </g>
+  <g fill="#18181b" stroke="#fb923c" stroke-width="2">
+    <rect x="690" y="250" width="36" height="400" rx="8"/>
+    <rect x="874" y="250" width="36" height="400" rx="8"/>
+  </g>
+  <rect x="726" y="410" width="148" height="80" rx="8" fill="#09090b" stroke="#fb923c" stroke-width="1.5"/>
+  <g fill="none" stroke="#4ade80" stroke-width="1.5">
+    <path d="M874 430H1180M874 470H1240"/>
+  </g>
+  <g fill="#18181b" stroke="#4ade80" stroke-width="1.5">
+    <rect x="1180" y="400" width="90" height="48" rx="8"/>
+    <rect x="1240" y="500" width="70" height="36" rx="8"/>
+  </g>
+  <g fill="#4ade80">
+    <circle cx="620" cy="250" r="3"/>
+    <circle cx="640" cy="320" r="3"/>
+    <circle cx="600" cy="390" r="3"/>
+    <circle cx="650" cy="460" r="3"/>
+    <circle cx="1180" cy="430" r="3"/>
+    <circle cx="1240" cy="470" r="3"/>
+  </g>
+</svg>

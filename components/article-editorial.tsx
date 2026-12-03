@@ -96,6 +96,21 @@ import {
 } from "./article-growth-function-figures";
 import { GrowthCapabilityGapAssessment, GrowthCapabilityInvestmentCalculator } from "./article-growth-function-tools";
 import {
+  AlternativeTable,
+  ConstraintHierarchyFigure,
+  ContributionTable,
+  DiagnosticFigure,
+  ExploratoryFigure,
+  InterventionMatrixFigure,
+  LeakageFigure,
+  LeakageTable,
+  MarginalPerformanceFigure,
+  ResponsesFigure,
+  SensitivityFigure,
+  SensitivityTable as MarketingSensitivityTable,
+} from "./article-marketing-investment-figures";
+import { MarginalMarketingInvestmentCalculator, MarketingInvestmentReadinessAssessment } from "./article-marketing-investment-tools";
+import {
   FounderDependencyFigure,
   OperatorAgreementTable,
   OperatorCapabilityFigure,
@@ -765,6 +780,34 @@ export function ArticleDirective({ kind }: { kind: string }) {
       return <GrowthCapabilityGapAssessment />;
     case "growth-cost-calculator":
       return <GrowthCapabilityInvestmentCalculator />;
+    case "figure mi-diagnostic":
+      return <DiagnosticFigure />;
+    case "figure mi-hierarchy":
+      return <ConstraintHierarchyFigure />;
+    case "table mi-leakage":
+      return <LeakageTable />;
+    case "figure mi-leakage":
+      return <LeakageFigure />;
+    case "figure mi-matrix":
+      return <InterventionMatrixFigure />;
+    case "figure mi-marginal":
+      return <MarginalPerformanceFigure />;
+    case "figure mi-exploratory":
+      return <ExploratoryFigure />;
+    case "figure mi-responses":
+      return <ResponsesFigure />;
+    case "table mi-contribution":
+      return <ContributionTable />;
+    case "table mi-alternatives":
+      return <AlternativeTable />;
+    case "table mi-sensitivity":
+      return <MarketingSensitivityTable />;
+    case "figure mi-sensitivity":
+      return <SensitivityFigure />;
+    case "growth-readiness":
+      return <MarketingInvestmentReadinessAssessment />;
+    case "growth-marginal-calculator":
+      return <MarginalMarketingInvestmentCalculator />;
     default:
       if (kind.startsWith("quote ")) {
         return <ArticlePullQuote quote={kind.slice(6)} />;

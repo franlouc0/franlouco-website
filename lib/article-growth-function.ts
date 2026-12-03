@@ -12,7 +12,7 @@ export const growthFunctionArticle: Article = {
   ogDescription:
     "How early-stage technology companies can develop effective growth capabilities, organise their teams and make better decisions about specialist investment.",
   date: "2026-12-02",
-  updated: "2026-12-02",
+  updated: "2026-12-03",
   author: "Francisco Lourenço",
   category: "Growth Leadership & Organisational Development",
   language: "en-GB",
@@ -380,7 +380,7 @@ A direct cost comparison can inform that decision. It cannot make it. The figure
 
 :::growth-cost-calculator
 
-A growth team can execute campaigns. A growth function can develop the ability to understand which campaigns, channels, propositions and commercial investments deserve attention. The distinction is important. The first provides the business with additional activity. The second provides the business with an additional capability.
+A growth team can execute campaigns. A growth function can develop the ability to understand which campaigns, channels, propositions and commercial investments deserve attention. Whether the next use of those resources should be more marketing is [Your Startup Probably Doesn't Need More Marketing](/articles/your-startup-probably-doesnt-need-more-marketing). The distinction is important. The first provides the business with additional activity. The second provides the business with an additional capability.
 
 Building from zero should ultimately be about creating something the organisation can continue using, developing and improving. Because the real achievement is not having built a growth team. It is having built a business that knows how to grow.
 
