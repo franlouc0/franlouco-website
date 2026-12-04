@@ -52,4 +52,16 @@ Events stay on `G-VSBRK1TQDG`. Article events add `article_id`, `article_slug` a
 
 On 4 December 2026 the operations article was checked in the browser after the tag was removed. No request went to googletagmanager.com or region1.google-analytics.com. The subtitle did not overlap itself at rest. At 320 by 800 the subtitle extended about 20 pixels past the hero, and at 1024 by 900 it extended about 13 pixels. At 375, 390, 768, 1440 and 1920 it stayed inside the hero, with no horizontal overflow. That clipping comes from the existing fixed-height hero, not from the Ask AI control. The Next.js development indicator showed one hydration warning. The differing attribute was `data-cursor-ref`, which this browser inserts. It is not in the production build.
 
-The Google tag now loads only when `VERCEL_ENV` is `production`. That is the expected behaviour on the Vercel production deployment. It has not been observed on the live site, because this work was not deployed.
+The Google tag loads only when `VERCEL_ENV` is `production`. Vercel sets that value during a production build. It was observed on https://franlou.co after deployment `8287201789`: one tag, measurement id `G-VSBRK1TQDG`, and one `gtag('config')` call. A local production build does not include it.
+
+## Production release
+
+Commit `5145f6dfc66da4c3186a44a453acca8ad9010e8b` was already on `main`. Vercel production deployment `8287201789` completed at 2026-12-04T13:44:48Z. All 19 article routes, the homepage, About, Media Kit, and the executive PDF returned HTTP 200. The PDF checksum is unchanged. Case study pages do not include article research.
+
+On the live operations article, the toolbar and footer were present. The menu groups were unchanged. The preview showed `editorial_analysis` v1.1, the article title, the canonical URL, and the Growth Absorption Model as proposed in the article. Google AI Mode kept `udm=50` and the article query. Those links were not opened.
+
+A release check sent three production collection requests before the local stub took over: `page_view`, `scroll`, and `ask_ai_impression` for `article_toolbar`. Those are QA, not readers. Later menu, preview, copy, click, and copy-error events were captured only in the stub. Real clipboard access was not observed.
+
+## Separate finding
+
+Article Hero Responsive Height. Priority P2. The existing fixed-height hero clipped the subtitle by about 20 pixels at 320 by 800 and about 13 pixels at 1024 by 900. The suspected overlap after scrolling and switching theme was not reproduced. The hero was not changed in this release. The development hydration warning remains the browser-injected `data-cursor-ref` attribute.

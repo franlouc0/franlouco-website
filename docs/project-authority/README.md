@@ -10,7 +10,7 @@ Start with [status.md](status.md).
 | --- | --- |
 | [status.md](status.md) | Seven phases and tasks PA-001 to PA-018 |
 | [ai-assisted-research-v1.md](ai-assisted-research-v1.md) | PA-018. Ask AI research for the professional profile. Not a benchmark update. |
-| [contextual-editorial-research-v1.md](contextual-editorial-research-v1.md) | PA-018.2. Article research. Local, not deployed. |
+| [contextual-editorial-research-v1.md](contextual-editorial-research-v1.md) | PA-018.2. Article research. Live on 4 December 2026. |
 | [competitive-visibility-audit-v1.md](competitive-visibility-audit-v1.md) | PA-009 source pass for seven people, 2 December 2026. Not a ranking. |
 | [authority-execution-plan-90-days.md](authority-execution-plan-90-days.md) | Proposed 30, 60 and 90 day activity. Not a commitment. |
 | [deployment-readiness.md](deployment-readiness.md) | Live host checks, plus owner-confirmed sitemap processing |
