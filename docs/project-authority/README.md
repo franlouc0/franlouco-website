@@ -8,7 +8,8 @@ Start with [status.md](status.md).
 
 | File | What it holds |
 | --- | --- |
-| [status.md](status.md) | Seven phases and tasks PA-001 to PA-017 |
+| [status.md](status.md) | Seven phases and tasks PA-001 to PA-018 |
+| [ai-assisted-research-v1.md](ai-assisted-research-v1.md) | PA-018. Local Ask AI research feature, v1.1. Not a benchmark update. |
 | [competitive-visibility-audit-v1.md](competitive-visibility-audit-v1.md) | PA-009 source pass for seven people, 2 December 2026. Not a ranking. |
 | [authority-execution-plan-90-days.md](authority-execution-plan-90-days.md) | Proposed 30, 60 and 90 day activity. Not a commitment. |
 | [deployment-readiness.md](deployment-readiness.md) | Live host checks, plus owner-confirmed sitemap processing |

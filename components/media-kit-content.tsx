@@ -19,6 +19,7 @@ import {
   topics,
 } from "@/lib/media-kit";
 import { CopyTextButton, MediaEnquiryButton, PdfResourceActions, TrackedExternalLink, TrackedProfileLink } from "@/components/media-kit-controls";
+import { AskAi } from "@/components/ask-ai";
 
 const linkClass = "font-medium text-green-700 underline decoration-green-400 underline-offset-2 dark:text-green-400";
 
@@ -99,6 +100,8 @@ export function MediaKitContent() {
           ))}
         </div>
       </section>
+
+      <AskAi placement="media" />
 
       <section id="biographies" className="mt-14 scroll-mt-8" aria-labelledby="biographies-heading">
         <h2 id="biographies-heading" className="text-xl font-semibold">Official biographies</h2>

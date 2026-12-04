@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, Check, Share2 } from "lucide-react";
 import { ContactModal } from "@/components/contact-modal";
+import { AskAi } from "@/components/ask-ai";
 import { SiteSidebar } from "@/components/site-sidebar";
 import { experiences } from "@/components/experience-section";
 
@@ -162,6 +163,8 @@ export default function AboutPage() {
             </div>
           </div>
         </header>
+
+        <AskAi placement="about" />
 
         <section className="mt-10" aria-labelledby="selected-work">
           <h2 id="selected-work" className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">

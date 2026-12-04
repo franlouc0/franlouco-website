@@ -12,6 +12,7 @@ import { getArticleThemeImages } from "@/lib/og-images";
 import { METHODOLOGY_ENTRIES, OPERATING_DOMAINS } from "@/lib/methodology";
 import { SiteSidebar } from "@/components/site-sidebar";
 import { ContactModal } from "@/components/contact-modal";
+import { AskAi } from "@/components/ask-ai";
 
 // Sample projects data - replace with your actual projects
 const projects = [
@@ -523,6 +524,7 @@ export default function Home() {
                   icon={IconArrowsShuffle}
                   onClick={() => applyOrder(shuffleProjects(), "default")}
                 />
+                <AskAi placement="homepage_grid_navbar" />
                 <ThemeToggle />
                 <button
                   type="button"

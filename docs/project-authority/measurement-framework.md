@@ -86,8 +86,25 @@ These are not sessions.
 
 ## GA4
 
-`G-VSBRK1TQDG` is loaded once from `app/layout.tsx` and was present once in the production about document. There is no second tag. There is no `gtag('event', ...)` in the repository. The contact form posts to `/api/contact` and does not notify GA4. AI referrals can be looked up later under Traffic acquisition if the browser sent a referrer. Many AI products will not. Do not send the message body or the sender's email to GA4.
+`G-VSBRK1TQDG` is loaded once from `app/layout.tsx` and was present once in the production about document. There is no second tag. Media kit events and the PA-018 research events call that same `gtag` function. The contact form posts to `/api/contact` and does not notify GA4. AI referrals can be looked up later under Traffic acquisition if the browser sent a referrer. Many AI products will not. Do not send the message body or the sender's email to GA4.
 
 Manual check, once the owner is in the property: Reports, Traffic acquisition, filter session source for `chat.openai.com`, `chatgpt.com`, `perplexity.ai`, `copilot.microsoft.com`, `gemini.google.com`, `claude.ai`. Record what is actually there. An empty report is "none observed", not "AI sent no visitors" for all time.
+
+## Assisted research, PA-018
+
+These events measure a visitor starting research in an external assistant. They do not measure a completed conversation, an AI referral, or a change in the PA-006 benchmark. Inbound referral traffic stays under PA-011. A later visit is not evidence that a particular outbound handoff caused it.
+
+The production baseline for these events is Not available. It is recorded only after a production deployment. Local checks are not that baseline.
+
+| Step | Event | Meaning |
+| --- | --- | --- |
+| Impression | `ask_ai_impression` | The control was meaningfully visible. One event per placement per page load. |
+| Menu open | `ask_ai_menu_open` | The visitor opened the homepage provider menu. An expanded section does not send this. |
+| Selection | `ask_ai_click` | The visitor chose a provider. This is handoff intent, not a finished answer. |
+| Copy | `ask_ai_prompt_copy` | The clipboard write succeeded. |
+| Copy failure | `ask_ai_copy_error` | The clipboard write failed. The parameter is `copy_error: clipboard_unavailable`. No error text or prompt text is sent. |
+| Preview | `ask_ai_prompt_preview` | The visitor opened the prepared prompt. |
+
+Parameters, when they apply, are `ai_provider`, `provider_category`, `prompt_id`, `prompt_version`, `placement`, `content_type`, `page_path`, `handoff_method`, and `component_variant`. `page_path` is the path only. The prompt text, the conversation, the clipboard contents, and query strings are not sent. A provider value is included only after a provider is chosen. The same `G-VSBRK1TQDG` tag is used. There is no second tag.
 
 `/media` reuses `G-VSBRK1TQDG`. The page can send `media_kit_view`, `bio_copy`, `media_reference_click`, and `media_contact_click` through the existing `gtag` function. Parameters are `page_path`, and where relevant `content_version`, `bio_type`, `reference_type`, `publisher_slug`, or `contact_type`. No biography text, name, or email is sent. `media_pdf_view_click` fires only from View PDF. `media_pdf_download` fires only from Download PDF. Neither event confirms that the file was received or read. `media_asset_download` is not fired because no photography download exists. A contact click is not a qualified enquiry. These events are not a reason to infer a change in AI mentions. Local checks did not send production events on purpose. `gtag` is absent until the layout script runs, so a call before that script does nothing.

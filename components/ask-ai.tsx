@@ -1,0 +1,443 @@
+"use client";
+
+import { useEffect, useId, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { IconChevronDown, IconSparkles } from "@tabler/icons-react";
+import {
+  getEnabledProviders,
+  placements,
+  promptForHandoff,
+  type PlacementId,
+  type ResearchPrompt,
+  type ResearchProvider,
+} from "@/lib/ask-ai";
+import { trackAskAi, trackAskAiImpression } from "@/lib/ask-ai-analytics";
+
+const marks: Record<string, string> = {
+  chatgpt: "/ask-ai/openai.svg",
+  gemini: "/ask-ai/googlegemini.svg",
+  claude: "/ask-ai/claude.svg",
+  grok: "/ask-ai/grok.svg",
+  perplexity: "/ask-ai/perplexity.svg",
+  copilot: "/ask-ai/microsoft-copilot.svg",
+  mistral: "/ask-ai/mistralai.svg",
+  deepseek: "/ask-ai/deepseek.svg",
+};
+
+function ProviderMark({ provider }: { provider: ResearchProvider }) {
+  const src = marks[provider.id];
+  if (!src) {
+    return (
+      <span
+        aria-hidden="true"
+        className="flex h-4 w-4 shrink-0 items-center justify-center rounded-sm border border-zinc-300 text-[9px] font-semibold text-zinc-500 dark:border-zinc-600 dark:text-zinc-400"
+      >
+        {provider.shortLabel.slice(0, 1)}
+      </span>
+    );
+  }
+  return (
+    // Local brand SVGs. next/image rejects these without extra SVG configuration.
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={src} alt="" width={16} height={16} className="h-4 w-4 shrink-0 dark:invert" />
+  );
+}
+
+async function copyPrompt(text: string): Promise<boolean> {
+  try {
+    if (!window.isSecureContext || typeof navigator.clipboard?.writeText !== "function") return false;
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function researchPrompt(provider?: ResearchProvider): ResearchPrompt {
+  if (!provider) {
+    return promptForHandoff("clipboard", "profile");
+  }
+  return promptForHandoff(provider.handoffMethod, provider.id);
+}
+
+function destinationFor(provider: ResearchProvider, prompt: ResearchPrompt): string {
+  if (provider.handoffMethod === "url_prefill" && provider.promptUrlBuilder) {
+    return provider.promptUrlBuilder(prompt.text);
+  }
+  return provider.officialUrl;
+}
+
+function PromptPreview({
+  prompt,
+  onCopy,
+}: {
+  prompt: ResearchPrompt;
+  onCopy: (prompt: ResearchPrompt) => void;
+}) {
+  return (
+    <div className="mt-3 border-t border-zinc-200 pt-3 dark:border-zinc-800">
+      <p className="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">
+        {prompt.id} {prompt.version}
+      </p>
+      <pre className="mt-2 max-h-48 overflow-auto whitespace-pre-wrap rounded-md bg-zinc-50 p-2 text-left text-[11px] leading-relaxed text-zinc-800 dark:bg-zinc-950 dark:text-zinc-200">
+        {prompt.text}
+      </pre>
+      <button
+        type="button"
+        onClick={() => onCopy(prompt)}
+        className="mt-2 inline-flex h-8 items-center rounded-md border border-zinc-200 px-2.5 text-[11px] font-semibold text-zinc-700 hover:border-zinc-300 hover:text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-400 dark:border-zinc-700 dark:text-zinc-200 dark:hover:text-zinc-50"
+      >
+        Copy research prompt
+      </button>
+    </div>
+  );
+}
+
+const choiceClass =
+  "flex h-9 w-full items-center gap-2 rounded-md px-2 text-left text-xs font-medium text-zinc-800 hover:bg-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-400 dark:text-zinc-100 dark:hover:bg-zinc-800";
+
+function ProviderChoice({
+  provider,
+  onChoose,
+}: {
+  provider: ResearchProvider;
+  onChoose: (provider: ResearchProvider) => void;
+}) {
+  const content = (
+    <>
+      <ProviderMark provider={provider} />
+      <span>{provider.label}</span>
+    </>
+  );
+  if (provider.handoffMethod === "url_prefill" && provider.promptUrlBuilder) {
+    return (
+      <a
+        href={destinationFor(provider, researchPrompt(provider))}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={() => onChoose(provider)}
+        className={choiceClass}
+      >
+        {content}
+      </a>
+    );
+  }
+  return (
+    <button type="button" onClick={() => onChoose(provider)} className={choiceClass}>
+      {content}
+    </button>
+  );
+}
+
+function ProviderPanel({
+  placement,
+  variant,
+}: {
+  placement: PlacementId;
+  variant: "compact" | "expanded";
+}) {
+  const providers = getEnabledProviders();
+  const assistants = providers.filter((provider) => provider.category === "assistant");
+  const searchProviders = providers.filter((provider) => provider.category === "ai_search");
+  const [preview, setPreview] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [manualPrompt, setManualPrompt] = useState<ResearchPrompt | null>(null);
+  const [pendingProvider, setPendingProvider] = useState<ResearchProvider | null>(null);
+  const basePrompt = researchPrompt();
+
+  function baseParams(prompt: ResearchPrompt, provider?: ResearchProvider) {
+    return {
+      placement,
+      content_type: "profile",
+      prompt_id: prompt.id,
+      prompt_version: prompt.version,
+      component_variant: variant,
+      page_path: window.location.pathname,
+      ...(provider
+        ? {
+            ai_provider: provider.id,
+            provider_category: provider.category,
+            handoff_method: provider.handoffMethod,
+          }
+        : {}),
+    };
+  }
+
+  async function copyAndReport(prompt: ResearchPrompt, provider?: ResearchProvider) {
+    const copied = await copyPrompt(prompt.text);
+    if (copied) {
+      trackAskAi("ask_ai_prompt_copy", baseParams(prompt, provider));
+      setManualPrompt(null);
+      setNotice(provider ? `Copied for ${provider.label}` : "Prompt copied");
+      return true;
+    }
+    trackAskAi("ask_ai_copy_error", {
+      ...baseParams(prompt, provider),
+      copy_error: "clipboard_unavailable",
+    });
+    setManualPrompt(prompt);
+    setNotice("Copy failed. Select the prompt below.");
+    return false;
+  }
+
+  async function choose(provider: ResearchProvider) {
+    const prompt = researchPrompt(provider);
+    trackAskAi("ask_ai_click", baseParams(prompt, provider));
+    setPendingProvider(provider);
+    if (provider.handoffMethod === "url_prefill" && provider.promptUrlBuilder) {
+      setNotice(provider.submitsOnOpen ? `Started in ${provider.label}` : `Opened in ${provider.label}`);
+      return;
+    }
+    await copyAndReport(prompt, provider);
+  }
+
+  return (
+    <div>
+      {variant === "compact" ? (
+        <>
+          <p className="text-sm font-semibold text-zinc-950 dark:text-zinc-50">Explore my profile with AI</p>
+          <p className="mt-1 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+            Research my experience, work and areas of expertise.
+          </p>
+        </>
+      ) : null}
+      <ul className="mt-3 grid grid-cols-1 gap-1 min-[420px]:grid-cols-2">
+        {assistants.map((provider) => (
+          <li key={provider.id}>
+            <ProviderChoice provider={provider} onChoose={choose} />
+          </li>
+        ))}
+      </ul>
+      {searchProviders.length ? (
+        <div className="mt-3">
+          <p className="px-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-400">Search</p>
+          <ul className="mt-1 grid grid-cols-1 gap-1">
+            {searchProviders.map((provider) => (
+              <li key={provider.id}>
+                <ProviderChoice provider={provider} onChoose={choose} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+      <p className="mt-2 text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-400">
+        ChatGPT, Claude and Le Chat open with the research prompt in the chat. Perplexity and Google AI Mode start it immediately. Gemini, Grok, Copilot and DeepSeek copy it for you to paste.
+      </p>
+      <div className="mt-2 flex flex-wrap gap-2">
+        <button
+          type="button"
+          onClick={() => {
+            if (!preview) trackAskAi("ask_ai_prompt_preview", baseParams(basePrompt));
+            setPreview(true);
+          }}
+          className="inline-flex h-8 items-center rounded-md border border-zinc-200 px-2.5 text-[11px] font-semibold text-zinc-700 hover:border-zinc-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-400 dark:border-zinc-700 dark:text-zinc-200"
+        >
+          View research prompt
+        </button>
+        <button
+          type="button"
+          onClick={() => copyAndReport(basePrompt)}
+          className="inline-flex h-8 items-center rounded-md border border-zinc-200 px-2.5 text-[11px] font-semibold text-zinc-700 hover:border-zinc-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-400 dark:border-zinc-700 dark:text-zinc-200"
+        >
+          Copy research prompt
+        </button>
+      </div>
+      {notice ? (
+        <div className="mt-3 flex items-center gap-3 border-t border-zinc-200 pt-3 dark:border-zinc-800">
+          <p role="status" className="min-w-0 flex-1 truncate text-[11px] font-medium text-zinc-700 dark:text-zinc-300">
+            {notice}
+          </p>
+          {pendingProvider ? (
+            <a
+              href={destinationFor(pendingProvider, researchPrompt(pendingProvider))}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Open ${pendingProvider.label}`}
+              className="shrink-0 text-[11px] font-semibold text-green-700 underline decoration-green-400 underline-offset-2 dark:text-green-400"
+            >
+              Open
+            </a>
+          ) : null}
+        </div>
+      ) : null}
+      {manualPrompt ? (
+        <textarea
+          readOnly
+          value={manualPrompt.text}
+          rows={6}
+          aria-label="Research prompt"
+          className="mt-2 w-full rounded-md border border-zinc-200 bg-zinc-50 p-2 text-[11px] leading-relaxed text-zinc-800 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-200"
+          onFocus={(event) => event.currentTarget.select()}
+        />
+      ) : null}
+      {preview ? <PromptPreview prompt={basePrompt} onCopy={(prompt) => copyAndReport(prompt)} /> : null}
+    </div>
+  );
+}
+
+function CompactAskAi({ placement }: { placement: PlacementId }) {
+  const [open, setOpen] = useState(false);
+  const [box, setBox] = useState<{ top: number; left: number; width: number } | null>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const panelId = useId();
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const node = rootRef.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          trackAskAiImpression(placement, "compact");
+        }
+      },
+      { threshold: 0.5 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [placement]);
+
+  function place() {
+    const trigger = triggerRef.current;
+    if (!trigger) return;
+    const rect = trigger.getBoundingClientRect();
+    const width = Math.min(360, window.innerWidth - 16);
+    const left = Math.max(8, Math.min(rect.right - width, window.innerWidth - width - 8));
+    const top = rect.bottom + 8;
+    setBox({ top, left, width });
+  }
+
+  function toggle() {
+    setOpen((current) => {
+      const next = !current;
+      if (next) {
+        trackAskAi("ask_ai_menu_open", {
+          placement,
+          content_type: "profile",
+          prompt_id: "executive_profile",
+          prompt_version: "v1.1",
+          component_variant: "compact",
+          page_path: window.location.pathname,
+        });
+      }
+      return next;
+    });
+  }
+
+  useEffect(() => {
+    if (!open) return;
+    place();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        triggerRef.current?.focus();
+      }
+    };
+    const onPointer = (event: PointerEvent) => {
+      const target = event.target as Node;
+      if (triggerRef.current?.contains(target) || panelRef.current?.contains(target)) return;
+      setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("resize", place);
+    document.addEventListener("pointerdown", onPointer);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", place);
+      document.removeEventListener("pointerdown", onPointer);
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (open && box) panelRef.current?.focus();
+  }, [open, box]);
+
+  return (
+    <div ref={rootRef} className="relative">
+      <button
+        ref={triggerRef}
+        type="button"
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={toggle}
+        className={`flex h-8 items-center gap-1.5 rounded-md border bg-white px-2.5 text-[11px] font-semibold text-zinc-600 transition-colors hover:border-zinc-300 hover:text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-400 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-100 ${
+          open
+            ? "border-green-400 text-zinc-900 dark:text-zinc-100"
+            : "border-zinc-200 dark:border-zinc-800"
+        }`}
+      >
+        <IconSparkles size={14} stroke={1.75} aria-hidden="true" />
+        Ask AI
+        <IconChevronDown size={12} stroke={1.75} aria-hidden="true" className={open ? "rotate-180" : ""} />
+      </button>
+      {open && box
+        ? createPortal(
+            <div
+              ref={panelRef}
+              id={panelId}
+              role="dialog"
+              aria-label="Explore my profile with AI"
+              tabIndex={-1}
+              style={{ top: box.top, left: box.left, width: box.width, maxHeight: `calc(100vh - ${box.top + 8}px)` }}
+              className="fixed z-[70] overflow-auto rounded-md border border-zinc-200 bg-white p-3 text-left shadow-lg focus-visible:outline-none dark:border-zinc-800 dark:bg-zinc-900"
+            >
+              <ProviderPanel placement={placement} variant="compact" />
+            </div>,
+            document.body,
+          )
+        : null}
+    </div>
+  );
+}
+
+function ExpandedAskAi({ placement }: { placement: "about" | "media" }) {
+  const config = placements[placement];
+  const rootRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const node = rootRef.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          trackAskAiImpression(placement, "expanded");
+        }
+      },
+      { threshold: 0.5 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [placement]);
+
+  return (
+    <section
+      ref={rootRef}
+      className={placement === "media" ? "mt-14 scroll-mt-8" : "mt-10 scroll-mt-8"}
+      aria-labelledby={`${placement}-ask-ai`}
+    >
+      <h2
+        id={`${placement}-ask-ai`}
+        className={
+          placement === "media"
+            ? "text-xl font-semibold"
+            : "text-lg font-semibold text-zinc-900 dark:text-zinc-50"
+        }
+      >
+        {config.heading}
+      </h2>
+      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{config.description}</p>
+      <div className="mt-4 max-w-xl rounded-md border border-zinc-200 p-3 dark:border-zinc-800">
+        <ProviderPanel placement={placement} variant="expanded" />
+      </div>
+    </section>
+  );
+}
+
+export function AskAi({ placement }: { placement: PlacementId }) {
+  const config = placements[placement];
+  if (!config.active) return null;
+  if (config.variant === "compact") return <CompactAskAi placement={placement} />;
+  if (placement === "about" || placement === "media") return <ExpandedAskAi placement={placement} />;
+  return null;
+}
