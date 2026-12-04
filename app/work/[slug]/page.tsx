@@ -499,7 +499,7 @@ export default function WorkPage({ params }: WorkPageProps) {
           >
             <div className="w-3/4 min-w-0 lg:w-full lg:max-w-[calc(100%-19.5rem)]">
               <h1 
-                className="mb-2 text-left text-3xl font-extrabold tracking-tight text-zinc-950 drop-shadow-sm transition-[font-size] duration-100 ease-out dark:text-white dark:drop-shadow-2xl sm:text-4xl lg:text-5xl"
+                className="mb-2 text-left text-3xl font-extrabold tracking-tight text-zinc-950 transition-[font-size] duration-100 ease-out dark:text-white sm:text-4xl lg:text-5xl"
                 style={
                   scrollProgress > 0
                     ? {
@@ -515,10 +515,12 @@ export default function WorkPage({ params }: WorkPageProps) {
                     : undefined
                 }
               >
-                {work.title}
+                <span className="box-decoration-clone rounded-md bg-zinc-50/90 px-1.5 text-zinc-950 dark:bg-zinc-950/85 dark:text-white">
+                  {work.title}
+                </span>
               </h1>
               <p 
-                className="text-sm text-zinc-800 drop-shadow-sm transition-[font-size] duration-100 ease-out dark:text-white/90 dark:drop-shadow-lg sm:text-base lg:text-lg"
+                className="text-sm transition-[font-size] duration-100 ease-out sm:text-base lg:text-lg"
                 style={
                   scrollProgress > 0
                     ? {
@@ -534,7 +536,9 @@ export default function WorkPage({ params }: WorkPageProps) {
                     : undefined
                 }
               >
-                {work.subtitle}
+                <span className="box-decoration-clone rounded-md bg-zinc-50/90 px-1.5 text-zinc-800 dark:bg-zinc-950/85 dark:text-white/90">
+                  {work.subtitle}
+                </span>
               </p>
             </div>
           </div>

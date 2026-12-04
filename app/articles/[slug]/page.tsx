@@ -311,7 +311,7 @@ export default function ArticlePage({ params }: ArticlePageProps) {
           >
             <div className="w-full min-w-0 max-w-full lg:max-w-[calc(100%-16rem)]">
               <h1
-                className="text-left text-3xl font-extrabold leading-tight tracking-tight text-zinc-950 drop-shadow-sm transition-[font-size] duration-100 ease-out dark:text-white dark:drop-shadow-2xl sm:text-4xl lg:text-5xl"
+                className="text-left text-3xl font-extrabold leading-tight tracking-tight text-zinc-950 transition-[font-size] duration-100 ease-out dark:text-white sm:text-4xl lg:text-5xl"
                 style={
                   scrollProgress > 0
                     ? {
@@ -327,11 +327,15 @@ export default function ArticlePage({ params }: ArticlePageProps) {
                     : undefined
                 }
               >
-                {article.title}
+                <span className="box-decoration-clone rounded-md bg-zinc-50/90 px-1.5 text-zinc-950 dark:bg-zinc-950/85 dark:text-white">
+                  {article.title}
+                </span>
               </h1>
               {article.subtitle ? (
-                <p className="mt-3 max-w-2xl text-base font-medium leading-snug text-zinc-800 dark:text-white/85 sm:text-lg">
-                  {article.subtitle}
+                <p className="mt-3 max-w-2xl text-base font-medium leading-snug sm:text-lg">
+                  <span className="box-decoration-clone rounded-md bg-zinc-50/90 px-1.5 text-zinc-800 dark:bg-zinc-950/85 dark:text-white/90">
+                    {article.subtitle}
+                  </span>
                 </p>
               ) : null}
             </div>
