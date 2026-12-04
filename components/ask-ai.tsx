@@ -4,11 +4,14 @@ import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { IconChevronDown, IconSparkles } from "@tabler/icons-react";
 import {
+  caseStudyPromptForProvider,
+  caseStudyPromptSet,
   editorialPromptForProvider,
   editorialPromptSet,
   getEnabledProviders,
   placements,
   promptForHandoff,
+  type CaseStudyPromptInput,
   type EditorialPromptInput,
   type PlacementId,
   type ResearchPrompt,
@@ -73,6 +76,34 @@ function destinationFor(provider: ResearchProvider, prompt: ResearchPrompt): str
     return provider.promptUrlBuilder(prompt.text);
   }
   return provider.officialUrl;
+}
+
+function subjectParams(article?: EditorialPromptInput, study?: CaseStudyPromptInput) {
+  if (study) {
+    return {
+      content_type: "case_study",
+      prompt_id: "professional_case_study",
+      prompt_version: "v1.0",
+      work_id: study.id,
+      work_slug: study.id,
+      ...((study.primaryPillarId ?? study.primaryPillar) ? { primary_pillar: study.primaryPillarId ?? study.primaryPillar ?? "" } : {}),
+    };
+  }
+  if (article) {
+    return {
+      content_type: "article",
+      prompt_id: "editorial_analysis",
+      prompt_version: "v1.1",
+      article_id: article.id,
+      article_slug: article.id,
+      ...(article.primaryPillar ? { primary_pillar: article.primaryPillar } : {}),
+    };
+  }
+  return {
+    content_type: "profile",
+    prompt_id: "executive_profile",
+    prompt_version: "v1.1",
+  };
 }
 
 function PromptPreview({
@@ -176,10 +207,12 @@ function ProviderPanel({
   placement,
   variant,
   article,
+  study,
 }: {
   placement: PlacementId;
   variant: "compact" | "expanded";
   article?: EditorialPromptInput;
+  study?: CaseStudyPromptInput;
 }) {
   const providers = getEnabledProviders();
   const opensWithPrompt = providers.filter((provider) => provider.handoffMethod === "url_prefill");
@@ -190,6 +223,7 @@ function ProviderPanel({
   const [manualPrompt, setManualPrompt] = useState<ResearchPrompt | null>(null);
   const [pendingProvider, setPendingProvider] = useState<ResearchProvider | null>(null);
   function activePrompt(provider?: ResearchProvider): ResearchPrompt {
+    if (study) return provider ? caseStudyPromptForProvider(provider, study) : caseStudyPromptSet(study).full;
     if (article) return provider ? editorialPromptForProvider(provider, article) : editorialPromptSet(article).full;
     return researchPrompt(provider);
   }
@@ -209,18 +243,11 @@ function ProviderPanel({
   function baseParams(prompt: ResearchPrompt, provider?: ResearchProvider) {
     return {
       placement,
-      content_type: article ? "article" : "profile",
+      ...subjectParams(article, study),
       prompt_id: prompt.id,
       prompt_version: prompt.version,
       component_variant: variant,
       page_path: window.location.pathname,
-      ...(article
-        ? {
-            article_id: article.id,
-            article_slug: article.id,
-            ...(article.primaryPillar ? { primary_pillar: article.primaryPillar } : {}),
-          }
-        : {}),
       ...(provider
         ? {
             ai_provider: provider.id,
@@ -268,12 +295,14 @@ function ProviderPanel({
       {variant === "compact" ? (
         <>
           <p className="text-sm font-semibold text-zinc-950 dark:text-zinc-50">
-            {article ? "Discuss this article with AI" : "Explore my profile with AI"}
+            {study ? "Analyse this case study with AI" : article ? "Discuss this article with AI" : "Explore my profile with AI"}
           </p>
           <p className="mt-1 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
-            {article
-              ? "Explore the author's arguments, frameworks and practical applications."
-              : "Research my experience, work and areas of expertise."}
+            {study
+              ? "Explore the business context, my contribution and the documented outcomes."
+              : article
+                ? "Explore the author's arguments, frameworks and practical applications."
+                : "Research my experience, work and areas of expertise."}
           </p>
         </>
       ) : null}
@@ -333,7 +362,7 @@ function ProviderPanel({
       {preview ? (
         <PromptPreview
           prompt={shownPrompt}
-          articleTitle={article?.title}
+          articleTitle={study?.title ?? article?.title}
           providerLabel={pendingProvider?.label}
           onCopy={(prompt) => copyAndReport(prompt, pendingProvider ?? undefined)}
         />
@@ -345,10 +374,12 @@ function ProviderPanel({
 function CompactAskAi({
   placement,
   article,
+  study,
   surface = "default",
 }: {
   placement: PlacementId;
   article?: EditorialPromptInput;
+  study?: CaseStudyPromptInput;
   surface?: "default" | "hero";
 }) {
   const [open, setOpen] = useState(false);
@@ -364,21 +395,14 @@ function CompactAskAi({
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
-          trackAskAiImpression(placement, "compact", article ? {
-            content_type: "article",
-            prompt_id: "editorial_analysis",
-            prompt_version: "v1.1",
-            article_id: article.id,
-            article_slug: article.id,
-            ...(article.primaryPillar ? { primary_pillar: article.primaryPillar } : {}),
-          } : {});
+          trackAskAiImpression(placement, "compact", subjectParams(article, study));
         }
       },
       { threshold: 0.5 },
     );
     observer.observe(node);
     return () => observer.disconnect();
-  }, [placement, article]);
+  }, [placement, article, study]);
 
   function place() {
     const trigger = triggerRef.current;
@@ -397,18 +421,9 @@ function CompactAskAi({
         window.dispatchEvent(new CustomEvent("ask-ai:open", { detail: placement }));
         trackAskAi("ask_ai_menu_open", {
           placement,
-          content_type: article ? "article" : "profile",
-          prompt_id: article ? "editorial_analysis" : "executive_profile",
-          prompt_version: article ? "v1.1" : "v1.1",
+          ...subjectParams(article, study),
           component_variant: "compact",
           page_path: window.location.pathname,
-          ...(article
-            ? {
-                article_id: article.id,
-                article_slug: article.id,
-                ...(article.primaryPillar ? { primary_pillar: article.primaryPillar } : {}),
-              }
-            : {}),
         });
       }
       return next;
@@ -479,12 +494,12 @@ function CompactAskAi({
               id={panelId}
               role="dialog"
               aria-modal="false"
-              aria-label={article ? `Discuss ${article.title} with AI` : "Explore my profile with AI"}
+              aria-label={study ? `Analyse ${study.title} with AI` : article ? `Discuss ${article.title} with AI` : "Explore my profile with AI"}
               tabIndex={-1}
               style={{ top: box.top, left: box.left, width: box.width, maxHeight: `calc(100vh - ${box.top + 8}px)` }}
               className="fixed z-[70] overflow-auto rounded-md border border-zinc-200 bg-white p-3 text-left shadow-lg focus-visible:outline-none dark:border-zinc-800 dark:bg-zinc-900"
             >
-              <ProviderPanel placement={placement} variant="compact" article={article} />
+              <ProviderPanel placement={placement} variant="compact" article={article} study={study} />
             </div>,
             document.body,
           )
@@ -493,7 +508,15 @@ function CompactAskAi({
   );
 }
 
-function ExpandedAskAi({ placement, article }: { placement: PlacementId; article?: EditorialPromptInput }) {
+function ExpandedAskAi({
+  placement,
+  article,
+  study,
+}: {
+  placement: PlacementId;
+  article?: EditorialPromptInput;
+  study?: CaseStudyPromptInput;
+}) {
   const config = placements[placement];
   const rootRef = useRef<HTMLElement>(null);
 
@@ -503,21 +526,14 @@ function ExpandedAskAi({ placement, article }: { placement: PlacementId; article
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
-          trackAskAiImpression(placement, "expanded", article ? {
-            content_type: "article",
-            prompt_id: "editorial_analysis",
-            prompt_version: "v1.1",
-            article_id: article.id,
-            article_slug: article.id,
-            ...(article.primaryPillar ? { primary_pillar: article.primaryPillar } : {}),
-          } : {});
+          trackAskAiImpression(placement, "expanded", subjectParams(article, study));
         }
       },
       { threshold: 0.5 },
     );
     observer.observe(node);
     return () => observer.disconnect();
-  }, [placement, article]);
+  }, [placement, article, study]);
 
   if (!("heading" in config) || !config.heading || !("description" in config)) return null;
 
@@ -539,7 +555,7 @@ function ExpandedAskAi({ placement, article }: { placement: PlacementId; article
       </h2>
       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{config.description}</p>
       <div className="mt-4 max-w-xl rounded-md border border-zinc-200 p-3 dark:border-zinc-800">
-        <ProviderPanel placement={placement} variant="expanded" article={article} />
+        <ProviderPanel placement={placement} variant="expanded" article={article} study={study} />
       </div>
     </section>
   );
@@ -548,15 +564,18 @@ function ExpandedAskAi({ placement, article }: { placement: PlacementId; article
 export function AskAi({
   placement,
   article,
+  study,
   surface = "default",
 }: {
   placement: PlacementId;
   article?: EditorialPromptInput;
+  study?: CaseStudyPromptInput;
   surface?: "default" | "hero";
 }) {
   const config = placements[placement];
   if (!config.active) return null;
   if (config.contentType === "article" && !article) return null;
-  if (config.variant === "compact") return <CompactAskAi placement={placement} article={article} surface={surface} />;
-  return <ExpandedAskAi placement={placement} article={article} />;
+  if (config.contentType === "case_study" && !study) return null;
+  if (config.variant === "compact") return <CompactAskAi placement={placement} article={article} study={study} surface={surface} />;
+  return <ExpandedAskAi placement={placement} article={article} study={study} />;
 }

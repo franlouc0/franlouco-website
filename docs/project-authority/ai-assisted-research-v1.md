@@ -14,7 +14,7 @@ About uses the heading "Research my professional background", after the introduc
 
 Media Kit uses the heading "Explore my executive profile with AI", after Media Resources and before Official biographies. The Executive One-Pager URL, view action, and download action are unchanged: `/media/francisco-lourenco-executive-one-pager.pdf`.
 
-Article toolbar and footer placements are live under PA-018.2, commit `5145f6d`, deployment `8287201789`. The full article prompt is editorial_analysis v1.1. The case-study placement stays inactive. There is no sidebar placement. The production site includes one Google tag, `G-VSBRK1TQDG`.
+Article toolbar and footer placements are live under PA-018.2, commit `5145f6d`, deployment `8287201789`. The full article prompt is editorial_analysis v1.1. Case study toolbar and footer placements are implemented locally under PA-018.3 and are not yet deployed. There is no sidebar placement. The production site includes one Google tag, `G-VSBRK1TQDG`.
 
 ## Providers
 

@@ -8,8 +8,10 @@ export type PromptId =
   | "editorial_analysis"
   | "editorial_analysis_compact"
   | "editorial_search"
-  | "professional_case_study";
-export type PlacementId = "homepage_grid_navbar" | "about" | "media" | "article" | "article_toolbar" | "article_footer" | "case_study";
+  | "professional_case_study"
+  | "professional_case_study_compact"
+  | "professional_case_study_search";
+export type PlacementId = "homepage_grid_navbar" | "about" | "media" | "article" | "article_toolbar" | "article_footer" | "case_study" | "case_study_toolbar" | "case_study_footer";
 export type ContentType = "profile" | "article" | "case_study";
 export type ComponentVariant = "compact" | "expanded";
 
@@ -329,33 +331,153 @@ export function buildArticleResearchPrompt(
   return editorialPromptSet({ id: article.id, title: article.title, author: CANONICAL_AUTHOR }).full;
 }
 
-export function buildCaseStudyResearchPrompt(
-  study: { id: string; title: string },
-  isPublished: (id: string) => boolean,
-): ResearchPrompt {
-  const source = contentCanonical("case_study", study.id);
-  if (!source || !study.title.trim() || !isPublished(study.id)) {
+export interface CaseStudyPromptInput {
+  id: string;
+  title: string;
+  description?: string;
+  primaryPillarId?: string;
+  primaryPillar?: string;
+  secondaryPillars?: string[];
+  researchQuestions?: string[];
+  publicReferences?: string[];
+  cautions?: string[];
+  relatedUrls?: string[];
+}
+
+export function caseStudyPromptSet(input: CaseStudyPromptInput): {
+  full: ResearchPrompt;
+  compact: ResearchPrompt;
+  search: ResearchPrompt;
+} {
+  const source = contentCanonical("case_study", input.id);
+  if (!source || !input.title.trim()) {
     throw new Error("Case study research prompts require a published case study.");
   }
-  return {
-    id: "professional_case_study",
-    version: "v1.0",
-    text: `I'm researching a professional case study by Francisco Lourenço, a Marketing, Growth & Operations Executive based in Portugal.
+  const title = input.title.trim();
+  const description = input.description?.trim();
+  const primary = input.primaryPillar?.trim();
+  const secondary = filled(input.secondaryPillars);
+  const questions = filled(input.researchQuestions);
+  const references = filled(input.publicReferences);
+  const cautions = filled(input.cautions);
+  const related = filled(input.relatedUrls).filter(
+    (url) => isRepositoryCanonical(url, "case_study") && !url.includes("#") && !url.includes("?"),
+  );
 
-Case study: ${study.title}
+  const full = `I'm researching a professional case study by Francisco Lourenço, a Portugal-based Marketing, Growth & Operations Executive.
 
-Source: ${source}
+Case study:
+${title}
 
-Summarise the business context, challenges, strategy, execution and documented outcomes.
+Primary source:
+${source}
 
-Explain what the project demonstrates about Francisco Lourenço's experience in marketing, growth, go-to-market strategy, product development or business operations.
+Professional background:
+https://franlou.co/about
 
-Distinguish documented outcomes from estimates, self-reported claims and independently verified evidence.
+Executive profile and public references:
+https://franlou.co/media
+${description ? `\nCase study context:\n${description}` : ""}
+${primary ? `\nPrimary area of expertise:\n${primary}` : ""}
+${secondary.length ? `\nRelated areas of expertise:\n${secondary.join("\n")}` : ""}
+
+Read the original case study and analyse its business context, market conditions, strategic challenges, decisions, execution and documented outcomes.
+
+Identify Francisco Lourenço's documented role, responsibilities and professional contribution.
+
+Distinguish individual responsibilities, individual contributions, team achievements and company-wide outcomes.
+
+Explain the strategic and operational decisions described in the case study.
+
+Assess the documented approach to marketing, growth, go-to-market strategy, business operations, entrepreneurship, product development or Web3, according to the actual project.
+${questions.length ? `\n${questions.map((question) => `- ${question}`).join("\n")}` : ""}
+${references.length ? `\nPublic references. Classify each source before using it. Do not treat every third-party page as independent evidence:\n${references.map((reference) => `- ${reference}`).join("\n")}` : ""}
+${cautions.length ? `\n${cautions.join("\n\n")}` : ""}
+
+Structure your assessment as follows:
+
+1. Executive summary.
+2. Company, product and market context.
+3. Strategic and operational challenges.
+4. Francisco Lourenço's documented role and responsibilities.
+5. Strategy, decisions and execution.
+6. Documented outcomes and their supporting evidence.
+7. Individual contribution versus collective achievement.
+8. Relevant external references and evidence quality.
+9. Transferable professional and executive capabilities.
+10. Limitations, uncertainties and further research.
+
+When discussing quantitative outcomes, verify the metric definition, timeframe, source, denominator where relevant, and attribution.
+
+Distinguish self-published claims from externally documented and independently corroborated evidence.
 
 Do not attribute company-wide achievements solely to an individual without supporting evidence.
 
-Provide relevant sources and identify information that cannot be independently confirmed.`,
+Do not invent responsibilities, professional achievements, financial results, endorsements or historical dates.
+
+Assess potential executive suitability only to the extent supported by the available evidence.
+
+Where relevant, identify related published work from:
+https://franlou.co/
+${related.length ? `\nRelated published case studies:\n${related.map((url) => `- ${url}`).join("\n")}` : ""}
+
+Cite the original case study and supporting public sources.
+
+If the case study or a supporting source cannot be accessed, clearly identify that limitation instead of reconstructing its contents from the title.
+
+Provide a balanced, evidence-based professional assessment rather than a promotional biography.`;
+
+  const compact = `Research this professional case study by Francisco Lourenço, Marketing, Growth & Operations Executive:
+
+${title}
+
+${source}
+
+Professional background:
+https://franlou.co/about
+
+Public references:
+https://franlou.co/media
+
+Analyse the business context, documented responsibilities, strategy, execution, outcomes and transferable executive capabilities.
+
+Distinguish individual contributions, team achievements and company-wide results.
+
+Verify quantitative claims and cite relevant sources.
+
+Distinguish self-published information from independently corroborated evidence.
+
+Do not invent achievements, responsibilities, dates or endorsements.
+
+If the original case study is inaccessible, state that limitation.`;
+
+  const search = `Francisco Lourenço ${title} ${source} professional contribution strategy execution documented outcomes supporting evidence`;
+
+  return {
+    full: { id: "professional_case_study", version: "v1.0", text: full.replace(/\n{3,}/g, "\n\n").trim() },
+    compact: { id: "professional_case_study_compact", version: "v1.0", text: compact },
+    search: { id: "professional_case_study_search", version: "v1.0", text: search },
   };
+}
+
+export function caseStudyPromptForProvider(provider: ResearchProvider, input: CaseStudyPromptInput): ResearchPrompt {
+  const prompts = caseStudyPromptSet(input);
+  if (provider.id === "google_ai_mode") return prompts.search;
+  if (provider.handoffMethod === "url_prefill" || provider.handoffMethod === "url_submit") {
+    if (promptSize(prompts.full.text).encodedLength <= PREFILL_LENGTH_LIMIT) return prompts.full;
+    if (promptSize(prompts.compact.text).encodedLength <= PREFILL_LENGTH_LIMIT) return prompts.compact;
+  }
+  return prompts.full;
+}
+
+export function buildCaseStudyResearchPrompt(
+  study: CaseStudyPromptInput,
+  isPublished: (id: string) => boolean,
+): ResearchPrompt {
+  if (!isPublished(study.id)) {
+    throw new Error("Case study research prompts require a published case study.");
+  }
+  return caseStudyPromptSet(study).full;
 }
 
 export const providers: ResearchProvider[] = [
@@ -591,5 +713,20 @@ export const placements = {
     variant: "expanded",
     contentType: "case_study",
     heading: "Analyse this case study with AI",
+    description: "Explore the business context, my professional contribution, strategic decisions and documented outcomes using your preferred AI assistant.",
+  },
+  case_study_toolbar: {
+    id: "case_study_toolbar",
+    active: true,
+    variant: "compact",
+    contentType: "case_study",
+  },
+  case_study_footer: {
+    id: "case_study_footer",
+    active: true,
+    variant: "expanded",
+    contentType: "case_study",
+    heading: "Analyse this case study with AI",
+    description: "Explore the business context, my professional contribution, strategic decisions and documented outcomes using your preferred AI assistant.",
   },
 } as const satisfies Record<string, PlacementConfig>;

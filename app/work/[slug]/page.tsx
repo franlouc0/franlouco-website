@@ -10,6 +10,8 @@ import { IbcCaseStudy } from "@/components/ibc-case-study";
 import { UselessAdsCaseStudy } from "@/components/useless-ads-case-study";
 import { ThemeHeaderImage } from "@/components/theme-header-image";
 import { use, useState, useEffect, useRef } from "react";
+import { AskAi } from "@/components/ask-ai";
+import { researchContextForWork } from "@/lib/ask-ai-work";
 import { getWorkById, relatedWork, type Work } from "@/lib/work";
 import { getYouTubeVideoId } from "@/lib/utils";
 
@@ -402,6 +404,8 @@ export default function WorkPage({ params }: WorkPageProps) {
     notFound();
   }
 
+  const researchContext = researchContextForWork(work);
+
   return (
     <main className="flex flex-col h-auto min-h-screen bg-zinc-50 dark:bg-zinc-950 text-zinc-950 dark:text-zinc-50 lg:flex-row lg:h-screen lg:overflow-hidden">
       <SiteSidebar onContact={() => setIsContactOpen(true)} />
@@ -455,7 +459,7 @@ export default function WorkPage({ params }: WorkPageProps) {
           />
           
           {/* Action Buttons - Top Left */}
-          <div className="absolute top-6 left-6 lg:top-8 lg:left-8 z-30 flex items-center gap-2">
+          <div className="absolute top-6 left-6 z-30 flex max-w-[calc(100%-3rem)] flex-wrap items-center gap-2 lg:top-8 lg:left-8">
             <Link
               href="/"
               className="inline-flex items-center gap-2 rounded-md border border-white/20 bg-white/90 backdrop-blur-sm px-3 py-2 text-xs text-zinc-900 transition-all hover:bg-white dark:border-zinc-700/50 dark:bg-zinc-900/90 dark:text-zinc-50 dark:hover:bg-zinc-900 shadow-lg"
@@ -484,6 +488,7 @@ export default function WorkPage({ params }: WorkPageProps) {
               )}
               </button>
             )}
+            {researchContext ? <AskAi placement="case_study_toolbar" study={researchContext} surface="hero" /> : null}
           </div>
 
           {/* Title and Subtitle - 3/4 width, left-aligned */}
@@ -910,6 +915,8 @@ export default function WorkPage({ params }: WorkPageProps) {
               ))}
             </div>
           )}
+
+          {researchContext ? <AskAi placement="case_study_footer" study={researchContext} /> : null}
 
           {relatedWork[work.id] && (
             <nav className="mt-12 border-t border-zinc-200 pt-8 dark:border-zinc-800" aria-label="Related work">

@@ -155,6 +155,8 @@ test("active placements are the homepage grid, about and media", () => {
   assert.equal(placements.article_toolbar.active, true);
   assert.equal(placements.article_footer.active, true);
   assert.equal(placements.case_study.active, false);
+  assert.equal(placements.case_study_toolbar.active, true);
+  assert.equal(placements.case_study_footer.active, true);
   assert.equal("sidebar" in placements, false);
   const home = read("app/page.tsx");
   const about = read("app/about/page.tsx");
@@ -168,4 +170,9 @@ test("active placements are the homepage grid, about and media", () => {
   const articlePage = read("app/articles/[slug]/page.tsx");
   assert.match(articlePage, /placement="article_toolbar"/);
   assert.match(articlePage, /placement="article_footer"/);
+  assert.equal(articlePage.includes("case_study_toolbar"), false);
+  const workPage = read("app/work/[slug]/page.tsx");
+  assert.match(workPage, /placement="case_study_toolbar"/);
+  assert.match(workPage, /placement="case_study_footer"/);
+  assert.equal(home.includes("case_study_toolbar"), false);
 });

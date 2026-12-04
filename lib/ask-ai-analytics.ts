@@ -27,7 +27,7 @@ export function trackAskAi(name: AskAiEvent, params: AskAiParams) {
 
 /** One impression per placement for this page load. */
 export function trackAskAiImpression(placement: string, variant: string, extra: AskAiParams = {}) {
-  const key = `impression:${placement}:${extra.article_id ?? "profile"}`;
+  const key = `impression:${placement}:${extra.work_id ?? extra.article_id ?? "profile"}`;
   if (seen.has(key)) return;
   seen.add(key);
   trackAskAi("ask_ai_impression", {
