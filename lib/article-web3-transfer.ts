@@ -241,7 +241,7 @@ A temporary promotional opportunity may be commercially appropriate. Manufacture
 
 Public communication can create transparency and participation. It can also create noise, premature expectations and continuing communication responsibilities. A traditional business should choose communication practices appropriate to its customers and operating conditions.
 
-A token or blockchain mechanism should have a meaningful product justification. It should not be introduced solely because another technology business achieved attention through a similar mechanism. When a blockchain mechanism is actually warranted is a different decision, which I have written about in [When Web3 makes sense, and when it does not](/articles/when-web3-makes-sense-and-when-it-does-not).
+A token or blockchain mechanism should have a meaningful product justification. It should not be introduced solely because another technology business achieved attention through a similar mechanism.
 
 The important lesson is not that Web3 marketing practices should be accepted or rejected as a group. Each mechanism should be evaluated according to the behaviour it encourages, the value it creates and the responsibilities it introduces.
 

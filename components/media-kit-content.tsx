@@ -16,7 +16,6 @@ import {
   profiles,
   questions,
   references,
-  supportingArticleIds,
   topics,
 } from "@/lib/media-kit";
 import { CopyTextButton, MediaEnquiryButton, PdfResourceActions, TrackedExternalLink, TrackedProfileLink } from "@/components/media-kit-controls";
@@ -40,7 +39,6 @@ function articleCard(id: string) {
 
 export function MediaKitContent() {
   const primary = primaryArticleIds.map(articleCard).filter((item): item is NonNullable<typeof item> => item !== null);
-  const supporting = supportingArticleIds.map((id) => getArticleById(id)).filter((item): item is NonNullable<typeof item> => item !== null);
   const questionText = questions.map((question, index) => `${index + 1}. ${question}`).join("\n");
 
   return (
@@ -208,16 +206,6 @@ export function MediaKitContent() {
             </Link>
           ))}
         </div>
-        {supporting.length ? (
-          <div className="mt-4 text-sm text-zinc-700 dark:text-zinc-300">
-            <p className="font-semibold text-zinc-900 dark:text-zinc-50">Further reading</p>
-            <ul className="mt-2 space-y-1">
-              {supporting.map((article) => (
-                <li key={article.id}><Link className={linkClass} href={`/articles/${article.id}`}>{article.title}</Link></li>
-              ))}
-            </ul>
-          </div>
-        ) : null}
         <p className="mt-4 text-sm"><Link className={linkClass} href="/?order=article">Featured articles on the homepage</Link></p>
       </section>
 

@@ -95,11 +95,6 @@ export const primaryArticleIds = [
   "go-to-market-is-an-operating-system-not-a-presentation",
 ] as const;
 
-export const supportingArticleIds = [
-  "how-i-decide-if-idea-is-worth-building",
-  "when-web3-makes-sense-and-when-it-does-not",
-] as const;
-
 export const caseStudies = [
   { id: "how-we-raised-715k-ido", title: "Polkamarkets: go-to-market and launch execution", image: "/grid/grid-polkamarkets3.png", description: "Historical co-founder and CMO experience covering positioning, product launches, community development and ecosystem partnerships." },
   { id: "how-we-achieved-166-mom-ngo-growth", title: "Coompass: marketplace go-to-market", image: "/grid/grid-coompass.png", description: "Developing a technology marketplace connecting companies, nonprofits and volunteers, with a focus on positioning, partner adoption and growth." },

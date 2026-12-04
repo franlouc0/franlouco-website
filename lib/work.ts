@@ -364,31 +364,6 @@ export const works: Record<string, Work> = {
     ],
     insight: "Drove GTM and adoption at Coompass: 166% MoM NGO growth, 150+ nonprofits, 10+ partners. Built dashboards, impact certificate, and impact resume to make ESG participation visible and verifiable.",
   },
-  "building-web3-marketing-strategies": {
-    id: "building-web3-marketing-strategies",
-    title: "Building Web3 marketing strategies for token launches",
-    subtitle: "Strategic marketing and business development for Web3 projects",
-    company: "Polkastarter",
-    role: "Web3 Marketing & BD Consultant",
-    period: "2020 - Present",
-    logo: "/polkastarter.jpg",
-    numbers: [
-      { value: "5+", label: "years" },
-      { value: "50+", label: "projects" }
-    ],
-    scope: [
-      "Marketing strategy",
-      "Token launch support",
-      "Business development",
-      "Partnership coordination"
-    ],
-    metrics: [
-      { label: "Years", value: "5+" },
-      { label: "Role", value: "Consultant" }
-    ],
-    impact: "Strategic marketing and business development for Web3 projects and token launches.",
-    noindex: true,
-  },
   "scaling-sales-partnerships-blockchain": {
     id: "scaling-sales-partnerships-blockchain",
     title: "Scaling protocol adoption through partnerships",
@@ -733,31 +708,6 @@ export const works: Record<string, Work> = {
     ],
     impact: "A solo product experiment in AI-assisted development, micro-subscriptions and organic distribution.",
     insight: "Building a product, testing a new business model or looking to connect product and growth? Let's work together.",
-  },
-  "strategic-partnerships-web3-digital-marketing": {
-    id: "strategic-partnerships-web3-digital-marketing",
-    title: "Strategic partnerships in Web3 and digital marketing",
-    subtitle: "Business development and strategic partnerships",
-    company: "Broadpath",
-    role: "Partner",
-    period: "2025 - Present",
-    logo: "/broadpath.png",
-    numbers: [
-      { value: "15+", label: "partners" },
-      { value: "$10M+", label: "portfolio value" }
-    ],
-    scope: [
-      "Strategic partnerships",
-      "Business development",
-      "Portfolio management",
-      "Market expansion"
-    ],
-    metrics: [
-      { label: "Status", value: "Active" },
-      { label: "Role", value: "Partner" }
-    ],
-    impact: "Strategic partnership and business development in Web3 and digital marketing.",
-    noindex: true,
   },
 };
 
