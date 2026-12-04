@@ -516,19 +516,12 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
             <form className="space-y-5" onSubmit={handleSubmit}>
               {/* To Field */}
               <div>
-                <label
-                  htmlFor="to"
-                  className="mb-1.5 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
-                >
+                <p className="mb-1.5 text-xs font-medium text-zinc-700 dark:text-zinc-300">
                   To:
-                </label>
-                <input
-                  type="text"
-                  id="to"
-                  value="Francisco Lourenço - Marketing, Growth & Operations Executive"
-                  disabled
-                  className="w-full rounded-md border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm text-zinc-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-400"
-                />
+                </p>
+                <p className="rounded-md border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm text-zinc-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-400">
+                  Francisco Lourenço - Marketing, Growth &amp; Operations Executive
+                </p>
               </div>
 
               {/* Inquiry Type Field */}

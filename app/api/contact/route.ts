@@ -83,8 +83,6 @@ export async function POST(request: Request) {
     );
   }
 
-  recordRequest(ip);
-
   const inquiryLabel = labels.length > 0 ? labels.join(", ") : "Not specified";
   const safeName = escapeHtml(name);
   const html = `
@@ -114,6 +112,8 @@ export async function POST(request: Request) {
       { status: 500 }
     );
   }
+
+  recordRequest(ip);
 
   return NextResponse.json({ success: true, id: data?.id });
 }
