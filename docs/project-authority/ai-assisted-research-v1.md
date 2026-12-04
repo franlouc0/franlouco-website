@@ -20,20 +20,20 @@ Article and case-study placements exist in `lib/ask-ai.ts` and are inactive. The
 
 Enabled assistants, in order: ChatGPT, Gemini, Claude, Grok, Perplexity, Microsoft Copilot, Mistral Le Chat, DeepSeek.
 
-Google AI Mode is a separate search option, not an assistant. It sits after the assistants under the label Search.
+Google AI Mode is a separate search option, not an assistant. It sits with Perplexity under Starts a search.
 
 Inactive candidates, not shown: Meta AI, Qwen, Kimi, Poe, Brave Search, Duck.ai.
 
 Microsoft Copilot uses `https://copilot.microsoft.com/`. It is not GitHub Copilot.
 
-Icons are local SVGs in `public/ask-ai/`. ChatGPT, Gemini, Claude, Perplexity, Mistral, and DeepSeek are from Simple Icons (CC0 1.0). Grok is the SVG Logos mark (CC0 1.0). Microsoft Copilot uses the same ribbon, redrawn in black so it inverts with the other marks. The source shape is from theSVG (MIT). Google AI Mode still uses a neutral initial. They are not loaded from the providers. No new dependency was installed.
+Icons are local SVGs in `public/ask-ai/`. ChatGPT, Gemini, Claude, Perplexity, Mistral, and DeepSeek are from Simple Icons (CC0 1.0). Grok is the SVG Logos mark (CC0 1.0). Microsoft Copilot uses the same ribbon, redrawn in black so it inverts with the other marks. The source shape is from theSVG (MIT). Google AI Mode uses the Simple Icons Google mark (CC0 1.0), in the same black treatment as the other icons. They are not loaded from the providers. No new dependency was installed.
 
 ## Handoff
 
 Active methods after the 4 December refinement:
 
 - ChatGPT and Mistral Le Chat use `url_prefill`. The link opens with the master prompt. A second click is not required.
-- Perplexity uses `url_submit`. The row says "Starts an AI search" before the click, and the click opens the search.
+- Perplexity uses `url_submit`. It sits under Starts a search, and the click opens the search.
 - Google AI Mode uses `url_submit` with confirmation. The first click does not open the tab. Open is the second action.
 - Gemini, Claude, Grok, Microsoft Copilot and DeepSeek use clipboard, then Open.
 

@@ -22,6 +22,7 @@ const marks: Record<string, string> = {
   copilot: "/ask-ai/microsoft-copilot.svg",
   mistral: "/ask-ai/mistralai.svg",
   deepseek: "/ask-ai/deepseek.svg",
+  google_ai_mode: "/ask-ai/google.svg",
 };
 
 function ProviderMark({ provider }: { provider: ResearchProvider }) {
@@ -111,9 +112,6 @@ function ProviderChoice({
     <>
       <ProviderMark provider={provider} />
       <span className="min-w-0 flex-1 truncate">{provider.label}</span>
-      {provider.handoffMethod === "url_submit" ? (
-        <span className="shrink-0 text-[10px] font-medium text-zinc-500 dark:text-zinc-400">{provider.helperText}</span>
-      ) : null}
       {opensDirectly(provider) ? <span className="sr-only">Opens in a new tab</span> : null}
     </>
   );
@@ -137,6 +135,30 @@ function ProviderChoice({
   );
 }
 
+function ProviderGroup({
+  title,
+  providers,
+  onChoose,
+}: {
+  title: string;
+  providers: ResearchProvider[];
+  onChoose: (provider: ResearchProvider) => void;
+}) {
+  if (!providers.length) return null;
+  return (
+    <div className="mt-3">
+      <p className="px-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-400">{title}</p>
+      <ul className="mt-1 grid grid-cols-1 gap-1 min-[420px]:grid-cols-2">
+        {providers.map((provider) => (
+          <li key={provider.id}>
+            <ProviderChoice provider={provider} onChoose={onChoose} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function ProviderPanel({
   placement,
   variant,
@@ -145,8 +167,9 @@ function ProviderPanel({
   variant: "compact" | "expanded";
 }) {
   const providers = getEnabledProviders();
-  const assistants = providers.filter((provider) => provider.category === "assistant");
-  const searchProviders = providers.filter((provider) => provider.category === "ai_search");
+  const opensWithPrompt = providers.filter((provider) => provider.handoffMethod === "url_prefill");
+  const startsSearch = providers.filter((provider) => provider.handoffMethod === "url_submit");
+  const copyThenPaste = providers.filter((provider) => provider.handoffMethod === "clipboard");
   const [preview, setPreview] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [manualPrompt, setManualPrompt] = useState<ResearchPrompt | null>(null);
@@ -214,28 +237,9 @@ function ProviderPanel({
           </p>
         </>
       ) : null}
-      <ul className="mt-3 grid grid-cols-1 gap-1 min-[420px]:grid-cols-2">
-        {assistants.map((provider) => (
-          <li key={provider.id}>
-            <ProviderChoice provider={provider} onChoose={choose} />
-          </li>
-        ))}
-      </ul>
-      {searchProviders.length ? (
-        <div className="mt-3">
-          <p className="px-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-400">Search</p>
-          <ul className="mt-1 grid grid-cols-1 gap-1">
-            {searchProviders.map((provider) => (
-              <li key={provider.id}>
-                <ProviderChoice provider={provider} onChoose={choose} />
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
-      <p className="mt-2 text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-400">
-        ChatGPT and Le Chat open with the prompt. Perplexity starts a search. The others copy it for you to paste.
-      </p>
+      <ProviderGroup title="Opens with the prompt" providers={opensWithPrompt} onChoose={choose} />
+      <ProviderGroup title="Starts a search" providers={startsSearch} onChoose={choose} />
+      <ProviderGroup title="Copy, then paste" providers={copyThenPaste} onChoose={choose} />
       <div className="mt-2 flex flex-wrap gap-2">
         <button
           type="button"
