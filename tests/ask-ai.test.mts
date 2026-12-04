@@ -101,7 +101,7 @@ test("the master prompt is versioned and the compact prompt is a separate text",
   assert.equal(getProvider("perplexity")?.requiresConfirmation, false);
   assert.equal(promptForHandoff("url_submit", "perplexity").id, "executive_profile");
   assert.equal(getProvider("google_ai_mode")?.handoffMethod, "url_submit");
-  assert.equal(getProvider("google_ai_mode")?.requiresConfirmation, true);
+  assert.equal(getProvider("google_ai_mode")?.requiresConfirmation, false);
   assert.equal(getProvider("mistral")?.handoffMethod, "url_prefill");
   const mistral = getProvider("mistral")?.promptUrlBuilder?.(EXECUTIVE_PROFILE.text);
   assert.equal(new URL(mistral ?? "https://example.invalid").searchParams.get("q"), EXECUTIVE_PROFILE.text);
@@ -152,6 +152,8 @@ test("active placements are the homepage grid, about and media", () => {
   assert.equal(placements.about.active, true);
   assert.equal(placements.media.active, true);
   assert.equal(placements.article.active, false);
+  assert.equal(placements.article_toolbar.active, true);
+  assert.equal(placements.article_footer.active, true);
   assert.equal(placements.case_study.active, false);
   assert.equal("sidebar" in placements, false);
   const home = read("app/page.tsx");
@@ -163,4 +165,7 @@ test("active placements are the homepage grid, about and media", () => {
   assert.match(media, /AskAi placement="media"/);
   assert.equal(sidebar.includes("AskAi"), false);
   assert.equal(sidebar.includes("Ask AI"), false);
+  const articlePage = read("app/articles/[slug]/page.tsx");
+  assert.match(articlePage, /placement="article_toolbar"/);
+  assert.match(articlePage, /placement="article_footer"/);
 });

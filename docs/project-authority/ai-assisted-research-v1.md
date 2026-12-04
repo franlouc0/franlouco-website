@@ -14,7 +14,7 @@ About uses the heading "Research my professional background", after the introduc
 
 Media Kit uses the heading "Explore my executive profile with AI", after Media Resources and before Official biographies. The Executive One-Pager URL, view action, and download action are unchanged: `/media/francisco-lourenco-executive-one-pager.pdf`.
 
-Article and case-study placements exist in `lib/ask-ai.ts` and are inactive. There is no sidebar placement.
+Article toolbar and footer placements are active under PA-018.2. The full article prompt is editorial_analysis v1.1. The case-study placement stays inactive. There is no sidebar placement. The Google tag is rendered only when VERCEL_ENV is production.
 
 ## Providers
 
@@ -34,7 +34,7 @@ Active methods after the 4 December refinement:
 
 - ChatGPT and Mistral Le Chat use `url_prefill`. The link opens with the master prompt. A second click is not required.
 - Perplexity uses `url_submit`. It sits under Starts a search, and the click opens the search.
-- Google AI Mode uses `url_submit` with confirmation. The first click does not open the tab. Open is the second action.
+- Google AI Mode uses `url_submit`. It sits under Starts a search, and the click opens the short search query.
 - Gemini, Claude, Grok, Microsoft Copilot and DeepSeek use clipboard, then Open.
 
 The master prompt is 2,401 characters, 2,403 UTF-8 bytes, and 3,125 characters once encoded. The compact prompt is 827 characters, 828 UTF-8 bytes, and 1,080 encoded. The search query is 172 characters, 173 UTF-8 bytes, and 211 encoded. Generated master URLs are about 3,145 to 3,160 characters. The compact URLs are about 1,100 to 1,115. The Google search URL is 250 characters. The 7,000 encoded-character threshold is a local limit, not a provider contract. The master prompt is under it, so URL handoff uses `executive_profile` v1.1. The compact text is not sent. The prompt preview shows the variant for the selected provider, including the Google search query after Google is selected.
@@ -77,7 +77,7 @@ The sentence "Explain what go-to-market strategy means in one sentence." was use
 | Microsoft Copilot | `https://copilot.microsoft.com/` | Earlier check reached a sign-in page with no composer. | `clipboard` | Unverified for prefill |
 | Mistral Le Chat | `https://chat.mistral.ai/chat?q=` | Redirected to `/work` and kept the sentence in the composer. Send was disabled. | `url_prefill` | Partially verified |
 | DeepSeek | `https://chat.deepseek.com/` | Earlier check dropped the parameter and opened sign-in. | `clipboard` | Unverified for prefill |
-| Google AI Mode | `https://www.google.com/search?udm=50` | `q=lisbon` started an answer in Portuguese Google. The professional query was not sent. The menu asks before opening. | `url_submit`, confirmed | Partially verified |
+| Google AI Mode | `https://www.google.com/search?udm=50` | `q=lisbon` started an answer in Portuguese Google. The professional query was not sent. The menu now opens it on the first click, as Perplexity does. | `url_submit` | Partially verified |
 
 Authentication walls were not tested for the assistants. Desktop and mobile provider apps were not tested. The site menu was checked at 1,410px, 375px, and 320px, in light and dark. At 375px the menu stays inside the viewport and scrolls internally.
 

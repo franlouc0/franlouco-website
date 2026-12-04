@@ -26,15 +26,16 @@ export function trackAskAi(name: AskAiEvent, params: AskAiParams) {
 }
 
 /** One impression per placement for this page load. */
-export function trackAskAiImpression(placement: string, variant: string) {
-  const key = `impression:${placement}`;
+export function trackAskAiImpression(placement: string, variant: string, extra: AskAiParams = {}) {
+  const key = `impression:${placement}:${extra.article_id ?? "profile"}`;
   if (seen.has(key)) return;
   seen.add(key);
   trackAskAi("ask_ai_impression", {
     placement,
-    content_type: "profile",
-    prompt_id: "executive_profile",
-    prompt_version: "v1.1",
+    content_type: extra.content_type ?? "profile",
+    prompt_id: extra.prompt_id ?? "executive_profile",
+    prompt_version: extra.prompt_version ?? "v1.1",
     component_variant: variant,
+    ...extra,
   });
 }

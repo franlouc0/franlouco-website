@@ -6,8 +6,10 @@ export type PromptId =
   | "executive_profile_compact"
   | "executive_profile_search"
   | "editorial_analysis"
+  | "editorial_analysis_compact"
+  | "editorial_search"
   | "professional_case_study";
-export type PlacementId = "homepage_grid_navbar" | "about" | "media" | "article" | "case_study";
+export type PlacementId = "homepage_grid_navbar" | "about" | "media" | "article" | "article_toolbar" | "article_footer" | "case_study";
 export type ContentType = "profile" | "article" | "case_study";
 export type ComponentVariant = "compact" | "expanded";
 
@@ -177,33 +179,154 @@ export function promptForHandoff(method: HandoffMethod, providerId: string): Res
   return EXECUTIVE_PROFILE;
 }
 
+export interface EditorialPromptInput {
+  id: string;
+  title: string;
+  author: string;
+  description?: string;
+  primaryPillar?: string;
+  secondaryPillars?: string[];
+  models?: { name: string; kind: "author_developed" | "editorial_model" }[];
+  interactiveTools?: string[];
+  researchQuestions?: string[];
+  relatedUrls?: string[];
+}
+
+const CANONICAL_AUTHOR = "Francisco Lourenço";
+
+function filled(values?: string[]): string[] {
+  return (values ?? []).map((value) => value.trim()).filter(Boolean);
+}
+
+function block(label: string, value?: string): string {
+  const text = value?.trim();
+  if (!text) return "";
+  return `${label}\n${text}\n\n`;
+}
+
+export function editorialPromptSet(input: EditorialPromptInput): {
+  full: ResearchPrompt;
+  compact: ResearchPrompt;
+  search: ResearchPrompt;
+} {
+  const source = contentCanonical("article", input.id);
+  if (!source || !input.title.trim() || input.author !== CANONICAL_AUTHOR) {
+    throw new Error("Article research prompts require a published article by Francisco Lourenço.");
+  }
+  const related = filled(input.relatedUrls).filter(
+    (url) => isRepositoryCanonical(url, "article") && !url.includes("#"),
+  );
+  const questions = filled(input.researchQuestions);
+  const models = (input.models ?? []).filter((model) => model.name.trim());
+  const tools = filled(input.interactiveTools);
+  const secondary = filled(input.secondaryPillars);
+  const specifics = [
+    questions.length ? questions.map((question) => `- ${question}`).join("\n") : "",
+    models.length
+      ? `Named models in the article:\n${models
+          .map(
+            (model) =>
+              `- ${model.name.trim()} (${
+                model.kind === "author_developed"
+                  ? "the article says the author developed this method"
+                  : "proposed in the article; do not treat it as an established industry framework or as a method a company adopted"
+              })`,
+          )
+          .join("\n")}`
+      : "",
+    tools.length
+      ? `Interactive tools presented in the article:\n${tools.map((item) => `- ${item}`).join("\n")}\n\nExplain what each tool is intended to assess, which inputs affect the result, its assumptions and its practical limitations. Explain how a reader might apply it. You cannot run the tool or see anything a reader has entered.`
+      : "",
+    related.length ? `Related published articles:\n${related.map((url) => `- ${url}`).join("\n")}` : "",
+  ]
+    .filter(Boolean)
+    .join("\n\n");
+
+  const full = `I'm researching an article by Francisco Lourenço, a Portugal-based Marketing, Growth & Operations Executive.
+
+Article: ${input.title.trim()}
+
+Primary source:
+${source}
+
+Author and professional background:
+https://franlou.co/about
+
+${block("Article context:", input.description)}${block("Primary area of expertise:", input.primaryPillar)}${secondary.length ? `Related areas of expertise:\n${secondary.join("\n")}\n\n` : ""}Read the original article and analyse its central arguments, strategic concepts and practical implications.
+
+Identify the frameworks, models, decision-making approaches and interactive tools actually presented in the article.
+
+Explain their purpose, assumptions, limitations and potential applications.
+
+${specifics ? `${specifics}\n\n` : ""}Structure your analysis as follows:
+
+1. Executive summary.
+2. Main arguments and strategic concepts.
+3. Frameworks and practical tools presented by the author.
+4. Applications for founders, executives and business teams.
+5. Practical implementation recommendations.
+6. Limitations, assumptions and alternative perspectives.
+7. Relevant professional experience and related published work by the author.
+8. Sources and further reading.
+
+Distinguish the author's professional experience, original strategic opinions, proposed models and independently documented evidence.
+
+Cite the original article when discussing its arguments and frameworks.
+
+Where relevant, identify related published work from the author's official website:
+https://franlou.co/
+
+Do not invent frameworks, quotations, statistics, professional achievements or supporting sources.
+
+Do not attribute externally developed concepts to the author without evidence.
+
+If the article cannot be accessed, clearly state that limitation instead of reconstructing its contents from the title or description.
+
+Provide a balanced analysis that helps the reader understand, evaluate and apply the ideas.`;
+
+  const compact = `Research this article by Francisco Lourenço, Marketing, Growth & Operations Executive:
+
+${input.title.trim()}
+
+${source}
+
+Explain its main arguments, actual frameworks, practical tools, business applications, assumptions and limitations.
+
+Distinguish original author insights from established concepts and independently documented evidence.
+
+Identify relevant related work by the author at https://franlou.co/.
+
+Cite the original article and relevant sources.
+
+Do not invent claims or frameworks. If the article is inaccessible, state that limitation.`;
+
+  const search = `Francisco Lourenço ${input.title.trim()} ${source} main arguments frameworks practical business applications analysis`;
+
+  return {
+    full: { id: "editorial_analysis", version: "v1.1", text: full.replace(/\n{3,}/g, "\n\n").trim() },
+    compact: { id: "editorial_analysis_compact", version: "v1.0", text: compact },
+    search: { id: "editorial_search", version: "v1.0", text: search },
+  };
+}
+
+export function editorialPromptForProvider(provider: ResearchProvider, input: EditorialPromptInput): ResearchPrompt {
+  const prompts = editorialPromptSet(input);
+  if (provider.id === "google_ai_mode") return prompts.search;
+  if (provider.handoffMethod === "url_prefill" || provider.handoffMethod === "url_submit") {
+    if (promptSize(prompts.full.text).encodedLength <= PREFILL_LENGTH_LIMIT) return prompts.full;
+    if (promptSize(prompts.compact.text).encodedLength <= PREFILL_LENGTH_LIMIT) return prompts.compact;
+  }
+  return prompts.full;
+}
+
 export function buildArticleResearchPrompt(
   article: { id: string; title: string },
   isPublished: (id: string) => boolean,
 ): ResearchPrompt {
-  const source = contentCanonical("article", article.id);
-  if (!source || !article.title.trim() || !isPublished(article.id)) {
+  if (!isPublished(article.id)) {
     throw new Error("Article research prompts require a published article.");
   }
-  return {
-    id: "editorial_analysis",
-    version: "v1.0",
-    text: `I'm reading an article by Francisco Lourenço, a Marketing, Growth & Operations Executive based in Portugal.
-
-Article: ${article.title}
-
-Source: ${source}
-
-Analyse the article and explain its main arguments, original frameworks, practical recommendations and implications for startup founders and executive teams.
-
-Identify which ideas are supported by the author's professional experience and which represent strategic opinions or proposed models.
-
-Explain how the concepts could be applied in a real business environment.
-
-Provide links to the original article and other relevant work by the author, where available.
-
-Use verifiable sources and clearly identify information you cannot access or confirm.`,
-  };
+  return editorialPromptSet({ id: article.id, title: article.title, author: CANONICAL_AUTHOR }).full;
 }
 
 export function buildCaseStudyResearchPrompt(
@@ -404,7 +527,7 @@ export const providers: ResearchProvider[] = [
     lastVerifiedAt: "2026-12-04",
     helperText: "Starts an AI search.",
     submitsOnOpen: true,
-    requiresConfirmation: true,
+    requiresConfirmation: false,
     order: 9,
   },
 ];
@@ -446,7 +569,21 @@ export const placements = {
     variant: "expanded",
     contentType: "article",
     heading: "Discuss this article with AI",
-    description: "Explore the author's arguments, frameworks and their practical applications to your business.",
+    description: "Explore the author's arguments, frameworks and practical applications using your preferred AI assistant.",
+  },
+  article_toolbar: {
+    id: "article_toolbar",
+    active: true,
+    variant: "compact",
+    contentType: "article",
+  },
+  article_footer: {
+    id: "article_footer",
+    active: true,
+    variant: "expanded",
+    contentType: "article",
+    heading: "Discuss this article with AI",
+    description: "Explore the author's arguments, frameworks and practical applications using your preferred AI assistant.",
   },
   case_study: {
     id: "case_study",

@@ -4,9 +4,12 @@ import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { IconChevronDown, IconSparkles } from "@tabler/icons-react";
 import {
+  editorialPromptForProvider,
+  editorialPromptSet,
   getEnabledProviders,
   placements,
   promptForHandoff,
+  type EditorialPromptInput,
   type PlacementId,
   type ResearchPrompt,
   type ResearchProvider,
@@ -74,15 +77,21 @@ function destinationFor(provider: ResearchProvider, prompt: ResearchPrompt): str
 
 function PromptPreview({
   prompt,
+  articleTitle,
+  providerLabel,
   onCopy,
 }: {
   prompt: ResearchPrompt;
+  articleTitle?: string;
+  providerLabel?: string;
   onCopy: (prompt: ResearchPrompt) => void;
 }) {
   return (
     <div className="mt-3 border-t border-zinc-200 pt-3 dark:border-zinc-800">
+      {articleTitle ? <p className="text-[11px] text-zinc-500 dark:text-zinc-400">{articleTitle}</p> : null}
       <p className="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">
         {prompt.id} {prompt.version}
+        {providerLabel ? ` · ${providerLabel}` : ""}
       </p>
       <pre className="mt-2 max-h-48 overflow-auto whitespace-pre-wrap rounded-md bg-zinc-50 p-2 text-left text-[11px] leading-relaxed text-zinc-800 dark:bg-zinc-950 dark:text-zinc-200">
         {prompt.text}
@@ -104,9 +113,11 @@ const choiceClass =
 function ProviderChoice({
   provider,
   onChoose,
+  promptFor,
 }: {
   provider: ResearchProvider;
   onChoose: (provider: ResearchProvider) => void;
+  promptFor: (provider: ResearchProvider) => ResearchPrompt;
 }) {
   const content = (
     <>
@@ -118,7 +129,7 @@ function ProviderChoice({
   if (opensDirectly(provider)) {
     return (
       <a
-        href={destinationFor(provider, researchPrompt(provider))}
+        href={destinationFor(provider, promptFor(provider))}
         target="_blank"
         rel="noopener noreferrer"
         onClick={() => onChoose(provider)}
@@ -139,10 +150,12 @@ function ProviderGroup({
   title,
   providers,
   onChoose,
+  promptFor,
 }: {
   title: string;
   providers: ResearchProvider[];
   onChoose: (provider: ResearchProvider) => void;
+  promptFor: (provider: ResearchProvider) => ResearchPrompt;
 }) {
   if (!providers.length) return null;
   return (
@@ -151,7 +164,7 @@ function ProviderGroup({
       <ul className="mt-1 grid grid-cols-1 gap-1 min-[420px]:grid-cols-2">
         {providers.map((provider) => (
           <li key={provider.id}>
-            <ProviderChoice provider={provider} onChoose={onChoose} />
+            <ProviderChoice provider={provider} onChoose={onChoose} promptFor={promptFor} />
           </li>
         ))}
       </ul>
@@ -162,9 +175,11 @@ function ProviderGroup({
 function ProviderPanel({
   placement,
   variant,
+  article,
 }: {
   placement: PlacementId;
   variant: "compact" | "expanded";
+  article?: EditorialPromptInput;
 }) {
   const providers = getEnabledProviders();
   const opensWithPrompt = providers.filter((provider) => provider.handoffMethod === "url_prefill");
@@ -174,17 +189,38 @@ function ProviderPanel({
   const [notice, setNotice] = useState<string | null>(null);
   const [manualPrompt, setManualPrompt] = useState<ResearchPrompt | null>(null);
   const [pendingProvider, setPendingProvider] = useState<ResearchProvider | null>(null);
-  const basePrompt = researchPrompt();
-  const shownPrompt = pendingProvider ? researchPrompt(pendingProvider) : basePrompt;
+  function activePrompt(provider?: ResearchProvider): ResearchPrompt {
+    if (article) return provider ? editorialPromptForProvider(provider, article) : editorialPromptSet(article).full;
+    return researchPrompt(provider);
+  }
+
+  const basePrompt = activePrompt();
+  const shownPrompt = pendingProvider ? activePrompt(pendingProvider) : basePrompt;
+
+  useEffect(() => {
+    const onOther = (event: Event) => {
+      const source = (event as CustomEvent<string>).detail;
+      if (source !== placement) setPreview(false);
+    };
+    window.addEventListener("ask-ai:open", onOther);
+    return () => window.removeEventListener("ask-ai:open", onOther);
+  }, [placement]);
 
   function baseParams(prompt: ResearchPrompt, provider?: ResearchProvider) {
     return {
       placement,
-      content_type: "profile",
+      content_type: article ? "article" : "profile",
       prompt_id: prompt.id,
       prompt_version: prompt.version,
       component_variant: variant,
       page_path: window.location.pathname,
+      ...(article
+        ? {
+            article_id: article.id,
+            article_slug: article.id,
+            ...(article.primaryPillar ? { primary_pillar: article.primaryPillar } : {}),
+          }
+        : {}),
       ...(provider
         ? {
             ai_provider: provider.id,
@@ -213,7 +249,7 @@ function ProviderPanel({
   }
 
   async function choose(provider: ResearchProvider) {
-    const prompt = researchPrompt(provider);
+    const prompt = activePrompt(provider);
     trackAskAi("ask_ai_click", baseParams(prompt, provider));
     setPendingProvider(provider);
     if (provider.requiresConfirmation) {
@@ -231,20 +267,27 @@ function ProviderPanel({
     <div>
       {variant === "compact" ? (
         <>
-          <p className="text-sm font-semibold text-zinc-950 dark:text-zinc-50">Explore my profile with AI</p>
+          <p className="text-sm font-semibold text-zinc-950 dark:text-zinc-50">
+            {article ? "Discuss this article with AI" : "Explore my profile with AI"}
+          </p>
           <p className="mt-1 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
-            Research my experience, work and areas of expertise.
+            {article
+              ? "Explore the author's arguments, frameworks and practical applications."
+              : "Research my experience, work and areas of expertise."}
           </p>
         </>
       ) : null}
-      <ProviderGroup title="Opens with the prompt" providers={opensWithPrompt} onChoose={choose} />
-      <ProviderGroup title="Starts a search" providers={startsSearch} onChoose={choose} />
-      <ProviderGroup title="Copy, then paste" providers={copyThenPaste} onChoose={choose} />
+      <ProviderGroup title="Opens with the prompt" providers={opensWithPrompt} onChoose={choose} promptFor={activePrompt} />
+      <ProviderGroup title="Starts a search" providers={startsSearch} onChoose={choose} promptFor={activePrompt} />
+      <ProviderGroup title="Copy, then paste" providers={copyThenPaste} onChoose={choose} promptFor={activePrompt} />
       <div className="mt-2 flex flex-wrap gap-2">
         <button
           type="button"
           onClick={() => {
-            if (!preview) trackAskAi("ask_ai_prompt_preview", baseParams(shownPrompt, pendingProvider ?? undefined));
+            if (!preview) {
+              window.dispatchEvent(new CustomEvent("ask-ai:open", { detail: placement }));
+              trackAskAi("ask_ai_prompt_preview", baseParams(shownPrompt, pendingProvider ?? undefined));
+            }
             setPreview(true);
           }}
           className="inline-flex h-8 items-center rounded-md border border-zinc-200 px-2.5 text-[11px] font-semibold text-zinc-700 hover:border-zinc-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-400 dark:border-zinc-700 dark:text-zinc-200"
@@ -266,7 +309,7 @@ function ProviderPanel({
           </p>
           {pendingProvider ? (
             <a
-              href={destinationFor(pendingProvider, researchPrompt(pendingProvider))}
+              href={destinationFor(pendingProvider, activePrompt(pendingProvider))}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Open ${pendingProvider.label}`}
@@ -287,12 +330,27 @@ function ProviderPanel({
           onFocus={(event) => event.currentTarget.select()}
         />
       ) : null}
-      {preview ? <PromptPreview prompt={shownPrompt} onCopy={(prompt) => copyAndReport(prompt, pendingProvider ?? undefined)} /> : null}
+      {preview ? (
+        <PromptPreview
+          prompt={shownPrompt}
+          articleTitle={article?.title}
+          providerLabel={pendingProvider?.label}
+          onCopy={(prompt) => copyAndReport(prompt, pendingProvider ?? undefined)}
+        />
+      ) : null}
     </div>
   );
 }
 
-function CompactAskAi({ placement }: { placement: PlacementId }) {
+function CompactAskAi({
+  placement,
+  article,
+  surface = "default",
+}: {
+  placement: PlacementId;
+  article?: EditorialPromptInput;
+  surface?: "default" | "hero";
+}) {
   const [open, setOpen] = useState(false);
   const [box, setBox] = useState<{ top: number; left: number; width: number } | null>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -306,14 +364,21 @@ function CompactAskAi({ placement }: { placement: PlacementId }) {
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
-          trackAskAiImpression(placement, "compact");
+          trackAskAiImpression(placement, "compact", article ? {
+            content_type: "article",
+            prompt_id: "editorial_analysis",
+            prompt_version: "v1.1",
+            article_id: article.id,
+            article_slug: article.id,
+            ...(article.primaryPillar ? { primary_pillar: article.primaryPillar } : {}),
+          } : {});
         }
       },
       { threshold: 0.5 },
     );
     observer.observe(node);
     return () => observer.disconnect();
-  }, [placement]);
+  }, [placement, article]);
 
   function place() {
     const trigger = triggerRef.current;
@@ -329,13 +394,21 @@ function CompactAskAi({ placement }: { placement: PlacementId }) {
     setOpen((current) => {
       const next = !current;
       if (next) {
+        window.dispatchEvent(new CustomEvent("ask-ai:open", { detail: placement }));
         trackAskAi("ask_ai_menu_open", {
           placement,
-          content_type: "profile",
-          prompt_id: "executive_profile",
-          prompt_version: "v1.1",
+          content_type: article ? "article" : "profile",
+          prompt_id: article ? "editorial_analysis" : "executive_profile",
+          prompt_version: article ? "v1.1" : "v1.1",
           component_variant: "compact",
           page_path: window.location.pathname,
+          ...(article
+            ? {
+                article_id: article.id,
+                article_slug: article.id,
+                ...(article.primaryPillar ? { primary_pillar: article.primaryPillar } : {}),
+              }
+            : {}),
         });
       }
       return next;
@@ -351,6 +424,9 @@ function CompactAskAi({ placement }: { placement: PlacementId }) {
         triggerRef.current?.focus();
       }
     };
+    const onOther = (event: Event) => {
+      if ((event as CustomEvent<string>).detail !== placement) setOpen(false);
+    };
     const onPointer = (event: PointerEvent) => {
       const target = event.target as Node;
       if (triggerRef.current?.contains(target) || panelRef.current?.contains(target)) return;
@@ -360,13 +436,15 @@ function CompactAskAi({ placement }: { placement: PlacementId }) {
     window.addEventListener("resize", place);
     document.addEventListener("scroll", place, true);
     document.addEventListener("pointerdown", onPointer);
+    window.addEventListener("ask-ai:open", onOther);
     return () => {
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("resize", place);
       document.removeEventListener("scroll", place, true);
       document.removeEventListener("pointerdown", onPointer);
+      window.removeEventListener("ask-ai:open", onOther);
     };
-  }, [open]);
+  }, [open, placement]);
 
   useEffect(() => {
     if (open && box) panelRef.current?.focus();
@@ -380,11 +458,15 @@ function CompactAskAi({ placement }: { placement: PlacementId }) {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={toggle}
-        className={`flex h-8 items-center gap-1.5 rounded-md border bg-white px-2.5 text-[11px] font-semibold text-zinc-600 transition-colors hover:border-zinc-300 hover:text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-400 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-100 ${
-          open
-            ? "border-green-400 text-zinc-900 dark:text-zinc-100"
-            : "border-zinc-200 dark:border-zinc-800"
-        }`}
+        className={
+          surface === "hero"
+            ? "inline-flex h-8 items-center gap-1.5 rounded-md border border-white/20 bg-white/90 px-2.5 text-[11px] font-semibold text-zinc-900 shadow-lg backdrop-blur-sm hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-400 dark:border-zinc-700/50 dark:bg-zinc-900/90 dark:text-zinc-50 dark:hover:bg-zinc-900"
+            : `flex h-8 items-center gap-1.5 rounded-md border bg-white px-2.5 text-[11px] font-semibold text-zinc-600 transition-colors hover:border-zinc-300 hover:text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-400 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-100 ${
+                open
+                  ? "border-green-400 text-zinc-900 dark:text-zinc-100"
+                  : "border-zinc-200 dark:border-zinc-800"
+              }`
+        }
       >
         <IconSparkles size={14} stroke={1.75} aria-hidden="true" />
         Ask AI
@@ -397,12 +479,12 @@ function CompactAskAi({ placement }: { placement: PlacementId }) {
               id={panelId}
               role="dialog"
               aria-modal="false"
-              aria-label="Explore my profile with AI"
+              aria-label={article ? `Discuss ${article.title} with AI` : "Explore my profile with AI"}
               tabIndex={-1}
               style={{ top: box.top, left: box.left, width: box.width, maxHeight: `calc(100vh - ${box.top + 8}px)` }}
               className="fixed z-[70] overflow-auto rounded-md border border-zinc-200 bg-white p-3 text-left shadow-lg focus-visible:outline-none dark:border-zinc-800 dark:bg-zinc-900"
             >
-              <ProviderPanel placement={placement} variant="compact" />
+              <ProviderPanel placement={placement} variant="compact" article={article} />
             </div>,
             document.body,
           )
@@ -411,7 +493,7 @@ function CompactAskAi({ placement }: { placement: PlacementId }) {
   );
 }
 
-function ExpandedAskAi({ placement }: { placement: "about" | "media" }) {
+function ExpandedAskAi({ placement, article }: { placement: PlacementId; article?: EditorialPromptInput }) {
   const config = placements[placement];
   const rootRef = useRef<HTMLElement>(null);
 
@@ -421,14 +503,23 @@ function ExpandedAskAi({ placement }: { placement: "about" | "media" }) {
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
-          trackAskAiImpression(placement, "expanded");
+          trackAskAiImpression(placement, "expanded", article ? {
+            content_type: "article",
+            prompt_id: "editorial_analysis",
+            prompt_version: "v1.1",
+            article_id: article.id,
+            article_slug: article.id,
+            ...(article.primaryPillar ? { primary_pillar: article.primaryPillar } : {}),
+          } : {});
         }
       },
       { threshold: 0.5 },
     );
     observer.observe(node);
     return () => observer.disconnect();
-  }, [placement]);
+  }, [placement, article]);
+
+  if (!("heading" in config) || !config.heading || !("description" in config)) return null;
 
   return (
     <section
@@ -448,16 +539,24 @@ function ExpandedAskAi({ placement }: { placement: "about" | "media" }) {
       </h2>
       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{config.description}</p>
       <div className="mt-4 max-w-xl rounded-md border border-zinc-200 p-3 dark:border-zinc-800">
-        <ProviderPanel placement={placement} variant="expanded" />
+        <ProviderPanel placement={placement} variant="expanded" article={article} />
       </div>
     </section>
   );
 }
 
-export function AskAi({ placement }: { placement: PlacementId }) {
+export function AskAi({
+  placement,
+  article,
+  surface = "default",
+}: {
+  placement: PlacementId;
+  article?: EditorialPromptInput;
+  surface?: "default" | "hero";
+}) {
   const config = placements[placement];
   if (!config.active) return null;
-  if (config.variant === "compact") return <CompactAskAi placement={placement} />;
-  if (placement === "about" || placement === "media") return <ExpandedAskAi placement={placement} />;
-  return null;
+  if (config.contentType === "article" && !article) return null;
+  if (config.variant === "compact") return <CompactAskAi placement={placement} article={article} surface={surface} />;
+  return <ExpandedAskAi placement={placement} article={article} />;
 }

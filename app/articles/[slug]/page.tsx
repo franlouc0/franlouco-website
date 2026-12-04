@@ -9,6 +9,8 @@ import { ThemeCoverImage, ThemeHeaderImage } from "@/components/theme-header-ima
 import { ContactModal } from "@/components/contact-modal";
 import { SiteSidebar } from "@/components/site-sidebar";
 import { ArticleView } from "@/components/article-view";
+import { AskAi } from "@/components/ask-ai";
+import { researchContextForArticle } from "@/lib/ask-ai-editorial";
 import { MethodologyArticleReference } from "@/components/methodology-article-reference";
 import { getArticleById } from "@/lib/articles";
 import { calculateReadingTime } from "@/lib/article-utils";
@@ -197,6 +199,8 @@ export default function ArticlePage({ params }: ArticlePageProps) {
     }
   };
 
+  const researchContext = article ? researchContextForArticle(article) : null;
+
   if (!article) {
     notFound();
   }
@@ -263,7 +267,7 @@ export default function ArticlePage({ params }: ArticlePageProps) {
           />
 
           {/* Back + Share - top left (same style as work page) */}
-          <div className="absolute top-6 left-6 z-30 flex items-center gap-2 lg:top-8 lg:left-8">
+          <div className="absolute top-6 left-6 z-30 flex max-w-[calc(100%-3rem)] flex-wrap items-center gap-2 lg:top-8 lg:left-8">
             <Link
               href="/"
               className="inline-flex items-center gap-2 rounded-md border border-white/20 bg-white/90 backdrop-blur-sm px-3 py-2 text-xs text-zinc-900 shadow-lg transition-all hover:bg-white dark:border-zinc-700/50 dark:bg-zinc-900/90 dark:text-zinc-50 dark:hover:bg-zinc-900"
@@ -289,6 +293,7 @@ export default function ArticlePage({ params }: ArticlePageProps) {
                 </>
               )}
             </button>
+            {researchContext ? <AskAi placement="article_toolbar" article={researchContext} surface="hero" /> : null}
           </div>
 
           {/* Title and subtitle - same transition as work page (font scales on scroll) */}
@@ -355,6 +360,7 @@ export default function ArticlePage({ params }: ArticlePageProps) {
           </div>
           <ArticleView article={article} showHeader={false} />
           <MethodologyArticleReference articleSlug={article.id} />
+          {researchContext ? <AskAi placement="article_footer" article={researchContext} /> : null}
 
           {/* Summary / CTA - same as featured work pages */}
           <div className="mt-12 pt-8 border-t border-zinc-200 dark:border-zinc-800 flex flex-col gap-6 lg:flex-row lg:items-center lg:gap-8">
