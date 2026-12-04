@@ -1,5 +1,5 @@
 export type ProviderCategory = "assistant" | "ai_search";
-export type HandoffMethod = "url_prefill" | "clipboard" | "manual_copy";
+export type HandoffMethod = "url_prefill" | "url_submit" | "clipboard" | "manual_copy";
 export type VerificationStatus = "verified" | "partially_verified" | "unverified" | "unavailable";
 export type PromptId =
   | "executive_profile"
@@ -33,6 +33,7 @@ export interface ResearchProvider {
   lastVerifiedAt: string | null;
   helperText: string;
   submitsOnOpen: boolean;
+  requiresConfirmation: boolean;
   order: number;
 }
 
@@ -161,10 +162,18 @@ export function isRepositoryCanonical(url: string, kind: "article" | "case_study
   return contentCanonical(kind, id) === url;
 }
 
+export function promptSize(text: string): { characters: number; utf8Bytes: number; encodedLength: number } {
+  return {
+    characters: text.length,
+    utf8Bytes: new TextEncoder().encode(text).length,
+    encodedLength: encodeURIComponent(text).length,
+  };
+}
+
 export function promptForHandoff(method: HandoffMethod, providerId: string): ResearchPrompt {
   if (providerId === "google_ai_mode") return EXECUTIVE_PROFILE_SEARCH;
-  if (method !== "url_prefill") return EXECUTIVE_PROFILE;
-  if (encodeURIComponent(EXECUTIVE_PROFILE.text).length > PREFILL_LENGTH_LIMIT) return EXECUTIVE_PROFILE_COMPACT;
+  if (method !== "url_prefill" && method !== "url_submit") return EXECUTIVE_PROFILE;
+  if (promptSize(EXECUTIVE_PROFILE.text).encodedLength > PREFILL_LENGTH_LIMIT) return EXECUTIVE_PROFILE_COMPACT;
   return EXECUTIVE_PROFILE;
 }
 
@@ -241,8 +250,9 @@ export const providers: ResearchProvider[] = [
     requiresAuthentication: false,
     verificationStatus: "partially_verified",
     lastVerifiedAt: "2026-12-04",
-    helperText: "Opens ChatGPT with the research prompt in the chat.",
+    helperText: "Opens with the research prompt.",
     submitsOnOpen: false,
+    requiresConfirmation: false,
     order: 1,
   },
   {
@@ -259,8 +269,9 @@ export const providers: ResearchProvider[] = [
     requiresAuthentication: false,
     verificationStatus: "unverified",
     lastVerifiedAt: null,
-    helperText: "Copies the prompt and opens Gemini.",
+    helperText: "Copies the prompt for Gemini.",
     submitsOnOpen: false,
+    requiresConfirmation: false,
     order: 2,
   },
   {
@@ -272,13 +283,14 @@ export const providers: ResearchProvider[] = [
     promptUrlBuilder: (prompt) => withPromptQuery("https://claude.ai/new", prompt),
     icon: "claude",
     enabled: true,
-    handoffMethod: "url_prefill",
+    handoffMethod: "clipboard",
     fallbackMethod: "manual_copy",
     requiresAuthentication: true,
-    verificationStatus: "partially_verified",
+    verificationStatus: "unverified",
     lastVerifiedAt: "2026-12-04",
-    helperText: "Opens Claude and keeps the prompt through sign-in.",
+    helperText: "Copies the prompt for Claude.",
     submitsOnOpen: false,
+    requiresConfirmation: false,
     order: 3,
   },
   {
@@ -295,8 +307,9 @@ export const providers: ResearchProvider[] = [
     requiresAuthentication: false,
     verificationStatus: "unverified",
     lastVerifiedAt: null,
-    helperText: "Copies the prompt and opens Grok.",
+    helperText: "Copies the prompt for Grok.",
     submitsOnOpen: false,
+    requiresConfirmation: false,
     order: 4,
   },
   {
@@ -308,13 +321,14 @@ export const providers: ResearchProvider[] = [
     promptUrlBuilder: (prompt) => withPromptQuery("https://www.perplexity.ai/search", prompt),
     icon: "perplexity",
     enabled: true,
-    handoffMethod: "url_prefill",
+    handoffMethod: "url_submit",
     fallbackMethod: "manual_copy",
     requiresAuthentication: false,
     verificationStatus: "partially_verified",
     lastVerifiedAt: "2026-12-04",
-    helperText: "Opens Perplexity and starts the search immediately.",
+    helperText: "Starts an AI search.",
     submitsOnOpen: true,
+    requiresConfirmation: false,
     order: 5,
   },
   {
@@ -331,8 +345,9 @@ export const providers: ResearchProvider[] = [
     requiresAuthentication: false,
     verificationStatus: "unverified",
     lastVerifiedAt: null,
-    helperText: "Copies the prompt and opens Microsoft Copilot.",
+    helperText: "Copies the prompt for Microsoft Copilot.",
     submitsOnOpen: false,
+    requiresConfirmation: false,
     order: 6,
   },
   {
@@ -349,8 +364,9 @@ export const providers: ResearchProvider[] = [
     requiresAuthentication: false,
     verificationStatus: "partially_verified",
     lastVerifiedAt: "2026-12-04",
-    helperText: "Opens Mistral Le Chat with the research prompt in the chat.",
+    helperText: "Opens with the research prompt.",
     submitsOnOpen: false,
+    requiresConfirmation: false,
     order: 7,
   },
   {
@@ -367,8 +383,9 @@ export const providers: ResearchProvider[] = [
     requiresAuthentication: false,
     verificationStatus: "unverified",
     lastVerifiedAt: null,
-    helperText: "Copies the prompt and opens DeepSeek.",
+    helperText: "Copies the prompt for DeepSeek.",
     submitsOnOpen: false,
+    requiresConfirmation: false,
     order: 8,
   },
   {
@@ -380,13 +397,14 @@ export const providers: ResearchProvider[] = [
     promptUrlBuilder: (prompt) => withPromptQuery("https://www.google.com/search?udm=50", prompt),
     icon: "neutral",
     enabled: true,
-    handoffMethod: "url_prefill",
+    handoffMethod: "url_submit",
     fallbackMethod: "manual_copy",
     requiresAuthentication: false,
     verificationStatus: "partially_verified",
     lastVerifiedAt: "2026-12-04",
-    helperText: "Opens Google AI Mode and submits a short research query.",
+    helperText: "Starts an AI search.",
     submitsOnOpen: true,
+    requiresConfirmation: true,
     order: 9,
   },
 ];

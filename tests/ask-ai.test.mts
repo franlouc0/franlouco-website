@@ -13,6 +13,7 @@ import {
   placements,
   PREFILL_LENGTH_LIMIT,
   promptForHandoff,
+  promptSize,
   providers,
 } from "../lib/ask-ai.ts";
 
@@ -33,7 +34,7 @@ test("enabled providers are unique, ordered and use HTTPS", () => {
   assert.equal(enabled.at(-1)?.category, "ai_search");
   for (const provider of providers) {
     assert.equal(new URL(provider.officialUrl).protocol, "https:");
-    assert.ok(["url_prefill", "clipboard", "manual_copy"].includes(provider.handoffMethod));
+    assert.ok(["url_prefill", "url_submit", "clipboard", "manual_copy"].includes(provider.handoffMethod));
   }
 });
 
@@ -62,7 +63,7 @@ test("candidate prefill URLs encode the prompt once and keep existing parameters
   assert.equal(googlePrompt.id, "executive_profile_search");
   assert.equal(googlePrompt.text.includes("I'm researching"), false);
   const google = getProvider("google_ai_mode");
-  assert.equal(google?.handoffMethod, "url_prefill");
+  assert.equal(google?.handoffMethod, "url_submit");
   assert.equal(google?.submitsOnOpen, true);
   const googleUrl = google?.promptUrlBuilder?.(googlePrompt.text);
   assert.ok(googleUrl);
@@ -89,10 +90,18 @@ test("the master prompt is versioned and the compact prompt is a separate text",
   assert.ok(encodeURIComponent(EXECUTIVE_PROFILE.text).length < PREFILL_LENGTH_LIMIT);
   assert.equal(prefill.id, "executive_profile");
   assert.equal(prefill.text, EXECUTIVE_PROFILE.text);
+  const size = promptSize(EXECUTIVE_PROFILE.text);
+  assert.equal(size.encodedLength, encodeURIComponent(EXECUTIVE_PROFILE.text).length);
+  assert.ok(size.utf8Bytes >= size.characters);
   assert.equal(getProvider("chatgpt")?.handoffMethod, "url_prefill");
-  assert.equal(getProvider("claude")?.handoffMethod, "url_prefill");
-  assert.equal(getProvider("perplexity")?.handoffMethod, "url_prefill");
+  assert.equal(getProvider("chatgpt")?.requiresConfirmation, false);
+  assert.equal(getProvider("claude")?.handoffMethod, "clipboard");
+  assert.equal(getProvider("perplexity")?.handoffMethod, "url_submit");
   assert.equal(getProvider("perplexity")?.submitsOnOpen, true);
+  assert.equal(getProvider("perplexity")?.requiresConfirmation, false);
+  assert.equal(promptForHandoff("url_submit", "perplexity").id, "executive_profile");
+  assert.equal(getProvider("google_ai_mode")?.handoffMethod, "url_submit");
+  assert.equal(getProvider("google_ai_mode")?.requiresConfirmation, true);
   assert.equal(getProvider("mistral")?.handoffMethod, "url_prefill");
   const mistral = getProvider("mistral")?.promptUrlBuilder?.(EXECUTIVE_PROFILE.text);
   assert.equal(new URL(mistral ?? "https://example.invalid").searchParams.get("q"), EXECUTIVE_PROFILE.text);

@@ -1,6 +1,6 @@
 # PA-018 AI-assisted professional research
 
-Recorded 4 December 2026. Implementation status: local, not committed and not deployed.
+Recorded 4 December 2026. The first v1.1 implementation was pushed as `caebd47`. The handoff refinement in this record is committed with it. Production verification of the refinement is still outstanding.
 
 The v1.0 implementation prompt placed the control in the global sidebar and listed five providers. That prompt was superseded by v1.1 before this implementation. v1.0 was not previously filed in this folder. This record is the v1.1 implementation.
 
@@ -30,11 +30,18 @@ Icons are local SVGs in `public/ask-ai/`. ChatGPT, Gemini, Claude, Perplexity, M
 
 ## Handoff
 
-ChatGPT, Claude, Perplexity and Mistral Le Chat open from a link that includes the master prompt. On 4 December 2026 a short test word, not the research prompt, was used. ChatGPT placed it in the composer and did not send it. Claude kept it in the sign-in return address. Perplexity started a search immediately. Le Chat placed it in the composer. Gemini, Grok, Microsoft Copilot and DeepSeek did not show that word in a chat, so they still copy the prompt.
+Active methods after the 4 December refinement:
 
-If the clipboard write fails, the prompt is shown in a text area and the Open link remains available. This browser's clipboard write failed, and that fallback appeared. A successful clipboard write was not observed here.
+- ChatGPT and Mistral Le Chat use `url_prefill`. The link opens with the master prompt. A second click is not required.
+- Perplexity uses `url_submit`. The row says "Starts an AI search" before the click, and the click opens the search.
+- Google AI Mode uses `url_submit` with confirmation. The first click does not open the tab. Open is the second action.
+- Gemini, Claude, Grok, Microsoft Copilot and DeepSeek use clipboard, then Open.
 
-Google AI Mode uses the short query `executive_profile_search` v1.0, not the master prompt. Selecting it does not open the tab. The visitor then uses Open Google AI Mode. The destination is `https://www.google.com/search?udm=50&q=` plus that short query. On 4 December 2026, `udm=50&q=lisbon` opened Google AI Mode in Portuguese Google ("Modo IA", "Conversa do Modo IA", "Resposta do Modo IA para lisbon"). A cookie dialog was also present. The professional query was not submitted. Mobile was not checked. Status: partially verified. It submits on open, which is why the second click is required.
+The master prompt is 2,401 characters, 2,403 UTF-8 bytes, and 3,125 characters once encoded. The compact prompt is 827 characters, 828 UTF-8 bytes, and 1,080 encoded. The search query is 172 characters, 173 UTF-8 bytes, and 211 encoded. Generated master URLs are about 3,145 to 3,160 characters. The compact URLs are about 1,100 to 1,115. The Google search URL is 250 characters. The 7,000 encoded-character threshold is a local limit, not a provider contract. The master prompt is under it, so URL handoff uses `executive_profile` v1.1. The compact text is not sent. The prompt preview shows the variant for the selected provider, including the Google search query after Google is selected.
+
+Clipboard success is reported only after `writeText` resolves. In this browser the real write failed and the selectable prompt appeared. A stub that made `writeText` resolve is recorded separately below and is not a real clipboard write.
+
+Google AI Mode keeps `executive_profile_search` v1.0. On 4 December 2026, `udm=50&q=lisbon` opened Portuguese Google AI Mode and started an answer, with a cookie dialog present. The professional query was not submitted. Mobile was not checked. That check was not repeated.
 
 ## Prompts
 
@@ -43,7 +50,7 @@ One source: `lib/ask-ai.ts`.
 | ID | Version | Use |
 | --- | --- | --- |
 | `executive_profile` | v1.1 | Default for the homepage, About, and Media Kit. |
-| `executive_profile_compact` | v1.0 | Used only if a URL prefill would exceed 1,800 encoded characters. The master text is not sliced. Current assistant handoff does not use it. |
+| `executive_profile_compact` | v1.0 | Used only if an encoded URL prompt exceeds 7,000 characters. The master text is not sliced. Current handoff does not use it. |
 | `executive_profile_search` | v1.0 | Google AI Mode only. |
 | `editorial_analysis` | v1.0 | Prepared for a published article. No widget. |
 | `professional_case_study` | v1.0 | Prepared for a published case study. No widget. |
@@ -58,19 +65,19 @@ Local QA on 4 December 2026 queued `ask_ai_impression` through the real tag on t
 
 ## Verification matrix, 4 December 2026
 
-URL generation was checked in tests. Provider-side behaviour was not checked except for the Google row.
+The sentence "Explain what go-to-market strategy means in one sentence." was used once per candidate on 4 December 2026. The professional prompt was not sent. Copilot and DeepSeek were not opened again. Their rows use the earlier check from the same day with the word "ping".
 
-| Provider | Destination | Handoff in use | Prompt seen | Submitted on open | Status |
-| --- | --- | --- | --- | --- | --- |
-| ChatGPT | `https://chatgpt.com/?q=` | Link prefill | The word "ping" sat in the composer. The research prompt was not sent. | No, while signed out | Partially verified |
-| Gemini | `https://gemini.google.com/app` | Clipboard. `?q=ping` left the composer empty. | No | No | Unverified for prefill |
-| Claude | `https://claude.ai/new?q=` | Link prefill | Signed out, the word "ping" survived in the sign-in return address. The composer was not reached. | Not observed | Partially verified |
-| Grok | `https://grok.com/` | Clipboard. `?q=ping` left the composer empty. | No | No | Unverified for prefill |
-| Perplexity | `https://www.perplexity.ai/search?q=` | Link prefill | The word "ping" started a search. | Yes | Partially verified |
-| Microsoft Copilot | `https://copilot.microsoft.com/` | Clipboard. The test link reached a sign-in page with no composer. | No | No | Unverified for prefill |
-| Mistral Le Chat | `https://chat.mistral.ai/chat?q=` | Link prefill. The site redirected to `/work` and kept the parameter. | The word "ping" sat in the composer. | No, while signed out | Partially verified |
-| DeepSeek | `https://chat.deepseek.com/` | Clipboard. The test link dropped the parameter and opened sign-in. | No | No | Unverified for prefill |
-| Google AI Mode | `https://www.google.com/search?udm=50` | Second click, short query | The word "lisbon" appeared as the AI Mode query. The professional query was not sent. | Yes, for the test word | Partially verified |
+| Provider | Destination | Observed behaviour | Active handoff | Status |
+| --- | --- | --- | --- | --- |
+| ChatGPT | `https://chatgpt.com/?q=` | The sentence sat in the composer. Send was disabled. Signed out. | `url_prefill` | Partially verified |
+| Gemini | `https://gemini.google.com/app?q=` | The composer stayed empty. Query parameter ignored. | `clipboard` | Unverified for prefill |
+| Claude | `https://claude.ai/new?q=` | Sign-in page. The sentence remained in the return address. The composer was not reached. | `clipboard` | Unverified for prefill |
+| Grok | `https://grok.com/?q=` | The composer did not contain the sentence. Query parameter ignored. | `clipboard` | Unverified for prefill |
+| Perplexity | `https://www.perplexity.ai/search?q=` | The sentence started a search. | `url_submit` | Partially verified |
+| Microsoft Copilot | `https://copilot.microsoft.com/` | Earlier check reached a sign-in page with no composer. | `clipboard` | Unverified for prefill |
+| Mistral Le Chat | `https://chat.mistral.ai/chat?q=` | Redirected to `/work` and kept the sentence in the composer. Send was disabled. | `url_prefill` | Partially verified |
+| DeepSeek | `https://chat.deepseek.com/` | Earlier check dropped the parameter and opened sign-in. | `clipboard` | Unverified for prefill |
+| Google AI Mode | `https://www.google.com/search?udm=50` | `q=lisbon` started an answer in Portuguese Google. The professional query was not sent. The menu asks before opening. | `url_submit`, confirmed | Partially verified |
 
 Authentication walls were not tested for the assistants. Desktop and mobile provider apps were not tested. The site menu was checked at 1,410px, 375px, and 320px, in light and dark. At 375px the menu stays inside the viewport and scrolls internally.
 

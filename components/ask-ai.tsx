@@ -60,8 +60,12 @@ function researchPrompt(provider?: ResearchProvider): ResearchPrompt {
   return promptForHandoff(provider.handoffMethod, provider.id);
 }
 
+function opensDirectly(provider: ResearchProvider): boolean {
+  return Boolean(provider.promptUrlBuilder) && !provider.requiresConfirmation && (provider.handoffMethod === "url_prefill" || provider.handoffMethod === "url_submit");
+}
+
 function destinationFor(provider: ResearchProvider, prompt: ResearchPrompt): string {
-  if (provider.handoffMethod === "url_prefill" && provider.promptUrlBuilder) {
+  if (provider.promptUrlBuilder && (provider.handoffMethod === "url_prefill" || provider.handoffMethod === "url_submit")) {
     return provider.promptUrlBuilder(prompt.text);
   }
   return provider.officialUrl;
@@ -106,10 +110,14 @@ function ProviderChoice({
   const content = (
     <>
       <ProviderMark provider={provider} />
-      <span>{provider.label}</span>
+      <span className="min-w-0 flex-1 truncate">{provider.label}</span>
+      {provider.handoffMethod === "url_submit" ? (
+        <span className="shrink-0 text-[10px] font-medium text-zinc-500 dark:text-zinc-400">{provider.helperText}</span>
+      ) : null}
+      {opensDirectly(provider) ? <span className="sr-only">Opens in a new tab</span> : null}
     </>
   );
-  if (provider.handoffMethod === "url_prefill" && provider.promptUrlBuilder) {
+  if (opensDirectly(provider)) {
     return (
       <a
         href={destinationFor(provider, researchPrompt(provider))}
@@ -144,6 +152,7 @@ function ProviderPanel({
   const [manualPrompt, setManualPrompt] = useState<ResearchPrompt | null>(null);
   const [pendingProvider, setPendingProvider] = useState<ResearchProvider | null>(null);
   const basePrompt = researchPrompt();
+  const shownPrompt = pendingProvider ? researchPrompt(pendingProvider) : basePrompt;
 
   function baseParams(prompt: ResearchPrompt, provider?: ResearchProvider) {
     return {
@@ -184,8 +193,12 @@ function ProviderPanel({
     const prompt = researchPrompt(provider);
     trackAskAi("ask_ai_click", baseParams(prompt, provider));
     setPendingProvider(provider);
-    if (provider.handoffMethod === "url_prefill" && provider.promptUrlBuilder) {
-      setNotice(provider.submitsOnOpen ? `Started in ${provider.label}` : `Opened in ${provider.label}`);
+    if (provider.requiresConfirmation) {
+      setNotice(`${provider.label} starts the search when you use Open.`);
+      return;
+    }
+    if (opensDirectly(provider)) {
+      setNotice(provider.handoffMethod === "url_submit" ? `Started in ${provider.label}` : `Opened in ${provider.label}`);
       return;
     }
     await copyAndReport(prompt, provider);
@@ -221,13 +234,13 @@ function ProviderPanel({
         </div>
       ) : null}
       <p className="mt-2 text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-400">
-        ChatGPT, Claude and Le Chat open with the research prompt in the chat. Perplexity and Google AI Mode start it immediately. Gemini, Grok, Copilot and DeepSeek copy it for you to paste.
+        ChatGPT and Le Chat open with the prompt. Perplexity starts a search. The others copy it for you to paste.
       </p>
       <div className="mt-2 flex flex-wrap gap-2">
         <button
           type="button"
           onClick={() => {
-            if (!preview) trackAskAi("ask_ai_prompt_preview", baseParams(basePrompt));
+            if (!preview) trackAskAi("ask_ai_prompt_preview", baseParams(shownPrompt, pendingProvider ?? undefined));
             setPreview(true);
           }}
           className="inline-flex h-8 items-center rounded-md border border-zinc-200 px-2.5 text-[11px] font-semibold text-zinc-700 hover:border-zinc-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-400 dark:border-zinc-700 dark:text-zinc-200"
@@ -236,7 +249,7 @@ function ProviderPanel({
         </button>
         <button
           type="button"
-          onClick={() => copyAndReport(basePrompt)}
+          onClick={() => copyAndReport(shownPrompt, pendingProvider ?? undefined)}
           className="inline-flex h-8 items-center rounded-md border border-zinc-200 px-2.5 text-[11px] font-semibold text-zinc-700 hover:border-zinc-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-400 dark:border-zinc-700 dark:text-zinc-200"
         >
           Copy research prompt
@@ -270,7 +283,7 @@ function ProviderPanel({
           onFocus={(event) => event.currentTarget.select()}
         />
       ) : null}
-      {preview ? <PromptPreview prompt={basePrompt} onCopy={(prompt) => copyAndReport(prompt)} /> : null}
+      {preview ? <PromptPreview prompt={shownPrompt} onCopy={(prompt) => copyAndReport(prompt, pendingProvider ?? undefined)} /> : null}
     </div>
   );
 }
@@ -341,10 +354,12 @@ function CompactAskAi({ placement }: { placement: PlacementId }) {
     };
     window.addEventListener("keydown", onKey);
     window.addEventListener("resize", place);
+    document.addEventListener("scroll", place, true);
     document.addEventListener("pointerdown", onPointer);
     return () => {
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("resize", place);
+      document.removeEventListener("scroll", place, true);
       document.removeEventListener("pointerdown", onPointer);
     };
   }, [open]);
@@ -377,6 +392,7 @@ function CompactAskAi({ placement }: { placement: PlacementId }) {
               ref={panelRef}
               id={panelId}
               role="dialog"
+              aria-modal="false"
               aria-label="Explore my profile with AI"
               tabIndex={-1}
               style={{ top: box.top, left: box.left, width: box.width, maxHeight: `calc(100vh - ${box.top + 8}px)` }}
