@@ -2,7 +2,7 @@
 
 Recorded 4 December 2026. Local only. Not committed and not deployed.
 
-This is a child of PA-018. It lets a reader research one published article with the same Ask AI menu used for the professional profile. It does not change the profile prompt, the homepage, About, or the Media Kit. Case studies stay inactive.
+This is a child of PA-018. It lets a reader research one published article with the same Ask AI menu used for the professional profile. It does not change the profile prompt, the homepage, About, or the Media Kit. Case study research is a separate phase, PA-018.3, and is live as of commit `1f7cb16`.
 
 ## Inventory
 
