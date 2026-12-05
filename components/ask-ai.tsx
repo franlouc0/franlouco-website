@@ -380,7 +380,7 @@ function CompactAskAi({
   placement: PlacementId;
   article?: EditorialPromptInput;
   study?: CaseStudyPromptInput;
-  surface?: "default" | "hero";
+  surface?: "default" | "hero" | "icon";
 }) {
   const [open, setOpen] = useState(false);
   const [box, setBox] = useState<{ top: number; left: number; width: number } | null>(null);
@@ -473,8 +473,15 @@ function CompactAskAi({
         aria-expanded={open}
         aria-controls={panelId}
         onClick={toggle}
+        aria-label={surface === "icon" ? "Ask AI" : undefined}
         className={
-          surface === "hero"
+          surface === "icon"
+            ? `flex h-10 w-10 items-center justify-center rounded-md border bg-white text-zinc-900 transition-colors hover:border-zinc-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-400 dark:bg-zinc-900 dark:text-zinc-50 dark:hover:border-zinc-600 ${
+                open
+                  ? "border-green-400"
+                  : "border-zinc-200 dark:border-zinc-700"
+              }`
+            : surface === "hero"
             ? "inline-flex h-8 items-center gap-1.5 rounded-md border border-white/20 bg-white/90 px-2.5 text-[11px] font-semibold text-zinc-900 shadow-lg backdrop-blur-sm hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-400 dark:border-zinc-700/50 dark:bg-zinc-900/90 dark:text-zinc-50 dark:hover:bg-zinc-900"
             : `flex h-8 items-center gap-1.5 rounded-md border bg-white px-2.5 text-[11px] font-semibold text-zinc-600 transition-colors hover:border-zinc-300 hover:text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-400 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-100 ${
                 open
@@ -483,9 +490,13 @@ function CompactAskAi({
               }`
         }
       >
-        <IconSparkles size={14} stroke={1.75} aria-hidden="true" />
-        Ask AI
-        <IconChevronDown size={12} stroke={1.75} aria-hidden="true" className={open ? "rotate-180" : ""} />
+        <IconSparkles size={surface === "icon" ? 18 : 14} stroke={1.75} aria-hidden="true" />
+        {surface === "icon" ? null : (
+          <>
+            Ask AI
+            <IconChevronDown size={12} stroke={1.75} aria-hidden="true" className={open ? "rotate-180" : ""} />
+          </>
+        )}
       </button>
       {open && box
         ? createPortal(
@@ -570,7 +581,7 @@ export function AskAi({
   placement: PlacementId;
   article?: EditorialPromptInput;
   study?: CaseStudyPromptInput;
-  surface?: "default" | "hero";
+  surface?: "default" | "hero" | "icon";
 }) {
   const config = placements[placement];
   if (!config.active) return null;

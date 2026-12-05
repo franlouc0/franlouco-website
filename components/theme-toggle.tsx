@@ -18,7 +18,7 @@ function useMounted() {
   );
 }
 
-export function ThemeToggle() {
+export function ThemeToggle({ size = "md" }: { size?: "md" | "lg" }) {
   const { theme, setTheme } = useTheme();
   const mounted = useMounted();
 
@@ -38,7 +38,9 @@ export function ThemeToggle() {
         type="button"
         onClick={cycleTheme}
         aria-label={active.label}
-        className="flex h-8 w-8 items-center justify-center rounded-md border border-zinc-200 bg-white text-zinc-600 transition-colors hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-100"
+        className={`flex items-center justify-center rounded-md border border-zinc-200 bg-white text-zinc-600 transition-colors hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-100 ${
+          size === "lg" ? "h-10 w-10" : "h-8 w-8"
+        }`}
       >
         <Icon size={16} stroke={1.75} aria-hidden="true" />
       </button>

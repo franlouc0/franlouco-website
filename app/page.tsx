@@ -458,10 +458,10 @@ export default function Home() {
             className="flex flex-1 flex-col overflow-y-auto"
             aria-label="Projects gallery"
           >
-            <div className="sticky top-0 z-20 bg-zinc-50/85 px-6 pb-4 pt-6 backdrop-blur-md dark:bg-zinc-950/85 lg:px-8 lg:pt-8">
+            <div className="sticky top-0 z-20 hidden bg-zinc-50/85 px-6 pb-4 pt-6 backdrop-blur-md dark:bg-zinc-950/85 lg:block lg:px-8 lg:pt-8">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
               <nav
-                className="flex items-center gap-2"
+                className="hidden items-center gap-2 lg:flex"
                 aria-label="Social links and navigation"
               >
                 <GridIconLink
@@ -505,6 +505,7 @@ export default function Home() {
                 role="group"
                 aria-label="Organise the grid"
               >
+                <div className="hidden items-center gap-2 lg:flex">
                 {(
                   [
                     ["work", "Featured work first", IconBriefcase],
@@ -524,12 +525,15 @@ export default function Home() {
                   icon={IconArrowsShuffle}
                   onClick={() => applyOrder(shuffleProjects(), "default")}
                 />
+                </div>
+                <div className="hidden items-center gap-2 lg:flex">
                 <AskAi placement="homepage_grid_navbar" />
                 <ThemeToggle />
+                </div>
                 <button
                   type="button"
                   onClick={() => setIsContactOpen(true)}
-                  className="flex h-8 items-center gap-2 rounded-md border border-green-400 bg-green-400 px-3 text-[11px] font-semibold text-zinc-900 transition-colors hover:border-green-500 hover:bg-green-500 dark:border-green-400 dark:bg-green-400 dark:text-zinc-900 dark:hover:border-green-500 dark:hover:bg-green-500"
+                  className="hidden h-8 items-center gap-2 rounded-md border border-green-400 bg-green-400 px-3 text-[11px] font-semibold text-zinc-900 transition-colors hover:border-green-500 hover:bg-green-500 dark:border-green-400 dark:bg-green-400 dark:text-zinc-900 dark:hover:border-green-500 dark:hover:bg-green-500 lg:flex"
                   aria-label="Open contact form to work together"
                 >
                   <span className="relative flex h-2 w-2" aria-hidden="true">

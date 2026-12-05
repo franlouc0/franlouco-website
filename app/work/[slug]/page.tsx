@@ -459,7 +459,7 @@ export default function WorkPage({ params }: WorkPageProps) {
           />
           
           {/* Action Buttons - Top Left */}
-          <div className="absolute top-6 left-6 z-30 flex max-w-[calc(100%-3rem)] flex-wrap items-center gap-2 lg:top-8 lg:left-8">
+          <div className="absolute top-16 left-6 z-30 flex max-w-[calc(100%-3rem)] flex-wrap items-center gap-2 lg:top-8 lg:left-8">
             <Link
               href="/"
               className="inline-flex items-center gap-2 rounded-md border border-white/20 bg-white/90 backdrop-blur-sm px-3 py-2 text-xs text-zinc-900 transition-all hover:bg-white dark:border-zinc-700/50 dark:bg-zinc-900/90 dark:text-zinc-50 dark:hover:bg-zinc-900 shadow-lg"
