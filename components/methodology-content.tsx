@@ -105,7 +105,7 @@ export function MethodologyContent({ query = "", domain = "all" }: { query?: str
   return (
     <div>
       <header className="scroll-mt-24">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-500">Executive methodology</p>
+        <p className="text-center text-[11px] font-semibold uppercase tracking-[0.22em] text-zinc-500 dark:text-zinc-400 md:text-left">Executive methodology</p>
         <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-zinc-950 dark:text-zinc-50 sm:text-4xl">{METHODOLOGY_TITLE}</h1>
         <p className="mt-3 text-lg text-zinc-700 dark:text-zinc-300">{METHODOLOGY_SUBTITLE}</p>
         <p className="mt-2 text-sm text-zinc-500">By Francisco Lourenço</p>

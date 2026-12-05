@@ -44,11 +44,11 @@ export function MediaKitContent() {
 
   return (
     <div>
-      <header className="mt-8">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-600 dark:text-zinc-400">Press and professional resources</p>
+      <header className="mt-2 md:mt-8">
+        <p className="text-center text-[11px] font-semibold uppercase tracking-[0.22em] text-zinc-500 dark:text-zinc-400 md:text-left">Press and professional resources</p>
         <div className="mt-4 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_180px]">
           <div>
-            <h1 className="text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-zinc-50">Media Kit</h1>
+            <h1 className="text-3xl font-extrabold tracking-tight text-zinc-950 dark:text-zinc-50 sm:text-4xl">Media Kit</h1>
             <p className="mt-4 text-lg font-semibold text-zinc-900 dark:text-zinc-50">Francisco Lourenço</p>
             <p className="mt-1 text-sm font-semibold text-zinc-800 dark:text-zinc-200">Marketing, Growth &amp; Operations Executive</p>
             <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">Connecting strategy with business execution.</p>

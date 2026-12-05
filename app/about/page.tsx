@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, Check, Share2 } from "lucide-react";
+import { ArrowLeft, Check, ChevronDown, ChevronUp, Share2 } from "lucide-react";
 import { ContactModal } from "@/components/contact-modal";
 import { AskAi } from "@/components/ask-ai";
 import { PhoneToolbar } from "@/components/story-toolbar";
@@ -22,6 +22,194 @@ const linkClass =
 
 const chromeButton =
   "inline-flex items-center gap-2 rounded-md border border-white/20 bg-white/90 px-3 py-2 text-xs text-zinc-900 shadow-lg backdrop-blur-sm transition-all hover:bg-white dark:border-zinc-700/50 dark:bg-zinc-900/90 dark:text-zinc-50 dark:hover:bg-zinc-900";
+
+const writing = [
+  ["/articles/why-partnerships-should-be-a-product-strategy", "Why Partnerships Should Be a Product Strategy"],
+  ["/articles/your-startup-probably-doesnt-need-more-marketing", "Your Startup Probably Doesn't Need More Marketing"],
+  ["/articles/building-a-growth-function-from-zero", "Building a Growth Function From Zero"],
+  ["/articles/from-cmo-to-coo-connecting-strategy-with-business-execution", "From CMO to COO: Connecting Strategy With Business Execution"],
+  ["/articles/the-intersection-of-marketing-and-operations-in-early-stage-startups", "The Intersection of Marketing and Operations in Early-Stage Startups"],
+  ["/articles/how-ai-is-changing-the-operating-model-of-growth-teams", "How AI Is Changing the Operating Model of Growth Teams"],
+  ["/articles/ai-made-building-easier-distribution-is-still-hard", "AI Made Building Easier. Distribution Is Still Hard."],
+  ["/articles/the-hidden-cost-of-building-features-nobody-needs", "The Hidden Cost of Building Features Nobody Needs"],
+  ["/articles/why-founders-need-operators-not-just-strategists", "Why Founders Need Operators, Not Just Strategists"],
+  ["/articles/what-i-look-for-when-auditing-an-early-stage-technology-business", "What I Look for When Auditing an Early-Stage Technology Business"],
+  ["/articles/go-to-market-is-an-operating-system-not-a-presentation", "Go-to-Market Is an Operating System, Not a Presentation"],
+  ["/articles/why-most-startup-growth-strategies-fail-at-execution", "Why Most Startup Growth Strategies Fail at Execution"],
+  ["/articles/what-a-startup-actually-needs-from-a-cmo", "What a Startup Actually Needs From a CMO"],
+  ["/articles/product-led-growth-for-web3-teams", "Product-led growth for Web3 teams"],
+  ["/articles/building-community-before-the-token", "Building community before the token"],
+  ["/articles/what-traditional-technology-companies-can-learn-from-web3-marketing", "What Traditional Technology Companies Can Learn From Web3 Marketing"],
+] as const;
+
+const writingPageSize = 5;
+
+const selectedWork = [
+  {
+    href: "/work/how-we-raised-715k-ido",
+    name: "Polkamarkets",
+    logo: "/polkamarkets.jpg",
+    text: "I was CMO and co-founder from 2021 to 2023. The case study is about marketing leadership around a product launch, not a campaign that sat beside the product.",
+  },
+  {
+    href: "/work/scaling-sales-partnerships-blockchain",
+    name: "BEPRO Network",
+    logo: "/bepronetwork.jpg",
+    text: "I was Head of Sales and Partnerships from 2020 to 2021, through a shift from gambling tooling toward a developer protocol.",
+  },
+  {
+    href: "/work/how-we-achieved-166-mom-ngo-growth",
+    name: "Coompass",
+    logo: "/coompass.jpg",
+    text: "The case study covers go-to-market and adoption for an ESG marketplace connecting companies and nonprofits. My current role there, on the experience list, is Advisor.",
+  },
+  {
+    href: "/work/driving-growth-web3-blockchain",
+    name: "IBC Group",
+    logo: "/ibcgroup.png",
+    text: "I was Web3 Marketing and Growth Manager from August 2025 to July 2026. The page covers growth across a portfolio of technology projects, and the internal method for turning a plan into work a team can execute.",
+  },
+  {
+    href: "/work/i-built-an-advertising-platform-that-promises-nothing",
+    name: "Useless Ads",
+    logo: "/uselessads.png",
+    text: "A product I have built and sold myself since October 2026. It is a small experiment in product development, distribution and what a modest commercial result actually means.",
+  },
+  {
+    href: "/work/super-muscles-card-collection",
+    name: "Super Muscles",
+    logo: "/supermuscles.png",
+    text: "A father-and-son card project. It belongs with the product work, not with a company role.",
+  },
+] as const;
+
+function SelectedWorkSection() {
+  return (
+    <section className="mt-10" aria-labelledby="selected-work">
+      <div className="flex items-center gap-2">
+        <h2 id="selected-work" className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">
+          Selected work
+        </h2>
+        <span className="inline-flex h-6 items-center rounded-md border border-zinc-300 bg-zinc-100 px-2 text-xs font-semibold text-zinc-600 dark:border-zinc-700/50 dark:bg-zinc-800/50 dark:text-zinc-400 md:hidden">
+          {selectedWork.length}
+        </span>
+      </div>
+      <div className="mt-4 space-y-2 md:hidden">
+        {selectedWork.map((item) => (
+          <Link
+            key={item.href}
+            href={item.href}
+            className="flex min-h-11 items-start gap-3 rounded-lg border border-zinc-200 bg-white p-3 text-left dark:border-zinc-800 dark:bg-zinc-900/90"
+          >
+            <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-md bg-white ring-1 ring-zinc-200 dark:ring-zinc-700">
+              <Image src={item.logo} alt="" fill sizes="40px" className="object-cover" />
+            </span>
+            <span className="min-w-0">
+              <span className="block text-sm font-semibold text-zinc-950 dark:text-zinc-50">{item.name}</span>
+              <span className="mt-1 block text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">{item.text}</span>
+            </span>
+          </Link>
+        ))}
+      </div>
+      <div className="mt-4 hidden space-y-4 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300 md:block">
+        <p>
+          At{" "}
+          <Link href="/work/how-we-raised-715k-ido" className={linkClass}>
+            Polkamarkets
+          </Link>{" "}
+          I was CMO and co-founder from 2021 to 2023. The case study is about marketing leadership around a product launch, not a campaign that sat beside the product.
+        </p>
+        <p>
+          At{" "}
+          <Link href="/work/scaling-sales-partnerships-blockchain" className={linkClass}>
+            BEPRO Network
+          </Link>{" "}
+          I was Head of Sales and Partnerships from 2020 to 2021, through a shift from gambling tooling toward a developer protocol.
+        </p>
+        <p>
+          The{" "}
+          <Link href="/work/how-we-achieved-166-mom-ngo-growth" className={linkClass}>
+            Coompass
+          </Link>{" "}
+          case study covers go-to-market and adoption for an ESG marketplace connecting companies and nonprofits. My current role there, on the experience list, is Advisor.
+        </p>
+        <p>
+          At{" "}
+          <Link href="/work/driving-growth-web3-blockchain" className={linkClass}>
+            IBC Group
+          </Link>{" "}
+          I was Web3 Marketing and Growth Manager from August 2025 to July 2026. The page covers growth across a portfolio of technology projects, and the internal method for turning a plan into work a team can execute.
+        </p>
+        <p>
+          <Link href="/work/i-built-an-advertising-platform-that-promises-nothing" className={linkClass}>
+            Useless Ads
+          </Link>{" "}
+          is a product I have built and sold myself since October 2026. It is a small experiment in product development, distribution and what a modest commercial result actually means.
+        </p>
+        <p>
+          <Link href="/work/super-muscles-card-collection" className={linkClass}>
+            Super Muscles
+          </Link>{" "}
+          is a father-and-son card project. It belongs with the product work, not with a company role.
+        </p>
+      </div>
+    </section>
+  );
+}
+
+function WritingSection() {
+  const [start, setStart] = useState(0);
+  const visible = writing.slice(start, start + writingPageSize);
+  const canGoUp = start > 0;
+  const canGoDown = start + writingPageSize < writing.length;
+  const pager =
+    "flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-zinc-300 bg-zinc-100 transition-colors hover:bg-zinc-200 disabled:cursor-not-allowed disabled:opacity-40 dark:border-zinc-700/50 dark:bg-zinc-800/50 dark:hover:bg-zinc-700/50";
+
+  return (
+    <section className="mt-10 max-w-2xl" aria-labelledby="writing">
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <h2 id="writing" className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">
+            Writing
+          </h2>
+          <span className="inline-flex h-6 items-center rounded-md border border-zinc-300 bg-zinc-100 px-2 text-xs font-semibold text-zinc-600 dark:border-zinc-700/50 dark:bg-zinc-800/50 dark:text-zinc-400 md:hidden">
+            {writing.length}
+          </span>
+        </div>
+        <div className="flex items-center gap-1 md:hidden">
+          <button type="button" className={pager} aria-label="Previous article" disabled={!canGoUp} onClick={() => canGoUp && setStart((value) => Math.max(0, value - 1))}>
+            <ChevronUp className="h-3.5 w-3.5" />
+          </button>
+          <button type="button" className={pager} aria-label="Next article" disabled={!canGoDown} onClick={() => canGoDown && setStart((value) => Math.min(writing.length - writingPageSize, value + 1))}>
+            <ChevronDown className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      </div>
+      <ul className="mt-4 space-y-2 md:hidden">
+        {visible.map(([href, title]) => (
+          <li key={href}>
+            <Link
+              href={href}
+              className="flex min-h-11 w-full items-center gap-2 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-left text-sm text-zinc-800 dark:border-zinc-800 dark:bg-zinc-900/90 dark:text-zinc-100"
+            >
+              <span className="line-clamp-2 min-w-0 flex-1">{title}</span>
+              <span className="shrink-0" aria-hidden="true">→</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <ul className="mt-4 hidden space-y-2 text-sm md:block">
+        {writing.map(([href, title]) => (
+          <li key={href}>
+            <Link href={href} className={linkClass}>
+              {title}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 
 export default function AboutPage() {
   const [isContactOpen, setIsContactOpen] = useState(false);
@@ -190,144 +378,9 @@ export default function AboutPage() {
 
         <AskAi placement="about" />
 
-        <section className="mt-10" aria-labelledby="selected-work">
-          <h2 id="selected-work" className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">
-            Selected work
-          </h2>
-          <div className="mt-4 space-y-4 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
-            <p>
-              At{" "}
-              <Link href="/work/how-we-raised-715k-ido" className={linkClass}>
-                Polkamarkets
-              </Link>{" "}
-              I was CMO and co-founder from 2021 to 2023. The case study is about marketing leadership around a product launch, not a campaign that sat beside the product.
-            </p>
-            <p>
-              At{" "}
-              <Link href="/work/scaling-sales-partnerships-blockchain" className={linkClass}>
-                BEPRO Network
-              </Link>{" "}
-              I was Head of Sales and Partnerships from 2020 to 2021, through a shift from gambling tooling toward a developer protocol.
-            </p>
-            <p>
-              The{" "}
-              <Link href="/work/how-we-achieved-166-mom-ngo-growth" className={linkClass}>
-                Coompass
-              </Link>{" "}
-              case study covers go-to-market and adoption for an ESG marketplace connecting companies and nonprofits. My current role there, on the experience list, is Advisor.
-            </p>
-            <p>
-              At{" "}
-              <Link href="/work/driving-growth-web3-blockchain" className={linkClass}>
-                IBC Group
-              </Link>{" "}
-              I was Web3 Marketing and Growth Manager from August 2025 to July 2026. The page covers growth across a portfolio of technology projects, and the internal method for turning a plan into work a team can execute.
-            </p>
-            <p>
-              <Link
-                href="/work/i-built-an-advertising-platform-that-promises-nothing"
-                className={linkClass}
-              >
-                Useless Ads
-              </Link>{" "}
-              is a product I have built and sold myself since October 2026. It is a small experiment in product development, distribution and what a modest commercial result actually means.
-            </p>
-            <p>
-              <Link href="/work/super-muscles-card-collection" className={linkClass}>
-                Super Muscles
-              </Link>{" "}
-              is a father-and-son card project. It belongs with the product work, not with a company role.
-            </p>
-          </div>
-        </section>
+        <SelectedWorkSection />
 
-        <section className="mt-10 max-w-2xl" aria-labelledby="writing">
-          <h2 id="writing" className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">
-            Writing
-          </h2>
-          <ul className="mt-4 space-y-2 text-sm">
-            <li>
-              <Link href="/articles/why-partnerships-should-be-a-product-strategy" className={linkClass}>
-                Why Partnerships Should Be a Product Strategy
-              </Link>
-            </li>
-            <li>
-              <Link href="/articles/your-startup-probably-doesnt-need-more-marketing" className={linkClass}>
-                Your Startup Probably Doesn&apos;t Need More Marketing
-              </Link>
-            </li>
-            <li>
-              <Link href="/articles/building-a-growth-function-from-zero" className={linkClass}>
-                Building a Growth Function From Zero
-              </Link>
-            </li>
-            <li>
-              <Link href="/articles/from-cmo-to-coo-connecting-strategy-with-business-execution" className={linkClass}>
-                From CMO to COO: Connecting Strategy With Business Execution
-              </Link>
-            </li>
-            <li>
-              <Link href="/articles/the-intersection-of-marketing-and-operations-in-early-stage-startups" className={linkClass}>
-                The Intersection of Marketing and Operations in Early-Stage Startups
-              </Link>
-            </li>
-            <li>
-              <Link href="/articles/how-ai-is-changing-the-operating-model-of-growth-teams" className={linkClass}>
-                How AI Is Changing the Operating Model of Growth Teams
-              </Link>
-            </li>
-            <li>
-              <Link href="/articles/ai-made-building-easier-distribution-is-still-hard" className={linkClass}>
-                AI Made Building Easier. Distribution Is Still Hard.
-              </Link>
-            </li>
-            <li>
-              <Link href="/articles/the-hidden-cost-of-building-features-nobody-needs" className={linkClass}>
-                The Hidden Cost of Building Features Nobody Needs
-              </Link>
-            </li>
-            <li>
-              <Link href="/articles/why-founders-need-operators-not-just-strategists" className={linkClass}>
-                Why Founders Need Operators, Not Just Strategists
-              </Link>
-            </li>
-            <li>
-              <Link href="/articles/what-i-look-for-when-auditing-an-early-stage-technology-business" className={linkClass}>
-                What I Look for When Auditing an Early-Stage Technology Business
-              </Link>
-            </li>
-            <li>
-              <Link href="/articles/go-to-market-is-an-operating-system-not-a-presentation" className={linkClass}>
-                Go-to-Market Is an Operating System, Not a Presentation
-              </Link>
-            </li>
-            <li>
-              <Link href="/articles/why-most-startup-growth-strategies-fail-at-execution" className={linkClass}>
-                Why Most Startup Growth Strategies Fail at Execution
-              </Link>
-            </li>
-            <li>
-              <Link href="/articles/what-a-startup-actually-needs-from-a-cmo" className={linkClass}>
-                What a Startup Actually Needs From a CMO
-              </Link>
-            </li>
-            <li>
-              <Link href="/articles/product-led-growth-for-web3-teams" className={linkClass}>
-                Product-led growth for Web3 teams
-              </Link>
-            </li>
-            <li>
-              <Link href="/articles/building-community-before-the-token" className={linkClass}>
-                Building community before the token
-              </Link>
-            </li>
-            <li>
-              <Link href="/articles/what-traditional-technology-companies-can-learn-from-web3-marketing" className={linkClass}>
-                What Traditional Technology Companies Can Learn From Web3 Marketing
-              </Link>
-            </li>
-          </ul>
-        </section>
+        <WritingSection />
 
         <section className="mt-10 max-w-2xl" aria-labelledby="current-engagements">
           <h2 id="current-engagements" className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">
