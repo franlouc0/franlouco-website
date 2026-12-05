@@ -9,6 +9,7 @@ import {
   editorialPromptForProvider,
   editorialPromptSet,
   getEnabledProviders,
+  methodologyPromptForHandoff,
   placements,
   promptForHandoff,
   type CaseStudyPromptInput,
@@ -60,11 +61,10 @@ async function copyPrompt(text: string): Promise<boolean> {
   }
 }
 
-function researchPrompt(provider?: ResearchProvider): ResearchPrompt {
-  if (!provider) {
-    return promptForHandoff("clipboard", "profile");
-  }
-  return promptForHandoff(provider.handoffMethod, provider.id);
+function researchPrompt(placement: PlacementId, provider?: ResearchProvider): ResearchPrompt {
+  const forHandoff = placement === "methodology" ? methodologyPromptForHandoff : promptForHandoff;
+  if (!provider) return forHandoff("clipboard", "profile");
+  return forHandoff(provider.handoffMethod, provider.id);
 }
 
 function opensDirectly(provider: ResearchProvider): boolean {
@@ -225,7 +225,7 @@ function ProviderPanel({
   function activePrompt(provider?: ResearchProvider): ResearchPrompt {
     if (study) return provider ? caseStudyPromptForProvider(provider, study) : caseStudyPromptSet(study).full;
     if (article) return provider ? editorialPromptForProvider(provider, article) : editorialPromptSet(article).full;
-    return researchPrompt(provider);
+    return researchPrompt(placement, provider);
   }
 
   const basePrompt = activePrompt();
@@ -295,14 +295,18 @@ function ProviderPanel({
       {variant === "compact" ? (
         <>
           <p className="text-sm font-semibold text-zinc-950 dark:text-zinc-50">
-            {study ? "Analyse this case study with AI" : article ? "Discuss this article with AI" : "Explore my profile with AI"}
+            {study
+              ? "Analyse this case study with AI"
+              : article
+                ? "Discuss this article with AI"
+                : placements[placement].heading ?? "Explore my profile with AI"}
           </p>
           <p className="mt-1 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
             {study
               ? "Explore the business context, my contribution and the documented outcomes."
               : article
                 ? "Explore the author's arguments, frameworks and practical applications."
-                : "Research my experience, work and areas of expertise."}
+                : placements[placement].description ?? "Research my experience, work and areas of expertise."}
           </p>
         </>
       ) : null}

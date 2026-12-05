@@ -108,6 +108,13 @@ export function MobileBottomNav({
     action?.();
   }
 
+  const toolsInBar =
+    pathname.startsWith("/work/") ||
+    pathname.startsWith("/articles/") ||
+    pathname === "/about" ||
+    pathname === "/methodology" ||
+    pathname === "/media";
+
   const menu = open
     ? createPortal(
         <nav
@@ -186,11 +193,11 @@ export function MobileBottomNav({
   return (
     <>
     <div className="fixed inset-x-0 top-0 z-40 border-b border-zinc-200/80 bg-zinc-50/90 pt-[env(safe-area-inset-top)] backdrop-blur-md dark:border-zinc-800/80 dark:bg-zinc-950/90 md:hidden">
-      <div className={`flex h-14 items-center ${pathname.startsWith("/work/") || pathname.startsWith("/articles/") || pathname === "/about" ? "justify-start px-4" : "justify-center px-6"}`}>
+      <div className={`flex h-14 items-center ${toolsInBar ? "justify-start px-4" : "justify-center px-6"}`}>
         <Link
           href="/"
           aria-label="Francisco Lourenço"
-          className={`flex items-center font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 ${pathname.startsWith("/work/") || pathname.startsWith("/articles/") || pathname === "/about" ? "text-[13px]" : "text-base"}`}
+          className={`flex items-center font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 ${toolsInBar ? "text-[13px]" : "text-base"}`}
         >
           FRANCISCO LOURENÇ
           <span className="relative inline-flex h-[1em] w-[1em]" aria-hidden="true">

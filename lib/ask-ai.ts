@@ -5,13 +5,16 @@ export type PromptId =
   | "executive_profile"
   | "executive_profile_compact"
   | "executive_profile_search"
+  | "methodology_page"
+  | "methodology_page_compact"
+  | "methodology_page_search"
   | "editorial_analysis"
   | "editorial_analysis_compact"
   | "editorial_search"
   | "professional_case_study"
   | "professional_case_study_compact"
   | "professional_case_study_search";
-export type PlacementId = "homepage_grid_navbar" | "about" | "media" | "article" | "article_toolbar" | "article_footer" | "case_study" | "case_study_toolbar" | "case_study_footer";
+export type PlacementId = "homepage_grid_navbar" | "about" | "media" | "methodology" | "article" | "article_toolbar" | "article_footer" | "case_study" | "case_study_toolbar" | "case_study_footer";
 export type ContentType = "profile" | "article" | "case_study";
 export type ComponentVariant = "compact" | "expanded";
 
@@ -139,6 +142,41 @@ export const EXECUTIVE_PROFILE_SEARCH: ResearchPrompt = {
   version: "v1.0",
   text: "Francisco Lourenço Portugal Marketing Growth Operations Executive franlou.co professional experience go-to-market strategy published articles case studies public references",
 };
+
+export const METHODOLOGY_PAGE: ResearchPrompt = {
+  id: "methodology_page",
+  version: "v1.0",
+  text: `I'm researching the Executive Operating Methodology published by Francisco Lourenço at https://franlou.co/methodology.
+
+Use that page as the primary source. It describes an experience-informed approach that connects five business responsibilities: understanding the business, determining the opportunity, evaluating the commitment, developing operating capability, and establishing execution and accountability. The page is supported by executive editorials, proposed frameworks and practical decision resources addressing marketing, growth, product development, entrepreneurship and business operations.
+
+Explain the methodology, the five responsibilities, and how the published editorials and decision resources are presented.
+
+Use current, verifiable information from the page and relevant public sources. Distinguish the published page from independently documented evidence. Cite sources, acknowledge anything the page does not document, and avoid inventing roles, dates, results, endorsements or rankings.`,
+};
+
+export const METHODOLOGY_PAGE_COMPACT: ResearchPrompt = {
+  id: "methodology_page_compact",
+  version: "v1.0",
+  text: `Research the Executive Operating Methodology published by Francisco Lourenço at https://franlou.co/methodology.
+
+Use that page as the primary source. Summarise the five responsibilities it connects, and how its executive editorials, proposed frameworks and decision resources are presented.
+
+Provide an evidence-based account with citations. Distinguish the published page from independent evidence, and avoid inventing roles, dates, results or endorsements.`,
+};
+
+export const METHODOLOGY_PAGE_SEARCH: ResearchPrompt = {
+  id: "methodology_page_search",
+  version: "v1.0",
+  text: "Francisco Lourenço Executive Operating Methodology https://franlou.co/methodology five business responsibilities editorials frameworks",
+};
+
+export function methodologyPromptForHandoff(method: HandoffMethod, providerId: string): ResearchPrompt {
+  if (providerId === "google_ai_mode") return METHODOLOGY_PAGE_SEARCH;
+  if (method !== "url_prefill" && method !== "url_submit") return METHODOLOGY_PAGE;
+  if (promptSize(METHODOLOGY_PAGE.text).encodedLength > PREFILL_LENGTH_LIMIT) return METHODOLOGY_PAGE_COMPACT;
+  return METHODOLOGY_PAGE;
+}
 
 export const PROFESSIONAL_PILLARS = [
   "Marketing strategy and CMO leadership.",
@@ -684,6 +722,14 @@ export const placements = {
     contentType: "profile",
     heading: "Explore my executive profile with AI",
     description: "Research my professional experience, published work and public references using your preferred AI assistant.",
+  },
+  methodology: {
+    id: "methodology",
+    active: true,
+    variant: "compact",
+    contentType: "profile",
+    heading: "Explore this methodology with AI",
+    description: "Research the Executive Operating Methodology, its five responsibilities, and the editorials and decision resources published with it.",
   },
   article: {
     id: "article",

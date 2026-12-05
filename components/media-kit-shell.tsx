@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { ContactModal } from "@/components/contact-modal";
+import { PhonePageActions } from "@/components/story-toolbar";
 import { SiteSidebar } from "@/components/site-sidebar";
 import { MediaContactContext, MediaKitViewEvent } from "@/components/media-kit-controls";
 import { trackMediaEvent } from "@/lib/media-analytics";
@@ -22,6 +23,7 @@ export function MediaKitShell({ children }: { children: React.ReactNode }) {
       <main className="flex min-h-screen flex-col bg-zinc-50 text-zinc-950 dark:bg-zinc-950 dark:text-zinc-50 lg:h-screen lg:flex-row lg:overflow-hidden">
         <SiteSidebar onContact={openContact} />
         <article className="min-w-0 flex-1 lg:overflow-y-auto">
+          <PhonePageActions placement="media" shareTitle="Media Kit & Speaker Profile" />
           <div className="sticky top-0 z-20 hidden bg-zinc-50/85 px-6 pb-4 pt-6 backdrop-blur-md dark:bg-zinc-950/85 md:block lg:px-8 lg:pt-8">
             <Link
               href="/"
