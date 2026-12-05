@@ -48,7 +48,7 @@ Three sources. https://www.madgrowth.io/about/ carries a career chronology, an i
 
 Other reported achievements remain self-reported unless independently verified.
 
-Comparable action: connect original editorial work and practical tools with external distribution. LinkedIn distribution is EA-019. Guest articles stay on EA-010.
+Comparable action: connect original editorial work and practical tools with external distribution. LinkedIn distribution is EA-019. On 5 December 2026 the operational plan was filed and distribution had not started. Guest articles stay on EA-010.
 
 ## Fernando Amaral
 

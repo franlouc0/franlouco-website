@@ -14,6 +14,8 @@ Start with [status.md](status.md).
 | [contextual-case-study-research-v1.md](contextual-case-study-research-v1.md) | PA-018.3. Case study research. Live on 4 December 2026. |
 | [competitive-visibility-audit-v1.md](competitive-visibility-audit-v1.md) | PA-009 source pass for seven people, 2 December 2026. Not a ranking. |
 | [authority-execution-plan-90-days.md](authority-execution-plan-90-days.md) | Proposed 30, 60 and 90 day activity. Not a commitment. |
+| [editorial-distribution-v1.md](editorial-distribution-v1.md) | EA-019 operational plan, 5 December 2026. Not a published campaign. |
+| [editorial-distribution-weekly-template.md](editorial-distribution-weekly-template.md) | Blank EA-019 weekly review. N/A is not zero. |
 | [deployment-readiness.md](deployment-readiness.md) | Live host checks, plus owner-confirmed sitemap processing |
 | [public-visibility-audit.md](public-visibility-audit.md) | Searches that were actually run |
 | [professional-entity-audit.md](professional-entity-audit.md) | Where public profiles disagree, plus the 2 December profile sprint |

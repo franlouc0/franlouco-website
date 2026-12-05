@@ -235,7 +235,7 @@ Proposals, not outreach. This task did not send messages or open accounts.
 
 1. PA-008. Verify and classify the remaining external professional references.
 2. EA-014. Content draft and implementation specification are filed. Owner approval, the PDF, photography, and the public page remain open.
-3. EA-019. Establish LinkedIn editorial distribution. Publishing remains an owner decision.
+3. EA-019. Establish LinkedIn editorial distribution. Publishing remains an owner decision. On 5 December 2026 the operational plan was filed. That note does not change this 2 December sequence, and it does not publish a post.
 4. PA-015 and PA-017. The 8 December 2026 review, including the LinkedIn preview observations and the 2 December retrieval error.
 5. PA-010. Develop the external authority acquisition plan. The file is already a proposal, not a commitment.
 6. Media, podcast, mentoring, and professional community outreach only after the owner approves a specific action.
