@@ -1,4 +1,4 @@
-import { FileText } from "lucide-react";
+import { Briefcase, FileText, FolderOpen, Mic, Quote, User } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { ThemeCoverImage } from "@/components/theme-header-image";
@@ -22,6 +22,19 @@ import { CopyTextButton, MediaEnquiryButton, PdfResourceActions, TrackedExternal
 import { AskAi } from "@/components/ask-ai";
 
 const linkClass = "font-medium text-green-700 underline decoration-green-400 underline-offset-2 dark:text-green-400";
+
+const experienceLogos: Record<string, string> = {
+  AMPLEAR: "/amplear.jpg",
+  "IBC Group": "/ibcgroup.png",
+  Coompass: "/coompass.jpg",
+  Polkamarkets: "/polkamarkets.jpg",
+  "Würth Portugal": "/wuerth.jpg",
+};
+
+const referenceLogos: Record<string, string[]> = {
+  "grace-2025": ["/references/ipam.png", "/partnerships/grace.png"],
+  "astronaut-2021": ["/references/picolo.png"],
+};
 
 function articleCard(id: string) {
   const article = getArticleById(id);
@@ -64,14 +77,32 @@ export function MediaKitContent() {
             <Image src="/francisco-lourenco.jpg" alt="Francisco Lourenço" fill sizes="180px" className="object-cover" priority />
           </div>
         </div>
-        <nav className="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-sm" aria-label="On this page">
-          <a className={linkClass} href="#resources">Media resources</a>
-          <a className={linkClass} href="#biographies">Biographies</a>
-          <a className={linkClass} href="#expertise">Expertise</a>
-          <a className={linkClass} href="#speaking">Speaking topics</a>
-          <a className={linkClass} href="#work">Selected work</a>
-          <a className={linkClass} href="#references">References</a>
-        </nav>
+        <div className="mt-6 grid grid-cols-3 gap-2">
+          <a href="#resources" className="flex h-full min-h-11 flex-col items-center justify-center gap-1 rounded-md bg-green-400 px-2 py-2 text-center text-xs font-semibold leading-tight text-zinc-900">
+            <FileText className="h-4 w-4" aria-hidden="true" />
+            Media resources
+          </a>
+          <a href="#biographies" className="flex h-full min-h-11 flex-col items-center justify-center gap-1 rounded-md border border-zinc-300 px-2 py-2 text-center text-xs font-semibold leading-tight dark:border-zinc-700">
+            <User className="h-4 w-4" aria-hidden="true" />
+            Biographies
+          </a>
+          <a href="#expertise" className="flex h-full min-h-11 flex-col items-center justify-center gap-1 rounded-md border border-zinc-300 px-2 py-2 text-center text-xs font-semibold leading-tight dark:border-zinc-700">
+            <Briefcase className="h-4 w-4" aria-hidden="true" />
+            Expertise
+          </a>
+          <a href="#speaking" className="flex h-full min-h-11 flex-col items-center justify-center gap-1 rounded-md border border-zinc-300 px-2 py-2 text-center text-xs font-semibold leading-tight dark:border-zinc-700">
+            <Mic className="h-4 w-4" aria-hidden="true" />
+            Speaking topics
+          </a>
+          <a href="#work" className="flex h-full min-h-11 flex-col items-center justify-center gap-1 rounded-md border border-zinc-300 px-2 py-2 text-center text-xs font-semibold leading-tight dark:border-zinc-700">
+            <FolderOpen className="h-4 w-4" aria-hidden="true" />
+            Selected work
+          </a>
+          <a href="#references" className="flex h-full min-h-11 flex-col items-center justify-center gap-1 rounded-md border border-zinc-300 px-2 py-2 text-center text-xs font-semibold leading-tight dark:border-zinc-700">
+            <Quote className="h-4 w-4" aria-hidden="true" />
+            References
+          </a>
+        </div>
       </header>
 
       <section id="resources" className="mt-14 scroll-mt-8" aria-labelledby="resources-heading">
@@ -150,14 +181,24 @@ export function MediaKitContent() {
       </section>
 
       <section id="experience" className="mt-14 scroll-mt-8" aria-labelledby="experience-heading">
-        <h2 id="experience-heading" className="text-xl font-semibold">Selected professional experience</h2>
+        <div className="flex items-center gap-2">
+          <h2 id="experience-heading" className="text-xl font-semibold">Selected professional experience</h2>
+          <span className="inline-flex h-6 items-center rounded-md border border-zinc-300 bg-zinc-100 px-2 text-xs font-semibold text-zinc-600 dark:border-zinc-700/50 dark:bg-zinc-800/50 dark:text-zinc-400">
+            {experience.length}
+          </span>
+        </div>
         <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">A short selection, not a full career history. The <Link className={linkClass} href="/about">professional profile</Link> carries the longer list.</p>
-        <ul className="mt-4 space-y-4">
+        <ul className="mt-4 space-y-2">
           {experience.map((item) => (
-            <li key={item.organisation}>
-              <h3 className="text-sm font-semibold">{item.organisation}</h3>
-              <p className="text-sm text-zinc-800 dark:text-zinc-200">{item.role}</p>
-              <p className="mt-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{item.detail}</p>
+            <li key={item.organisation} className="flex min-h-11 items-start gap-3 rounded-lg border border-zinc-200 bg-white p-3 dark:border-zinc-800 dark:bg-zinc-900/90">
+              <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-md bg-white ring-1 ring-zinc-200 dark:ring-zinc-700">
+                <Image src={experienceLogos[item.organisation]} alt="" fill sizes="40px" className="object-cover" />
+              </span>
+              <span className="min-w-0">
+                <h3 className="text-sm font-semibold text-zinc-950 dark:text-zinc-50">{item.organisation}</h3>
+                <p className="mt-0.5 text-sm text-zinc-800 dark:text-zinc-200">{item.role}</p>
+                <p className="mt-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{item.detail}</p>
+              </span>
             </li>
           ))}
         </ul>
@@ -230,22 +271,40 @@ export function MediaKitContent() {
       </section>
 
       <section id="references" className="mt-14 scroll-mt-8" aria-labelledby="references-heading">
-        <h2 id="references-heading" className="text-xl font-semibold">Selected Public References</h2>
+        <div className="flex items-center gap-2">
+          <h2 id="references-heading" className="text-xl font-semibold">Selected Public References</h2>
+          <span className="inline-flex h-6 items-center rounded-md border border-zinc-300 bg-zinc-100 px-2 text-xs font-semibold text-zinc-600 dark:border-zinc-700/50 dark:bg-zinc-800/50 dark:text-zinc-400">
+            {references.length}
+          </span>
+        </div>
         <p className="mt-3 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">The following publications and institutional references document selected aspects of Francisco Lourenço&apos;s professional background, including historical executive roles, entrepreneurial activities, interviews and academic-industry participation.</p>
         <p className="mt-3 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">References are provided for professional context and attribution. Inclusion does not imply endorsement, sponsorship or an ongoing affiliation with the publishing organisation.</p>
-        <div className="mt-4 space-y-5">
+        <div className="mt-4 space-y-2">
           {references.map((item) => (
-            <article key={item.id}>
-              <h3 className="text-sm font-semibold">{item.links.map((link) => link.publisher).join(" and ")} · {item.year}</h3>
-              <p className="mt-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{item.context}</p>
-              <ul className="mt-2 space-y-1 text-sm">
-                {item.links.map((link) => (
-                  <li key={link.href}>
-                    <TrackedExternalLink href={link.href} publisherSlug={link.slug} referenceType={link.type}>{link.title}</TrackedExternalLink>
-                    <span className="text-zinc-600 dark:text-zinc-400"> · {link.type}</span>
-                  </li>
+            <article key={item.id} className="flex min-h-11 items-start gap-3 rounded-lg border border-zinc-200 bg-white p-3 dark:border-zinc-800 dark:bg-zinc-900/90">
+              <span className="flex shrink-0 flex-col gap-1">
+                {(referenceLogos[item.id] ?? [undefined]).map((src, index) => (
+                  <span key={src ?? index} className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-md bg-white ring-1 ring-zinc-200 dark:ring-zinc-700">
+                    {src ? (
+                      <Image src={src} alt="" fill sizes="40px" className="object-contain p-0.5" />
+                    ) : (
+                      <span className="text-[10px] font-semibold text-zinc-700">{item.links[0].publisher.slice(0, 2).toUpperCase()}</span>
+                    )}
+                  </span>
                 ))}
-              </ul>
+              </span>
+              <span className="min-w-0">
+                <h3 className="text-sm font-semibold text-zinc-950 dark:text-zinc-50">{item.links.map((link) => link.publisher).join(" and ")} · {item.year}</h3>
+                <span className="mt-1 block text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{item.context}</span>
+                <ul className="mt-2 space-y-1 text-sm">
+                  {item.links.map((link) => (
+                    <li key={link.href}>
+                      <TrackedExternalLink href={link.href} publisherSlug={link.slug} referenceType={link.type}>{link.title}</TrackedExternalLink>
+                      <span className="text-zinc-600 dark:text-zinc-400"> · {link.type}</span>
+                    </li>
+                  ))}
+                </ul>
+              </span>
             </article>
           ))}
         </div>

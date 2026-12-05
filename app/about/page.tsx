@@ -90,11 +90,11 @@ function SelectedWorkSection() {
         <h2 id="selected-work" className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">
           Selected work
         </h2>
-        <span className="inline-flex h-6 items-center rounded-md border border-zinc-300 bg-zinc-100 px-2 text-xs font-semibold text-zinc-600 dark:border-zinc-700/50 dark:bg-zinc-800/50 dark:text-zinc-400 md:hidden">
+        <span className="inline-flex h-6 items-center rounded-md border border-zinc-300 bg-zinc-100 px-2 text-xs font-semibold text-zinc-600 dark:border-zinc-700/50 dark:bg-zinc-800/50 dark:text-zinc-400">
           {selectedWork.length}
         </span>
       </div>
-      <div className="mt-4 space-y-2 md:hidden">
+      <div className="mt-4 space-y-2">
         {selectedWork.map((item) => (
           <Link
             key={item.href}
@@ -110,48 +110,6 @@ function SelectedWorkSection() {
             </span>
           </Link>
         ))}
-      </div>
-      <div className="mt-4 hidden space-y-4 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300 md:block">
-        <p>
-          At{" "}
-          <Link href="/work/how-we-raised-715k-ido" className={linkClass}>
-            Polkamarkets
-          </Link>{" "}
-          I was CMO and co-founder from 2021 to 2023. The case study is about marketing leadership around a product launch, not a campaign that sat beside the product.
-        </p>
-        <p>
-          At{" "}
-          <Link href="/work/scaling-sales-partnerships-blockchain" className={linkClass}>
-            BEPRO Network
-          </Link>{" "}
-          I was Head of Sales and Partnerships from 2020 to 2021, through a shift from gambling tooling toward a developer protocol.
-        </p>
-        <p>
-          The{" "}
-          <Link href="/work/how-we-achieved-166-mom-ngo-growth" className={linkClass}>
-            Coompass
-          </Link>{" "}
-          case study covers go-to-market and adoption for an ESG marketplace connecting companies and nonprofits. My current role there, on the experience list, is Advisor.
-        </p>
-        <p>
-          At{" "}
-          <Link href="/work/driving-growth-web3-blockchain" className={linkClass}>
-            IBC Group
-          </Link>{" "}
-          I was Web3 Marketing and Growth Manager from August 2025 to July 2026. The page covers growth across a portfolio of technology projects, and the internal method for turning a plan into work a team can execute.
-        </p>
-        <p>
-          <Link href="/work/i-built-an-advertising-platform-that-promises-nothing" className={linkClass}>
-            Useless Ads
-          </Link>{" "}
-          is a product I have built and sold myself since October 2026. It is a small experiment in product development, distribution and what a modest commercial result actually means.
-        </p>
-        <p>
-          <Link href="/work/super-muscles-card-collection" className={linkClass}>
-            Super Muscles
-          </Link>{" "}
-          is a father-and-son card project. It belongs with the product work, not with a company role.
-        </p>
       </div>
     </section>
   );
@@ -172,11 +130,11 @@ function WritingSection() {
           <h2 id="writing" className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">
             Writing
           </h2>
-          <span className="inline-flex h-6 items-center rounded-md border border-zinc-300 bg-zinc-100 px-2 text-xs font-semibold text-zinc-600 dark:border-zinc-700/50 dark:bg-zinc-800/50 dark:text-zinc-400 md:hidden">
+          <span className="inline-flex h-6 items-center rounded-md border border-zinc-300 bg-zinc-100 px-2 text-xs font-semibold text-zinc-600 dark:border-zinc-700/50 dark:bg-zinc-800/50 dark:text-zinc-400">
             {writing.length}
           </span>
         </div>
-        <div className="flex items-center gap-1 md:hidden">
+        <div className="flex items-center gap-1">
           <button type="button" className={pager} aria-label="Previous article" disabled={!canGoUp} onClick={() => canGoUp && setStart((value) => Math.max(0, value - 1))}>
             <ChevronUp className="h-3.5 w-3.5" />
           </button>
@@ -185,7 +143,7 @@ function WritingSection() {
           </button>
         </div>
       </div>
-      <ul className="mt-4 space-y-2 md:hidden">
+      <ul className="mt-4 space-y-2">
         {visible.map(([href, title]) => (
           <li key={href}>
             <Link
@@ -194,15 +152,6 @@ function WritingSection() {
             >
               <span className="line-clamp-2 min-w-0 flex-1">{title}</span>
               <span className="shrink-0" aria-hidden="true">→</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-      <ul className="mt-4 hidden space-y-2 text-sm md:block">
-        {writing.map(([href, title]) => (
-          <li key={href}>
-            <Link href={href} className={linkClass}>
-              {title}
             </Link>
           </li>
         ))}

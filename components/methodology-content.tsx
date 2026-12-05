@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Search, Table2, Waypoints } from "lucide-react";
 import { ExecutiveDecisionFinder } from "@/components/executive-decision-finder";
 import { MethodologyContact } from "@/components/methodology-contact";
 import { ExecutiveDecisionReviewCopy } from "@/components/executive-decision-review";
@@ -124,16 +125,23 @@ export function MethodologyContent({ query = "", domain = "all" }: { query?: str
             <dd className="mt-1 text-lg font-semibold">1</dd>
           </div>
         </dl>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <a href="#decision-finder" className="inline-flex h-10 items-center rounded-md bg-green-400 px-4 text-sm font-semibold text-zinc-900">Find a relevant methodology</a>
-          <a href="#operating-model" className="inline-flex h-10 items-center rounded-md border border-zinc-300 px-4 text-sm font-semibold dark:border-zinc-700">View the Operating Model</a>
-          <a href="#framework-library" className="inline-flex h-10 items-center text-sm font-medium underline decoration-zinc-300 underline-offset-2">Browse frameworks</a>
+        <div className="mt-6 grid grid-cols-3 gap-2">
+          <a href="#decision-finder" className="flex h-full min-h-11 flex-col items-center justify-center gap-1 rounded-md bg-green-400 px-2 py-2 text-center text-xs font-semibold leading-tight text-zinc-900"><Search className="h-4 w-4" aria-hidden="true" />Find a relevant methodology</a>
+          <a href="#operating-model" className="flex h-full min-h-11 flex-col items-center justify-center gap-1 rounded-md border border-zinc-300 px-2 py-2 text-center text-xs font-semibold leading-tight dark:border-zinc-700"><Waypoints className="h-4 w-4" aria-hidden="true" />View the Operating Model</a>
+          <a href="#framework-library" className="flex h-full min-h-11 flex-col items-center justify-center gap-1 rounded-md border border-zinc-300 px-2 py-2 text-center text-xs font-semibold leading-tight text-zinc-950 dark:border-zinc-700 dark:text-zinc-50"><Table2 className="h-4 w-4" aria-hidden="true" />Browse frameworks</a>
         </div>
       </header>
 
-      <nav aria-label="Methodology sections" className="mt-8 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+      <nav aria-label="Methodology sections" className="mt-8 flex flex-col gap-2 text-sm">
         {INDEX.map(([id, label]) => (
-          <a key={id} href={`#${id}`} className="text-zinc-600 underline decoration-zinc-300 underline-offset-2 dark:text-zinc-400">{label}</a>
+          <a
+            key={id}
+            href={`#${id}`}
+            className="flex min-h-11 w-full items-center justify-between rounded-lg border border-zinc-200 bg-white px-3 font-medium text-zinc-800 dark:border-zinc-800 dark:bg-zinc-900/90 dark:text-zinc-100"
+          >
+            <span>{label}</span>
+            <span aria-hidden="true">→</span>
+          </a>
         ))}
       </nav>
 
