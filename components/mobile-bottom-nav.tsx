@@ -17,6 +17,8 @@ import {
   IconNews,
   IconUser,
 } from "@tabler/icons-react";
+import { AskAi } from "@/components/ask-ai";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 type SortMode = "default" | "work" | "article";
 
@@ -24,9 +26,10 @@ const itemClass =
   "flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left text-sm font-medium text-zinc-800 hover:bg-zinc-100 dark:text-zinc-100 dark:hover:bg-zinc-800";
 
 const tabs = [
-  { href: "/about", label: "About", icon: IconUser },
-  { href: "/methodology", label: "Methodology", icon: IconHierarchy2 },
-  { href: "/media", label: "Media", icon: IconFolder },
+  { href: "/", label: "Home", icon: IconHome, exact: true },
+  { href: "/about", label: "About", icon: IconUser, exact: false },
+  { href: "/methodology", label: "Methodology", icon: IconHierarchy2, exact: false },
+  { href: "/media", label: "Media", icon: IconFolder, exact: false },
 ] as const;
 
 export function MobileBottomNav({
@@ -82,6 +85,7 @@ export function MobileBottomNav({
       const target = event.target as Node;
       if (rootRef.current?.contains(target)) return;
       if (document.getElementById(menuId)?.contains(target)) return;
+      if (document.querySelector("[role=dialog]")?.contains(target)) return;
       setOpen(false);
     }
     function onScroll() {
@@ -112,10 +116,11 @@ export function MobileBottomNav({
           style={{ bottom: panel.bottom, right: panel.right }}
           className="fixed z-50 max-h-[min(24rem,calc(100vh-8rem))] w-64 overflow-y-auto rounded-lg border border-zinc-200 bg-white p-2 shadow-lg dark:border-zinc-700 dark:bg-zinc-950"
         >
-          <Link href="/" className={itemClass} onClick={() => setOpen(false)}>
-            <IconHome size={18} stroke={1.75} aria-hidden="true" />
-            Home
-          </Link>
+          <div className="md:hidden">
+            <AskAi placement="homepage_grid_navbar" surface="menu" />
+            <ThemeToggle layout="row" />
+            <div className="my-1 border-t border-zinc-200 dark:border-zinc-800" />
+          </div>
           <Link href="https://github.com/franlouc0" target="_blank" rel="noopener noreferrer" className={itemClass} onClick={() => setOpen(false)}>
             <IconBrandGithub size={18} stroke={1.75} aria-hidden="true" />
             GitHub
@@ -179,14 +184,45 @@ export function MobileBottomNav({
     : null;
 
   return (
+    <>
+    <div className="fixed inset-x-0 top-0 z-40 border-b border-zinc-200/80 bg-zinc-50/90 pt-[env(safe-area-inset-top)] backdrop-blur-md dark:border-zinc-800/80 dark:bg-zinc-950/90 md:hidden">
+      <div className="flex h-14 items-center justify-center px-6">
+        <Link
+          href="/"
+          aria-label="Francisco Lourenço"
+          className="flex items-center text-base font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50"
+        >
+          FRANCISCO LOURENÇ
+          <span className="relative inline-flex h-[1em] w-[1em]" aria-hidden="true">
+            <span
+              className="absolute inset-0 bg-green-400"
+              style={{
+                animation: "border-morph 6s ease-in-out infinite",
+                willChange: "border-radius, transform",
+              }}
+            />
+          </span>
+        </Link>
+      </div>
+    </div>
+    <div
+      className="fixed inset-x-0 top-0 z-40 hidden border-b border-zinc-200/80 bg-zinc-50/90 pt-[env(safe-area-inset-top)] backdrop-blur-md dark:border-zinc-800/80 dark:bg-zinc-950/90 md:block lg:hidden"
+      role="toolbar"
+      aria-label="Site controls"
+    >
+      <div className="flex h-14 items-center justify-end gap-2 px-6">
+        <AskAi placement="homepage_grid_navbar" surface="icon" />
+        <ThemeToggle size="lg" />
+      </div>
+    </div>
     <nav
       ref={rootRef}
       aria-label="Mobile"
       className="fixed inset-x-0 bottom-0 z-40 border-t border-zinc-200/80 bg-zinc-50/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md dark:border-zinc-800/80 dark:bg-zinc-950/95 lg:hidden"
     >
-      <div className="grid h-14 grid-cols-4">
-        {tabs.map(({ href, label, icon: Icon }) => {
-          const active = pathname === href || pathname.startsWith(`${href}/`);
+      <div className="grid h-14 grid-cols-5">
+        {tabs.map(({ href, label, icon: Icon, exact }) => {
+          const active = exact ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
           return (
             <Link
               key={href}
@@ -227,5 +263,6 @@ export function MobileBottomNav({
       </div>
       {menu}
     </nav>
+    </>
   );
 }

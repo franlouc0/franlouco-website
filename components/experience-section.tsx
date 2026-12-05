@@ -150,7 +150,7 @@ export function ExperienceSection() {
           <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-50">
             Experience
           </h2>
-          <span className="inline-flex h-4 items-center rounded-md border border-zinc-300 bg-zinc-100 px-1.5 text-[10px] text-zinc-600 dark:border-zinc-700/50 dark:bg-zinc-800/50 dark:text-zinc-400">
+          <span className="inline-flex h-6 items-center rounded-md border border-zinc-300 bg-zinc-100 px-2 text-xs font-semibold text-zinc-600 dark:border-zinc-700/50 dark:bg-zinc-800/50 dark:text-zinc-400 md:h-4 md:px-1.5 md:text-[10px] md:font-normal">
             {experiences.length}
           </span>
         </div>
@@ -158,7 +158,7 @@ export function ExperienceSection() {
           <button
             onClick={handleUp}
             disabled={!canGoUp}
-            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-zinc-300 bg-zinc-100 transition-colors hover:bg-zinc-200 disabled:opacity-40 disabled:cursor-not-allowed dark:border-zinc-700/50 dark:bg-zinc-800/50 dark:hover:bg-zinc-700/50"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-zinc-300 bg-zinc-100 transition-colors hover:bg-zinc-200 disabled:cursor-not-allowed disabled:opacity-40 dark:border-zinc-700/50 dark:bg-zinc-800/50 dark:hover:bg-zinc-700/50 md:h-7 md:w-7"
             aria-label="Previous experience"
           >
             <ChevronUp className="h-3.5 w-3.5" />
@@ -166,14 +166,14 @@ export function ExperienceSection() {
           <button
             onClick={handleDown}
             disabled={!canGoDown}
-            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-zinc-300 bg-zinc-100 transition-colors hover:bg-zinc-200 disabled:opacity-40 disabled:cursor-not-allowed dark:border-zinc-700/50 dark:bg-zinc-800/50 dark:hover:bg-zinc-700/50"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-zinc-300 bg-zinc-100 transition-colors hover:bg-zinc-200 disabled:cursor-not-allowed disabled:opacity-40 dark:border-zinc-700/50 dark:bg-zinc-800/50 dark:hover:bg-zinc-700/50 md:h-7 md:w-7"
             aria-label="Next experience"
           >
             <ChevronDown className="h-3.5 w-3.5" />
           </button>
         </div>
       </div>
-      <div className="space-y-3">
+      <div className="space-y-2 md:space-y-3">
         {visibleExperiences.map((exp, index) => (
           <ExperienceCard
             key={startIndex + index}

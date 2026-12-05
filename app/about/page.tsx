@@ -49,8 +49,8 @@ export default function AboutPage() {
     <main className="flex min-h-screen flex-col bg-zinc-50 text-zinc-950 dark:bg-zinc-950 dark:text-zinc-50 lg:h-screen lg:flex-row lg:overflow-hidden">
       <SiteSidebar onContact={() => setIsContactOpen(true)} />
       <article className="min-w-0 flex-1 lg:overflow-y-auto">
-        <div className="sticky top-0 z-20 flex items-center gap-2 bg-zinc-50/85 px-6 pb-4 pt-6 backdrop-blur-md dark:bg-zinc-950/85 lg:px-8 lg:pt-8">
-          <Link href="/" className={chromeButton}>
+        <div className="sticky top-[calc(3.5rem+env(safe-area-inset-top))] z-20 flex items-center gap-2 bg-zinc-50/85 px-6 pb-4 pt-4 backdrop-blur-md dark:bg-zinc-950/85 md:top-0 md:pt-6 lg:px-8 lg:pt-8">
+          <Link href="/" className={`${chromeButton} max-md:hidden`}>
             <ArrowLeft className="h-3 w-3" />
             Back
           </Link>

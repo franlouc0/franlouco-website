@@ -439,11 +439,13 @@ export default function Home() {
         onContact={() => setIsContactOpen(true)}
       />
 
-      {/* Mobile Scroll Indicator - between experience and grid (scroll target for Featured Work links) */}
-      <div id="scroll-to-view-work" className="flex justify-center mt-2 mb-0 lg:hidden">
-        <div className="flex flex-col items-center gap-2">
-          <ChevronDown 
-            className="h-6 w-6 text-green-400 animate-bounce" 
+      <div id="scroll-to-view-work" className="mt-2 lg:hidden">
+        <h2 className="px-6 pb-3 text-sm font-semibold text-zinc-900 dark:text-zinc-50 md:hidden">
+          Work
+        </h2>
+        <div className="hidden flex-col items-center gap-2 md:flex">
+          <ChevronDown
+            className="h-6 w-6 animate-bounce text-green-400"
             aria-hidden="true"
           />
           <span className="text-[10px] text-zinc-400 dark:text-zinc-600">
@@ -545,7 +547,7 @@ export default function Home() {
               </div>
               </div>
             </div>
-            <section className="mx-6 mb-4 overflow-hidden rounded-lg border border-zinc-200 bg-zinc-950 text-zinc-50 dark:border-zinc-800 lg:mx-8" aria-labelledby="homepage-methodology">
+            <section className="mx-6 mb-4 hidden overflow-hidden rounded-lg border border-zinc-200 bg-zinc-950 text-zinc-50 dark:border-zinc-800 md:block lg:mx-8" aria-labelledby="homepage-methodology">
               <div className="grid gap-0 lg:grid-cols-[1.2fr_1fr]">
                 <div className="p-5 sm:p-6">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-400">Executive Methodology</p>

@@ -7,7 +7,7 @@ import { ChevronUp, ChevronDown } from "lucide-react";
 const ITEMS_PER_PAGE = 5;
 
 const pagerButton =
-  "flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-zinc-300 bg-zinc-100 transition-colors hover:bg-zinc-200 disabled:opacity-40 disabled:cursor-not-allowed dark:border-zinc-700/50 dark:bg-zinc-800/50 dark:hover:bg-zinc-700/50";
+  "flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-zinc-300 bg-zinc-100 transition-colors hover:bg-zinc-200 disabled:opacity-40 disabled:cursor-not-allowed dark:border-zinc-700/50 dark:bg-zinc-800/50 dark:hover:bg-zinc-700/50 md:h-7 md:w-7";
 
 export function SidebarList({
   title,
@@ -43,7 +43,7 @@ export function SidebarList({
           <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-50">
             {title}
           </h2>
-          <span className="inline-flex h-4 items-center rounded-md border border-zinc-300 bg-zinc-100 px-1.5 text-[10px] text-zinc-600 dark:border-zinc-700/50 dark:bg-zinc-800/50 dark:text-zinc-400">
+          <span className="inline-flex h-6 items-center rounded-md border border-zinc-300 bg-zinc-100 px-2 text-xs font-semibold text-zinc-600 dark:border-zinc-700/50 dark:bg-zinc-800/50 dark:text-zinc-400 md:h-4 md:px-1.5 md:text-[10px] md:font-normal">
             {items.length}
           </span>
         </div>
@@ -75,10 +75,10 @@ export function SidebarList({
             key={item.key}
             href={item.href}
             onClick={(event) => handleClick(event, item.href)}
-            className="flex items-center gap-1 text-xs text-zinc-600 transition-colors hover:text-zinc-900 hover:underline dark:text-zinc-400 dark:hover:text-zinc-200 w-full text-left"
+            className="flex min-h-11 w-full items-center gap-2 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-left text-sm text-zinc-800 transition-colors hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900/90 dark:text-zinc-100 dark:hover:border-zinc-700 dark:hover:text-zinc-50 md:min-h-0 md:gap-1 md:rounded-none md:border-0 md:bg-transparent md:px-0 md:py-0 md:text-xs md:text-zinc-600 md:hover:underline dark:md:bg-transparent dark:md:text-zinc-400 dark:md:hover:text-zinc-200"
           >
-            <span className="truncate">{item.title}</span>
-            <span className="shrink-0">→</span>
+            <span className="line-clamp-2 min-w-0 flex-1 md:line-clamp-none md:truncate">{item.title}</span>
+            <span className="shrink-0" aria-hidden="true">→</span>
           </Link>
         ))}
       </div>

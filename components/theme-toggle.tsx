@@ -18,7 +18,7 @@ function useMounted() {
   );
 }
 
-export function ThemeToggle({ size = "md" }: { size?: "md" | "lg" }) {
+export function ThemeToggle({ size = "md", layout = "icon" }: { size?: "md" | "lg"; layout?: "icon" | "row" }) {
   const { theme, setTheme } = useTheme();
   const mounted = useMounted();
 
@@ -30,6 +30,21 @@ export function ThemeToggle({ size = "md" }: { size?: "md" | "lg" }) {
   function cycleTheme() {
     const index = themes.findIndex((item) => item.id === active.id);
     setTheme(themes[(index + 1) % themes.length].id);
+  }
+
+  if (layout === "row") {
+    return (
+      <button
+        type="button"
+        onClick={cycleTheme}
+        aria-label={`Appearance, ${active.label}`}
+        className="flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left text-sm font-medium text-zinc-800 hover:bg-zinc-100 dark:text-zinc-100 dark:hover:bg-zinc-800"
+      >
+        <Icon size={18} stroke={1.75} aria-hidden="true" />
+        Appearance
+        <span className="ml-auto text-xs font-semibold text-zinc-500 dark:text-zinc-400">{active.label}</span>
+      </button>
+    );
   }
 
   return (

@@ -380,10 +380,10 @@ function CompactAskAi({
   placement: PlacementId;
   article?: EditorialPromptInput;
   study?: CaseStudyPromptInput;
-  surface?: "default" | "hero" | "icon";
+  surface?: "default" | "hero" | "icon" | "menu";
 }) {
   const [open, setOpen] = useState(false);
-  const [box, setBox] = useState<{ top: number; left: number; width: number } | null>(null);
+  const [box, setBox] = useState<{ top: number; left: number; width: number; maxHeight?: number } | null>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const panelId = useId();
@@ -410,6 +410,12 @@ function CompactAskAi({
     const rect = trigger.getBoundingClientRect();
     const width = Math.min(360, window.innerWidth - 16);
     const left = Math.max(8, Math.min(rect.right - width, window.innerWidth - width - 8));
+    if (surface === "menu") {
+      const panelHeight = Math.min(480, Math.max(160, rect.top - 16));
+      const top = Math.max(8, rect.top - 8 - panelHeight);
+      setBox({ top, left, width, maxHeight: panelHeight });
+      return;
+    }
     const top = rect.bottom + 8;
     setBox({ top, left, width });
   }
@@ -475,7 +481,9 @@ function CompactAskAi({
         onClick={toggle}
         aria-label={surface === "icon" ? "Ask AI" : undefined}
         className={
-          surface === "icon"
+          surface === "menu"
+            ? "flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left text-sm font-medium text-zinc-800 hover:bg-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-400 dark:text-zinc-100 dark:hover:bg-zinc-800"
+            : surface === "icon"
             ? `flex h-10 w-10 items-center justify-center rounded-md border bg-white text-zinc-900 transition-colors hover:border-zinc-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-400 dark:bg-zinc-900 dark:text-zinc-50 dark:hover:border-zinc-600 ${
                 open
                   ? "border-green-400"
@@ -490,8 +498,10 @@ function CompactAskAi({
               }`
         }
       >
-        <IconSparkles size={surface === "icon" ? 18 : 14} stroke={1.75} aria-hidden="true" />
-        {surface === "icon" ? null : (
+        <IconSparkles size={surface === "icon" ? 18 : surface === "menu" ? 18 : 14} stroke={1.75} aria-hidden="true" />
+        {surface === "icon" ? null : surface === "menu" ? (
+          "Ask AI"
+        ) : (
           <>
             Ask AI
             <IconChevronDown size={12} stroke={1.75} aria-hidden="true" className={open ? "rotate-180" : ""} />
@@ -507,7 +517,7 @@ function CompactAskAi({
               aria-modal="false"
               aria-label={study ? `Analyse ${study.title} with AI` : article ? `Discuss ${article.title} with AI` : "Explore my profile with AI"}
               tabIndex={-1}
-              style={{ top: box.top, left: box.left, width: box.width, maxHeight: `calc(100vh - ${box.top + 8}px)` }}
+              style={{ top: box.top, left: box.left, width: box.width, maxHeight: box.maxHeight ? `${box.maxHeight}px` : `calc(100vh - ${box.top + 8}px)` }}
               className="fixed z-[70] overflow-auto rounded-md border border-zinc-200 bg-white p-3 text-left shadow-lg focus-visible:outline-none dark:border-zinc-800 dark:bg-zinc-900"
             >
               <ProviderPanel placement={placement} variant="compact" article={article} study={study} />
@@ -581,7 +591,7 @@ export function AskAi({
   placement: PlacementId;
   article?: EditorialPromptInput;
   study?: CaseStudyPromptInput;
-  surface?: "default" | "hero" | "icon";
+  surface?: "default" | "hero" | "icon" | "menu";
 }) {
   const config = placements[placement];
   if (!config.active) return null;

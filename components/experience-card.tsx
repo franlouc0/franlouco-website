@@ -22,15 +22,15 @@ export const ExperienceCard = React.memo(function ExperienceCard({
   isActive = false,
 }: ExperienceCardProps) {
   return (
-    <div className="flex items-start gap-2">
-      <div className="relative h-6 w-6 shrink-0 overflow-hidden rounded bg-zinc-200/60 dark:bg-zinc-800/60 flex items-center justify-center">
+    <div className="flex min-h-11 items-center gap-3 rounded-lg border border-zinc-200 bg-white px-3 py-2 dark:border-zinc-800 dark:bg-zinc-900/90 md:min-h-0 md:items-start md:gap-2 md:rounded-none md:border-0 md:bg-transparent md:px-0 md:py-0 dark:md:bg-transparent">
+      <div className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded bg-zinc-200/60 dark:bg-zinc-800/60 md:h-6 md:w-6">
         {logo ? (
           <Image
             src={logo}
             alt={`${company} logo - ${role} at ${company}`}
-            width={24}
-            height={24}
-            className="object-cover"
+            width={40}
+            height={40}
+            className="h-full w-full object-cover"
             loading="lazy"
           />
         ) : emoji ? (
@@ -46,7 +46,7 @@ export const ExperienceCard = React.memo(function ExperienceCard({
         )}
       </div>
       
-      <div className="flex flex-1 min-w-0 items-center gap-2">
+      <div className="flex min-w-0 flex-1 items-center gap-2">
         {/* Status indicator bullet - vertically centered */}
         <div className={`h-1.5 w-1.5 shrink-0 rounded-full ${
           isActive 
@@ -55,10 +55,10 @@ export const ExperienceCard = React.memo(function ExperienceCard({
         }`} />
         
         <div className="flex-1 min-w-0">
-        <h3 className="text-xs font-semibold leading-tight text-zinc-900 truncate dark:text-zinc-50">
+        <h3 className="line-clamp-2 text-sm font-semibold leading-tight text-zinc-900 dark:text-zinc-50 md:truncate md:text-xs">
           {role}
         </h3>
-        <div className="mt-0.5 flex items-center gap-1.5 text-[11px] leading-tight">
+        <div className="mt-0.5 flex items-center gap-1.5 text-xs leading-tight md:text-[11px]">
           <p className="text-zinc-600 truncate dark:text-zinc-400">
             {company}
           </p>
