@@ -490,7 +490,7 @@ function CompactAskAi({
                   : "border-zinc-200 dark:border-zinc-700"
               }`
             : surface === "hero"
-            ? "inline-flex h-8 items-center gap-1.5 rounded-md border border-white/20 bg-white/90 px-2.5 text-[11px] font-semibold text-zinc-900 shadow-lg backdrop-blur-sm hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-400 dark:border-zinc-700/50 dark:bg-zinc-900/90 dark:text-zinc-50 dark:hover:bg-zinc-900"
+            ? "inline-flex h-9 w-9 items-center justify-center gap-1.5 rounded-md border border-white/20 bg-white/90 px-0 text-[11px] font-semibold text-zinc-900 shadow-lg backdrop-blur-sm hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-400 dark:border-zinc-700/50 dark:bg-zinc-900/90 dark:text-zinc-50 dark:hover:bg-zinc-900 md:h-8 md:w-auto md:px-2.5"
             : `flex h-8 items-center gap-1.5 rounded-md border bg-white px-2.5 text-[11px] font-semibold text-zinc-600 transition-colors hover:border-zinc-300 hover:text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-400 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-100 ${
                 open
                   ? "border-green-400 text-zinc-900 dark:text-zinc-100"
@@ -503,8 +503,8 @@ function CompactAskAi({
           "Ask AI"
         ) : (
           <>
-            Ask AI
-            <IconChevronDown size={12} stroke={1.75} aria-hidden="true" className={open ? "rotate-180" : ""} />
+            <span className={surface === "hero" ? "max-md:sr-only" : undefined}>Ask AI</span>
+            <IconChevronDown size={12} stroke={1.75} aria-hidden="true" className={`${open ? "rotate-180" : ""} ${surface === "hero" ? "max-md:hidden" : ""}`} />
           </>
         )}
       </button>

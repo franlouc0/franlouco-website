@@ -10,6 +10,7 @@ import { ContactModal } from "@/components/contact-modal";
 import { SiteSidebar } from "@/components/site-sidebar";
 import { ArticleView } from "@/components/article-view";
 import { AskAi } from "@/components/ask-ai";
+import { StoryToolbar } from "@/components/story-toolbar";
 import { researchContextForArticle } from "@/lib/ask-ai-editorial";
 import { MethodologyArticleReference } from "@/components/methodology-article-reference";
 import { getArticleById } from "@/lib/articles";
@@ -266,35 +267,35 @@ export default function ArticlePage({ params }: ArticlePageProps) {
             }
           />
 
-          {/* Back + Share - top left (same style as work page) */}
-          <div className="absolute top-[calc(4.25rem+env(safe-area-inset-top))] left-6 z-30 flex max-w-[calc(100%-3rem)] flex-wrap items-center gap-2 md:top-16 lg:top-8 lg:left-8">
+          <StoryToolbar>
             <Link
               href="/"
-              className="inline-flex items-center gap-2 rounded-md border border-white/20 bg-white/90 backdrop-blur-sm px-3 py-2 text-xs text-zinc-900 shadow-lg transition-all hover:bg-white dark:border-zinc-700/50 dark:bg-zinc-900/90 dark:text-zinc-50 dark:hover:bg-zinc-900"
+              aria-label="Back"
+              className="inline-flex h-9 w-9 items-center justify-center gap-2 rounded-md border border-white/20 bg-white/90 px-0 py-2 text-xs text-zinc-900 shadow-lg backdrop-blur-sm transition-all hover:bg-white dark:border-zinc-700/50 dark:bg-zinc-900/90 dark:text-zinc-50 dark:hover:bg-zinc-900 md:h-auto md:w-auto md:px-3"
             >
               <ArrowLeft className="h-3 w-3" />
-              Back
+              <span className="max-md:sr-only">Back</span>
             </Link>
             <button
               type="button"
               onClick={handleShare}
-              className="inline-flex items-center gap-2 rounded-md border border-white/20 bg-white/90 backdrop-blur-sm px-3 py-2 text-xs text-zinc-900 shadow-lg transition-all hover:bg-white dark:border-zinc-700/50 dark:bg-zinc-900/90 dark:text-zinc-50 dark:hover:bg-zinc-900"
-              aria-label="Copy link to share"
+              className="inline-flex h-9 w-9 items-center justify-center gap-2 rounded-md border border-white/20 bg-white/90 px-0 py-2 text-xs text-zinc-900 shadow-lg backdrop-blur-sm transition-all hover:bg-white dark:border-zinc-700/50 dark:bg-zinc-900/90 dark:text-zinc-50 dark:hover:bg-zinc-900 md:h-auto md:w-auto md:px-3"
+              aria-label={isShareCopied ? "Link copied" : "Copy link to share"}
             >
               {isShareCopied ? (
                 <>
                   <Check className="h-3 w-3" />
-                  <span>Copied</span>
+                  <span className="max-md:sr-only">Copied</span>
                 </>
               ) : (
                 <>
                   <Share2 className="h-3 w-3" />
-                  <span>Share</span>
+                  <span className="max-md:sr-only">Share</span>
                 </>
               )}
             </button>
             {researchContext ? <AskAi placement="article_toolbar" article={researchContext} surface="hero" /> : null}
-          </div>
+          </StoryToolbar>
 
           {/* Title and subtitle - same transition as work page (font scales on scroll) */}
           <div
