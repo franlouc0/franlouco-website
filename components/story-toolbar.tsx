@@ -23,3 +23,23 @@ export function StoryToolbar({ children }: { children: ReactNode }) {
   if (phone && mounted) return createPortal(bar, document.body);
   return bar;
 }
+
+const phoneBarClass =
+  "fixed right-3 top-[env(safe-area-inset-top)] z-50 flex h-14 items-center gap-1.5";
+
+export function PhoneToolbar({ children }: { children: ReactNode }) {
+  const [phone, setPhone] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+    const query = window.matchMedia("(max-width: 767px)");
+    const apply = () => setPhone(query.matches);
+    apply();
+    query.addEventListener("change", apply);
+    return () => query.removeEventListener("change", apply);
+  }, []);
+
+  if (!phone || !mounted) return null;
+  return createPortal(<div className={phoneBarClass}>{children}</div>, document.body);
+}

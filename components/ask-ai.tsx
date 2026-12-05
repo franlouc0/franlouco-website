@@ -597,6 +597,8 @@ export function AskAi({
   if (!config.active) return null;
   if (config.contentType === "article" && !article) return null;
   if (config.contentType === "case_study" && !study) return null;
-  if (config.variant === "compact") return <CompactAskAi placement={placement} article={article} study={study} surface={surface} />;
+  if (config.variant === "compact" || surface !== "default") {
+    return <CompactAskAi placement={placement} article={article} study={study} surface={surface} />;
+  }
   return <ExpandedAskAi placement={placement} article={article} study={study} />;
 }

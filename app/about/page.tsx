@@ -6,6 +6,7 @@ import Image from "next/image";
 import { ArrowLeft, Check, Share2 } from "lucide-react";
 import { ContactModal } from "@/components/contact-modal";
 import { AskAi } from "@/components/ask-ai";
+import { PhoneToolbar } from "@/components/story-toolbar";
 import { SiteSidebar } from "@/components/site-sidebar";
 import { experiences } from "@/components/experience-section";
 
@@ -48,8 +49,29 @@ export default function AboutPage() {
   return (
     <main className="flex min-h-screen flex-col bg-zinc-50 text-zinc-950 dark:bg-zinc-950 dark:text-zinc-50 lg:h-screen lg:flex-row lg:overflow-hidden">
       <SiteSidebar onContact={() => setIsContactOpen(true)} />
-      <article className="min-w-0 flex-1 lg:overflow-y-auto">
-        <div className="sticky top-[calc(3.5rem+env(safe-area-inset-top))] z-20 flex items-center gap-2 bg-zinc-50/85 px-6 pb-4 pt-4 backdrop-blur-md dark:bg-zinc-950/85 md:top-0 md:pt-6 lg:px-8 lg:pt-8">
+      <article className="min-w-0 flex-1 max-md:pt-[calc(4.25rem+env(safe-area-inset-top))] lg:overflow-y-auto">
+        <PhoneToolbar>
+          <button
+            type="button"
+            onClick={handleShare}
+            className="inline-flex h-9 w-9 items-center justify-center gap-2 rounded-md border border-white/20 bg-white/90 px-0 py-2 text-xs text-zinc-900 shadow-lg backdrop-blur-sm transition-all hover:bg-white dark:border-zinc-700/50 dark:bg-zinc-900/90 dark:text-zinc-50 dark:hover:bg-zinc-900"
+            aria-label={isShareCopied ? "Link copied" : "Copy link to share"}
+          >
+            {isShareCopied ? (
+              <>
+                <Check className="h-3 w-3" />
+                <span className="sr-only">Copied</span>
+              </>
+            ) : (
+              <>
+                <Share2 className="h-3 w-3" />
+                <span className="sr-only">Share</span>
+              </>
+            )}
+          </button>
+          <AskAi placement="about" surface="hero" />
+        </PhoneToolbar>
+        <div className="sticky top-[calc(3.5rem+env(safe-area-inset-top))] z-20 hidden items-center gap-2 bg-zinc-50/85 px-6 pb-4 pt-4 backdrop-blur-md dark:bg-zinc-950/85 md:top-0 md:flex md:pt-6 lg:px-8 lg:pt-8">
           <Link href="/" className={`${chromeButton} max-md:hidden`}>
             <ArrowLeft className="h-3 w-3" />
             Back
@@ -75,9 +97,9 @@ export default function AboutPage() {
         </div>
 
         <div className="px-6 pb-6 lg:px-8 lg:pb-8">
-        <header className="mt-8 lg:mt-10">
+        <header className="mt-2 md:mt-8 lg:mt-10">
           <div className="grid items-start gap-8 lg:grid-cols-[minmax(220px,0.82fr)_minmax(0,1.18fr)] lg:gap-10">
-            <div className="relative order-2 aspect-[3/4] w-full max-w-sm overflow-hidden rounded-md lg:order-1 lg:max-w-none">
+            <div className="relative order-2 aspect-[3/4] w-full max-w-sm justify-self-center overflow-hidden rounded-md md:order-2 lg:order-1 lg:max-w-none lg:justify-self-stretch">
               <Image
                 src="/francisco-lourenco.jpg"
                 alt="Francisco Lourenço"
@@ -88,22 +110,23 @@ export default function AboutPage() {
               />
             </div>
 
-            <div className="order-1 flex min-w-0 flex-col items-end text-right lg:order-2">
+            <div className="contents md:order-1 md:flex md:min-w-0 md:flex-col md:items-end md:text-right lg:order-2">
+            <div className="order-1 flex w-full min-w-0 flex-col items-center text-center lg:items-end lg:text-right">
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-zinc-500 dark:text-zinc-400">
                 Marketing, Growth &amp; Operations Executive
               </p>
-              <h1 className="mt-3 text-[clamp(3rem,4.8vw,6rem)] font-extrabold leading-[0.86] tracking-tight text-zinc-950 dark:text-zinc-50">
+              <h1 className="mt-3 text-[clamp(3rem,4.8vw,6rem)] font-extrabold leading-[0.86] tracking-tight text-zinc-950 max-md:sr-only dark:text-zinc-50">
                 Francisco
                 <br />
                 Lourenço
               </h1>
-              <p className="mt-5 flex items-center justify-end gap-3 text-sm text-zinc-500 dark:text-zinc-400">
+              <p className="mt-3 flex w-full items-center justify-center gap-3 text-sm text-zinc-500 dark:text-zinc-400 md:mt-5 lg:justify-end">
                 A crossover of product, growth, and tech.
-                <span className="h-px w-8 shrink-0 bg-green-400" aria-hidden="true" />
+                <span className="h-px w-8 shrink-0 bg-green-400 max-lg:hidden" aria-hidden="true" />
               </p>
 
-              <nav className="mt-6" aria-label="Companies">
-                <ul className="flex flex-wrap justify-end pl-2">
+              <nav className="mt-6 w-full" aria-label="Companies">
+                <ul className="flex flex-wrap justify-center pl-2 lg:justify-end">
                   {experiences.filter((item) => item.logo).map((item) => {
                     const href = caseStudyByCompany[item.company];
                     const icon = (
@@ -145,7 +168,8 @@ export default function AboutPage() {
                   })}
                 </ul>
               </nav>
-              <div className="mt-6 self-stretch space-y-4 text-left text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
+            </div>
+              <div className="order-3 self-stretch space-y-4 text-left text-sm leading-relaxed text-zinc-700 dark:text-zinc-300 md:mt-6">
                 <p>
                   I work across marketing leadership, growth, go-to-market and operations. It started in digital marketing in Portugal and moved into sales, partnerships and the commercial side of technology companies. Some of that has been in Web3. Much of it has been in ordinary digital products. In both, the job is to decide what is being sold, to whom, and how the organisation actually does it.
                 </p>
